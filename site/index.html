@@ -100,6 +100,28 @@ h1 .ln>span{display:inline-block}
 .btn .lab{display:inline-flex;align-items:center;gap:8px;transition:filter .2s ease,opacity .2s ease}
 .btn.swap .lab{filter:blur(3px);opacity:.4}
 #copy{min-width:104px}
+/* the one-liner, typed into the picked harness's own input box (its border, prompt glyph and status line) */
+.line{flex-direction:column;align-items:stretch;gap:0;padding:0;box-shadow:none;background:none;border-radius:0;overflow:visible}
+.line .in{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 18px;background:var(--code);border-radius:16px;box-shadow:0 0 0 2px var(--acc)}
+.line::after{border-radius:16px}
+.meta{display:flex;gap:14px;align-items:center;padding:9px 4px 0;font:400 12px/1.3 var(--mono);color:var(--dim);letter-spacing:.02em;text-transform:none;white-space:nowrap;overflow:hidden}
+.meta:empty{display:none}
+.meta b{color:var(--acc);font-weight:700}
+.meta i{font-style:normal;color:var(--fg)}
+:root[data-h=claude-code] .line .in{background:transparent;border-radius:12px;box-shadow:inset 0 0 0 1px #8a8a8a}
+:root[data-h=claude-code] .line .p{color:#8a8a8a}
+:root[data-h=codex] .line .in{border-radius:4px;box-shadow:none;background:#0b0b0b0f}
+:root[data-h=codex] .line .p{color:var(--fg)}
+:root[data-h=pi] .line .in{background:transparent;border-radius:0;box-shadow:inset 0 1px 0 var(--acc),inset 0 -1px 0 var(--acc);padding-left:4px}
+:root[data-h=opencode] .line .in{border-radius:0;box-shadow:inset 4px 0 0 var(--acc);background:var(--sf);padding:12px 10px 12px 20px}
+:root[data-h=opencode] .line .p{display:none}
+:root[data-h=cursor] .line .in{border-radius:18px;background:#181818;box-shadow:inset 0 0 0 1px #2e2e2e;padding:12px 10px 12px 18px}
+:root[data-h=cursor] .line .p{display:none}
+:root[data-h=cursor] #copy{border-radius:99px}
+:root[data-h=gemini-cli] .line .in{border:1.5px solid transparent;border-radius:12px;box-shadow:none;background:linear-gradient(var(--code),var(--code)) padding-box,linear-gradient(90deg,#4796e4,#847ace,#c3677f) border-box}
+:root[data-h=gemini-cli] .line .p{color:#847ace}
+:root[data-h=mistral-vibe] .line .in{border:2px solid transparent;border-radius:4px;box-shadow:none;background:linear-gradient(var(--code),var(--code)) padding-box,linear-gradient(90deg,#ffd800,#ff8205,#e10500) border-box}
+:root[data-h=mistral-vibe] #copy{border-radius:4px}
 .btn.alt{background:var(--sf);color:var(--fg);box-shadow:inset 0 0 0 1px var(--line)}
 .plug{margin-top:12px;max-width:640px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .plug code{font:400 12px/1.5 var(--mono);letter-spacing:0;text-transform:none;color:var(--fg);opacity:.8;user-select:all;overflow-wrap:anywhere}
@@ -169,7 +191,7 @@ footer a:first-child{margin-right:auto;color:var(--fg)}
  .desk{display:none}
  .year{font-size:52vw;bottom:-4vw}
 }
-@media (max-width:420px){.line{padding-left:14px}#copy{min-width:0;padding:12px}#copy .txt{display:none}.bar nav .hud{display:none}}
+@media (max-width:420px){.line .in{padding-left:14px}#copy{min-width:0;padding:12px}#copy .txt{display:none}.bar nav .hud{display:none}}
 .tab .lbl{display:inline-block;max-width:9em;overflow:hidden;transition:max-width .32s var(--ease-out),opacity .2s}
 .tab[aria-pressed=false] .lbl{max-width:0;opacity:0;margin-left:-8px}
 @media (prefers-reduced-motion:reduce){.tab .lbl{transition:none}}
@@ -203,7 +225,7 @@ footer a:first-child{margin-right:auto;color:var(--fg)}
 
   <p class="step hud rise r2"><b>02</b><span id="where">Let Claude Code roast you</span></p>
   <div class="phone rise r2"><button class="btn" id="send"><span class="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Send it to my computer</span></button></div>
-  <div class="line rise r2" id="line"><span class="p" id="pr" aria-hidden="true">›</span><code id="cmd">npx wrapped-agents</code><button class="btn" id="copy" aria-label="Copy command"><span class="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="txt">Copy</span></span></button></div>
+  <div class="line rise r2" id="line"><div class="in"><span class="p" id="pr" aria-hidden="true">›</span><code id="cmd">wrap my 2026 with npx wrapped-agents</code><button class="btn" id="copy" aria-label="Copy command"><span class="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="txt">Copy</span></span></button></div><div class="meta hud" id="meta" aria-hidden="true"></div></div>
   <p class="sr" aria-live="polite" id="live"></p>
  </section>
 
@@ -233,7 +255,18 @@ const H = {
  'mistral-vibe': { name: 'Mistral Vibe', skin: 'mistral-vibe', path: '~/.vibe', line: 'agent' },
  terminal: { name: 'agentic', skin: 'wrapped', path: 'every agent on this machine', line: 'terminal' },
 };
-const LINE = { agent: 'npx wrapped-agents', terminal: 'npx wrapped-agents' };
+const LINE = { agent: 'wrap my 2026 with npx wrapped-agents', terminal: 'npx wrapped-agents' };
+// each harness's own status line under its input, set up with its best model (Dec 2026)
+const META = {
+ 'claude-code': '<i>Opus 5.5</i><span>⏵⏵ accept edits on</span>',
+ codex: '<i>gpt-6.2-astra high</i><span>100% context left</span>',
+ pi: '<span>~/code</span><i>claude-opus-5-5</i><span>thinking: high</span>',
+ opencode: '<b>Build</b><i>Opus 5.5</i><span>Anthropic</span>',
+ cursor: '<i>∞ Agent ▾</i><span>Opus 5.5 ▾</span>',
+ 'gemini-cli': '<span>~/code</span><i>gemini-4-argon</i><span>sandbox</span>',
+ 'mistral-vibe': '<i>devstral-2</i><span>auto-approve off</span>',
+ terminal: '',
+};
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const tabs = [...document.querySelectorAll('#tabs .tab')], hi = $('#hi'), demo = $('#demo');
 const cmd = $('#cmd'), copy = $('#copy'), who = $('#who'), ink = $('.who svg');
@@ -267,7 +300,8 @@ function apply(k, animate) {
  root.dataset.h = k;
  cmd.textContent = LINE[h.line];
  $('#where').textContent = h.line === 'terminal' ? 'Run in a terminal' : `Let ${h.name} roast you`;
- $('#pr').textContent = h.line === 'terminal' ? '$' : '›';
+ $('#pr').textContent = h.line === 'terminal' ? '$' : k === 'codex' ? '›' : '>';
+ $('#meta').innerHTML = META[k] || '';
  clip();
  $('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
  skin();
