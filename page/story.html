@@ -404,7 +404,7 @@ const CTA = () => `wrap my ${W?.year || 'year'}`;
 // the CTA typed into the current skin's own agent input box (one box, one line; caret blinks live, still in exports)
 const CHAT = {
   'claude-code': { box: 'border:3px solid color-mix(in srgb,currentColor 45%,transparent);border-radius:18px;padding:20px 28px', p: '<b style="opacity:.55">&gt;</b>', cmd: null },
-  codex: { box: 'background:color-mix(in srgb,currentColor 9%,transparent);padding:22px 28px', p: '<b>›</b>', cmd: null },
+  codex: { box: 'background:rgba(255,255,255,.82);color:#0b0b0b;border:2px solid rgba(11,11,11,.08);border-radius:34px;padding:18px 18px 18px 32px;box-shadow:0 8px 24px rgba(40,50,120,.10)', p: '', cmd: null, sans: 1, round: 1, send: '#0b0b0b;color:#fff' },
   'gemini-cli': { box: 'border:3px solid transparent;border-radius:16px;padding:20px 28px;background:linear-gradient(#0b0b0b,#0b0b0b) padding-box,linear-gradient(90deg,#4796e4,#847ace,#c3677f) border-box;color:#f3f0e8', p: '<b style="color:#847ace">&gt;</b>', cmd: '#4796e4' },
   'mistral-vibe': { box: 'border:3px solid transparent;border-radius:6px;padding:20px 28px;background:linear-gradient(#000,#000) padding-box,linear-gradient(90deg,#ffd800,#ff8205,#e10500) border-box;color:#fff', p: '<b style="color:#ff8205">&gt;</b>', cmd: '#ffd800' },
   opencode: { box: 'border-left:8px solid currentColor;background:color-mix(in srgb,currentColor 8%,transparent);padding:22px 28px', p: '', cmd: null, meta: 'Build · wrapped-agents' },
@@ -416,7 +416,7 @@ const foot = () => {
   const c = CHAT[skin === 'qwen-code' ? 'gemini-cli' : skin] || { box: 'border:3px solid currentColor;border-radius:16px;padding:20px 28px', p: '<b>❯</b>', cmd: null };
   const font = c.sans ? 'font:500 34px/1.25 var(--body)' : 'font:500 31px/1.25 var(--fm)';
   const text = `${CTA()} with <span style="${c.cmd ? `color:${c.cmd};` : ''}font-weight:700">${INSTALL}</span><span class="caret"${c.sans ? ' style="width:3px"' : ''}></span>`;
-  const send = c.send ? `<span style="flex:none;margin-left:auto;width:54px;height:54px;border-radius:${c.sans ? 14 : 99}px;display:grid;place-items:center;background:${c.send};font:700 30px/1 var(--body)">↑</span>` : '';
+  const send = c.send ? `<span style="flex:none;margin-left:auto;width:54px;height:54px;border-radius:${c.sans && !c.round ? 14 : 99}px;display:grid;place-items:center;background:${c.send};font:700 30px/1 var(--body)">↑</span>` : '';
   return `<div class="foot" style="display:block;white-space:nowrap"><div class="chat" style="${c.box};${font};letter-spacing:0;text-transform:none;text-align:left">
     <div style="display:flex;align-items:center;gap:16px">${c.p ? `<span style="flex:none">${c.p}</span>` : ''}<span style="overflow:hidden;text-overflow:ellipsis">${text}</span>${c.meta ? '' : send}</div>
     ${c.meta ? `<div style="display:flex;align-items:center;gap:16px;margin-top:14px;font-size:22px;opacity:.6">${c.meta}${send ? `<span style="margin-left:auto;opacity:1">${send}</span>` : ''}</div>` : ''}</div></div>`;

@@ -110,8 +110,10 @@ h1 .ln>span{display:inline-block}
 .meta i{font-style:normal;color:var(--fg)}
 :root[data-h=claude-code] .line .in{background:transparent;border-radius:12px;box-shadow:inset 0 0 0 1px #8a8a8a}
 :root[data-h=claude-code] .line .p{color:#8a8a8a}
-:root[data-h=codex] .line .in{border-radius:4px;box-shadow:none;background:#0b0b0b0f}
-:root[data-h=codex] .line .p{color:var(--fg)}
+:root[data-h=codex] .line .in{border-radius:26px;background:#ffffffd0;box-shadow:inset 0 0 0 1px #0b0b0b14,0 8px 24px #2832780f;padding:8px 8px 8px 22px}
+:root[data-h=codex] .line .p{display:none}
+:root[data-h=codex] .line code{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px}
+:root[data-h=codex] #copy{border-radius:99px}
 :root[data-h=pi] .line .in{background:transparent;border-radius:0;box-shadow:inset 0 1px 0 var(--acc),inset 0 -1px 0 var(--acc);padding-left:4px}
 :root[data-h=opencode] .line .in{border-radius:0;box-shadow:inset 4px 0 0 var(--acc);background:var(--sf);padding:12px 10px 12px 20px}
 :root[data-h=opencode] .line .p{display:none}
@@ -259,7 +261,7 @@ const LINE = { agent: 'wrap my 2026 with npx wrapped-agents', terminal: 'npx wra
 // each harness's own status line under its input, set up with its best model (Dec 2026)
 const META = {
  'claude-code': '<i>Opus 5.5</i><span>⏵⏵ accept edits on</span>',
- codex: '<i>gpt-6.2-astra high</i><span>100% context left</span>',
+ codex: '<i>gpt-6.2-astra</i><span>high</span>',
  pi: '<span>~/code</span><i>claude-opus-5-5</i><span>thinking: high</span>',
  opencode: '<b>Build</b><i>Opus 5.5</i><span>Anthropic</span>',
  cursor: '<i>∞ Agent ▾</i><span>Opus 5.5 ▾</span>',

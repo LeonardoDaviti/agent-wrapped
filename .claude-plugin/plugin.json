@@ -1,6 +1,6 @@
 {
   "name": "agent-wrapped",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Your year with AI coding agents, wrapped: Claude Code, Codex, Pi, Mistral Vibe. Local only.",
   "author": { "name": "leonardodaviti" },
   "homepage": "https://leonardodaviti.github.io/agent-wrapped",
