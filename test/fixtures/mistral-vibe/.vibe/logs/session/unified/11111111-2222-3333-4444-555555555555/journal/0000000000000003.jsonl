@@ -1,0 +1,2 @@
+{"type":"core_projection","payload":{"delta":[{"op":"append_entry","entry":{"id":"user-2","type":"message","createdAt":1773230400000,"updatedAt":1773230401000,"sessionId":"11111111-2222-3333-4444-555555555555","turnId":"turn-1","role":"user","source":"turn_start","content":[{"type":"text","text":"my password is hunter2"}]}}]}}
+garbage

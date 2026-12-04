@@ -1,0 +1,8 @@
+// All harness readers, in display order. Each: { id, label, detect(env), read(env, opts) } (docs/CONTRACT.md §1).
+import * as claudeCode from './claude-code.mjs';
+import * as codex from './codex.mjs';
+import * as pi from './pi.mjs';
+import * as mistralVibe from './mistral-vibe.mjs';
+
+export const readers = [claudeCode, codex, pi, mistralVibe];
+export { claudeCode, codex, pi, mistralVibe };

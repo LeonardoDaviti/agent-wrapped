@@ -1,0 +1,728 @@
+{
+ "schema": 1,
+ "year": 2026,
+ "generatedAt": "2026-12-04T22:00:00+04:00",
+ "handle": {
+  "github": "leonardodaviti",
+  "display": "leonardodaviti",
+  "avatar": null
+ },
+ "coverage": [
+  {
+   "harness": "claude-code",
+   "label": "Claude Code",
+   "from": "2026-04-04",
+   "to": "2026-12-04",
+   "notes": [
+    "transcripts since 2026-10-08; earlier from history.jsonl + stats-cache"
+   ]
+  },
+  {
+   "harness": "pi",
+   "label": "Pi",
+   "from": "2026-04-08",
+   "to": "2026-11-25",
+   "notes": []
+  },
+  {
+   "harness": "codex",
+   "label": "Codex",
+   "from": "2026-09-25",
+   "to": "2026-09-29",
+   "notes": []
+  },
+  {
+   "harness": "mistral-vibe",
+   "label": "Mistral Vibe",
+   "from": "2026-11-30",
+   "to": "2026-12-04",
+   "notes": []
+  }
+ ],
+ "theme": {
+  "skin": "claude-code",
+  "yours": null
+ },
+ "totals": {
+  "prompts": 9946,
+  "sessions": 1282,
+  "activeDays": 219,
+  "streak": {
+   "days": 35,
+   "from": "2026-08-31",
+   "to": "2026-10-04"
+  },
+  "tokens": 67186477338,
+  "cacheShare": 0.97,
+  "toolCalls": 415141,
+  "subagents": 4732
+ },
+ "harnesses": [
+  {
+   "id": "claude-code",
+   "label": "Claude Code",
+   "prompts": 7559,
+   "share": 0.76
+  },
+  {
+   "id": "pi",
+   "label": "Pi",
+   "prompts": 2182,
+   "share": 0.22
+  },
+  {
+   "id": "codex",
+   "label": "Codex",
+   "prompts": 205,
+   "share": 0.02
+  }
+ ],
+ "models": [
+  {
+   "id": "claude-opus-5-5",
+   "label": "Opus 5.5",
+   "tokens": 46428728661,
+   "share": 0.69,
+   "usd": 17140
+  },
+  {
+   "id": "claude-opus-5",
+   "label": "Opus 5",
+   "tokens": 11224096873,
+   "share": 0.17,
+   "usd": 8442
+  },
+  {
+   "id": "gpt-6-astra",
+   "label": "GPT-6 Astra",
+   "tokens": 4697783155,
+   "share": 0.07,
+   "usd": null
+  },
+  {
+   "id": "claude-opus-4-8",
+   "label": "Opus 4.8",
+   "tokens": 1370326142,
+   "share": 0.02,
+   "usd": 1090
+  },
+  {
+   "id": "claude-fable-5",
+   "label": "Fable 5",
+   "tokens": 1021083369,
+   "share": 0.015,
+   "usd": 1704
+  }
+ ],
+ "series": {
+  "months": [
+   0,
+   0,
+   0,
+   111,
+   141,
+   427,
+   538,
+   712,
+   985,
+   1696,
+   2557,
+   393
+  ],
+  "hours": [
+   529,
+   380,
+   100,
+   54,
+   25,
+   5,
+   3,
+   3,
+   28,
+   138,
+   396,
+   629,
+   644,
+   808,
+   766,
+   610,
+   614,
+   808,
+   821,
+   563,
+   544,
+   554,
+   516,
+   408
+  ],
+  "weekdays": [
+   1249,
+   1314,
+   1128,
+   1203,
+   923,
+   955,
+   787
+  ],
+  "days": {
+   "2026-04-04": 3,
+   "2026-04-05": 2,
+   "2026-04-06": 6,
+   "2026-04-07": 8,
+   "2026-04-08": 7,
+   "2026-04-09": 2,
+   "2026-04-10": 13,
+   "2026-04-11": 4,
+   "2026-04-12": 15,
+   "2026-04-13": 6,
+   "2026-04-15": 13,
+   "2026-04-16": 3,
+   "2026-04-17": 5,
+   "2026-04-18": 3,
+   "2026-04-19": 10,
+   "2026-04-20": 9,
+   "2026-04-21": 1,
+   "2026-04-22": 11,
+   "2026-04-23": 5,
+   "2026-04-24": 7,
+   "2026-04-25": 12,
+   "2026-04-26": 4,
+   "2026-04-27": 8,
+   "2026-04-29": 5,
+   "2026-05-01": 13,
+   "2026-05-02": 5,
+   "2026-05-03": 2,
+   "2026-05-04": 23,
+   "2026-05-05": 27,
+   "2026-05-06": 21,
+   "2026-05-07": 18,
+   "2026-05-08": 26,
+   "2026-05-10": 20,
+   "2026-05-11": 22,
+   "2026-05-12": 30,
+   "2026-05-13": 9,
+   "2026-05-14": 21,
+   "2026-05-15": 14,
+   "2026-05-16": 4,
+   "2026-05-17": 24,
+   "2026-05-18": 8,
+   "2026-05-19": 27,
+   "2026-05-20": 14,
+   "2026-05-21": 27,
+   "2026-05-22": 26,
+   "2026-05-23": 13,
+   "2026-05-24": 27,
+   "2026-05-26": 6,
+   "2026-05-27": 8,
+   "2026-05-28": 18,
+   "2026-05-29": 1,
+   "2026-05-30": 12,
+   "2026-05-31": 29,
+   "2026-06-01": 24,
+   "2026-06-02": 31,
+   "2026-06-03": 41,
+   "2026-06-04": 40,
+   "2026-06-05": 18,
+   "2026-06-06": 5,
+   "2026-06-07": 3,
+   "2026-06-08": 10,
+   "2026-06-09": 16,
+   "2026-06-10": 1,
+   "2026-06-11": 5,
+   "2026-06-12": 2,
+   "2026-06-14": 7,
+   "2026-06-15": 16,
+   "2026-06-16": 6,
+   "2026-06-19": 22,
+   "2026-06-20": 5,
+   "2026-06-21": 12,
+   "2026-06-22": 8,
+   "2026-06-23": 43,
+   "2026-06-24": 7,
+   "2026-06-25": 2,
+   "2026-06-26": 45,
+   "2026-06-28": 12,
+   "2026-06-29": 8,
+   "2026-06-30": 24,
+   "2026-07-01": 20,
+   "2026-07-02": 49,
+   "2026-07-05": 50,
+   "2026-07-06": 14,
+   "2026-07-07": 22,
+   "2026-07-08": 2,
+   "2026-07-09": 16,
+   "2026-07-10": 58,
+   "2026-07-11": 57,
+   "2026-07-14": 14,
+   "2026-07-15": 12,
+   "2026-07-16": 38,
+   "2026-07-19": 40,
+   "2026-07-20": 6,
+   "2026-07-21": 55,
+   "2026-07-22": 46,
+   "2026-07-23": 11,
+   "2026-07-24": 20,
+   "2026-07-25": 59,
+   "2026-07-26": 25,
+   "2026-07-28": 11,
+   "2026-07-29": 10,
+   "2026-07-31": 9,
+   "2026-08-01": 74,
+   "2026-08-02": 27,
+   "2026-08-03": 10,
+   "2026-08-04": 73,
+   "2026-08-05": 40,
+   "2026-08-07": 66,
+   "2026-08-08": 16,
+   "2026-08-09": 22,
+   "2026-08-10": 44,
+   "2026-08-11": 32,
+   "2026-08-12": 69,
+   "2026-08-13": 35,
+   "2026-08-14": 68,
+   "2026-08-15": 69,
+   "2026-08-16": 40,
+   "2026-08-17": 2,
+   "2026-08-18": 14,
+   "2026-08-19": 60,
+   "2026-08-20": 36,
+   "2026-08-21": 42,
+   "2026-08-22": 39,
+   "2026-08-23": 59,
+   "2026-08-24": 43,
+   "2026-08-25": 21,
+   "2026-08-26": 39,
+   "2026-08-27": 57,
+   "2026-08-29": 46,
+   "2026-08-30": 39,
+   "2026-08-31": 34,
+   "2026-09-01": 44,
+   "2026-09-03": 79,
+   "2026-09-05": 51,
+   "2026-09-08": 11,
+   "2026-09-09": 7,
+   "2026-09-10": 7,
+   "2026-09-11": 71,
+   "2026-09-13": 65,
+   "2026-09-14": 13,
+   "2026-09-17": 86,
+   "2026-09-18": 44,
+   "2026-09-21": 39,
+   "2026-09-22": 31,
+   "2026-09-23": 29,
+   "2026-09-24": 2,
+   "2026-09-25": 40,
+   "2026-09-26": 30,
+   "2026-09-27": 47,
+   "2026-09-28": 89,
+   "2026-09-29": 88,
+   "2026-09-30": 24,
+   "2026-10-01": 82,
+   "2026-10-02": 14,
+   "2026-10-03": 96,
+   "2026-10-04": 28,
+   "2026-10-05": 97,
+   "2026-10-06": 74,
+   "2026-10-07": 7,
+   "2026-10-08": 45,
+   "2026-10-09": 99,
+   "2026-10-10": 85,
+   "2026-10-11": 90,
+   "2026-10-12": 91,
+   "2026-10-13": 36,
+   "2026-10-14": 98,
+   "2026-10-15": 14,
+   "2026-10-16": 26,
+   "2026-10-17": 17,
+   "2026-10-18": 22,
+   "2026-10-19": 33,
+   "2026-10-20": 31,
+   "2026-10-21": 19,
+   "2026-10-22": 2,
+   "2026-10-23": 2,
+   "2026-10-24": 58,
+   "2026-10-25": 50,
+   "2026-10-27": 86,
+   "2026-10-28": 52,
+   "2026-10-30": 54,
+   "2026-10-31": 104,
+   "2026-11-01": 100,
+   "2026-11-02": 77,
+   "2026-11-03": 42,
+   "2026-11-04": 16,
+   "2026-11-05": 89,
+   "2026-11-06": 20,
+   "2026-11-07": 101,
+   "2026-11-09": 34,
+   "2026-11-10": 36,
+   "2026-11-11": 19,
+   "2026-11-12": 32,
+   "2026-11-15": 30,
+   "2026-11-17": 43,
+   "2026-11-18": 46,
+   "2026-11-19": 61,
+   "2026-11-20": 61,
+   "2026-11-21": 32,
+   "2026-11-22": 48,
+   "2026-11-23": 3,
+   "2026-11-24": 28,
+   "2026-11-25": 64,
+   "2026-11-26": 79,
+   "2026-11-27": 106,
+   "2026-11-28": 40,
+   "2026-11-30": 87,
+   "2026-12-01": 6,
+   "2026-12-04": 100
+  },
+  "race": {
+   "months": [
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11",
+    "2026-12"
+   ],
+   "models": [
+    {
+     "label": "Opus 4.8",
+     "values": [
+      0.07,
+      0.13,
+      0.83,
+      0.35,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "label": "Fable 5",
+     "values": [
+      0.03,
+      0.06,
+      0.39,
+      0.41,
+      0.12,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "label": "Opus 5",
+     "values": [
+      0,
+      0,
+      0,
+      0.6,
+      4.98,
+      5.69,
+      0,
+      0.08,
+      0
+     ]
+    },
+    {
+     "label": "GPT-6 Astra",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      4.7,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "label": "Opus 5.5",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1.99,
+      14.17,
+      26.47,
+      4.28
+     ]
+    }
+   ]
+  }
+ },
+ "spendings": {
+  "usd": 29429,
+  "perDay": 81,
+  "priceDate": "2026-11-03",
+  "unpriced": [
+   "gpt-6-astra"
+  ],
+  "local": [
+   "qwen3.6-35b"
+  ],
+  "byModel": [
+   {
+    "label": "Opus 5.5",
+    "usd": 17140,
+    "tokens": 46428728661
+   },
+   {
+    "label": "Opus 5",
+    "usd": 8442,
+    "tokens": 11224096873
+   },
+   {
+    "label": "Fable 5",
+    "usd": 1704,
+    "tokens": 1021083369
+   },
+   {
+    "label": "Opus 4.8",
+    "usd": 1090,
+    "tokens": 1370326142
+   },
+   {
+    "label": "Fable 5.1 + 5.2",
+    "usd": 939,
+    "tokens": 809839827
+   },
+   {
+    "label": "Sonnet + Haiku",
+    "usd": 112,
+    "tokens": 700000000
+   }
+  ]
+ },
+ "tier": {
+  "score": 2178174,
+  "top": 1,
+  "label": "Top 1%",
+  "power": "Swarm Commander"
+ },
+ "age": {
+  "years": 35,
+  "why": [
+   "17-word prompts",
+   "35-day streak",
+   "20% after 22:00",
+   "19% please"
+  ]
+ },
+ "twin": {
+  "name": "The Marathoner",
+  "match": 91,
+  "why": "198 h in one session"
+ },
+ "awards": [
+  {
+   "id": "harness",
+   "label": "Harness of the Year",
+   "value": "Claude Code",
+   "detail": "76% of prompts",
+   "source": "prompts per harness"
+  },
+  {
+   "id": "model",
+   "label": "Model of the Year",
+   "value": "Opus 5.5",
+   "detail": "69% of tokens",
+   "source": "tokens per model"
+  },
+  {
+   "id": "tokens",
+   "label": "Tokens",
+   "value": "67.2B",
+   "detail": "97% re-read from cache",
+   "source": "usage, de-duplicated"
+  },
+  {
+   "id": "spendings",
+   "label": "Spendings",
+   "value": "≈ $29.4K",
+   "detail": "at API list prices, Nov 2026",
+   "source": "tokens × list price"
+  },
+  {
+   "id": "prompts",
+   "label": "Prompts",
+   "value": "9,946",
+   "detail": "across 3 harnesses",
+   "source": "typed prompts"
+  },
+  {
+   "id": "sessions",
+   "label": "Sessions",
+   "value": "1,282",
+   "detail": "",
+   "source": "session files"
+  },
+  {
+   "id": "streak",
+   "label": "Streak",
+   "value": "35 days",
+   "detail": "Aug 31 – Oct 4",
+   "source": "active days"
+  },
+  {
+   "id": "marathon",
+   "label": "Marathon",
+   "value": "198 h",
+   "detail": "one session, active time",
+   "source": "30-min gaps excluded"
+  },
+  {
+   "id": "swarm",
+   "label": "Swarm",
+   "value": "4,732 agents",
+   "detail": "subagents spawned",
+   "source": "Agent calls + Codex threads"
+  },
+  {
+   "id": "peakHour",
+   "label": "Peak hour",
+   "value": "18:00",
+   "detail": "11% after midnight",
+   "source": "prompt times"
+  },
+  {
+   "id": "politeness",
+   "label": "Politeness",
+   "value": "1,906× please",
+   "detail": "19% of prompts",
+   "source": "prompt text, counted locally"
+  },
+  {
+   "id": "backseat",
+   "label": "Backseat driver",
+   "value": "400× Esc",
+   "detail": "interrupts",
+   "source": "interrupt markers"
+  },
+  {
+   "id": "lines",
+   "label": "Lines written",
+   "value": "1.07M",
+   "detail": "added by agents",
+   "source": "edit diffs"
+  },
+  {
+   "id": "mostResumed",
+   "label": "Most resumed",
+   "value": "42 days",
+   "detail": "one session",
+   "source": "session days"
+  },
+  {
+   "id": "wordOfYear",
+   "label": "Word of the Year",
+   "value": "“run”",
+   "detail": "phrase: “status update”",
+   "source": "prompt words"
+  },
+  {
+   "id": "agentClass",
+   "label": "Agent class",
+   "value": "Swarm Commander",
+   "detail": "",
+   "source": "tier"
+  },
+  {
+   "id": "tier",
+   "label": "Top X%",
+   "value": "Top 1%",
+   "detail": "fixed tiers",
+   "source": "prompts × active days"
+  },
+  {
+   "id": "skill",
+   "label": "Skill of the Year",
+   "value": "emil-design-eng",
+   "detail": "44 runs",
+   "source": "skill calls"
+  },
+  {
+   "id": "rateLimits",
+   "label": "Rate limits",
+   "value": "80 hits",
+   "detail": "",
+   "source": "limit messages"
+  },
+  {
+   "id": "age",
+   "label": "Agentic Age",
+   "value": "35",
+   "detail": "",
+   "source": "rule table"
+  },
+  {
+   "id": "twin",
+   "label": "Agent Twin",
+   "value": "The Marathoner",
+   "detail": "91% match",
+   "source": "rule table"
+  },
+  {
+   "id": "youreRight",
+   "label": "“You’re right”",
+   "value": "106×",
+   "detail": "2 absolutely",
+   "source": "assistant text"
+  },
+  {
+   "id": "modelRace",
+   "label": "Model race",
+   "value": "4.8 → 5 → 5.5",
+   "detail": "",
+   "source": "tokens per month"
+  },
+  {
+   "id": "caps",
+   "label": "ALL CAPS",
+   "value": "2×",
+   "detail": "",
+   "source": "prompt text"
+  },
+  {
+   "id": "screenshots",
+   "label": "Screenshots",
+   "value": "372",
+   "detail": "pasted",
+   "source": "image blocks"
+  },
+  {
+   "id": "compactions",
+   "label": "Compactions",
+   "value": "228",
+   "detail": "",
+   "source": "compact events"
+  },
+  {
+   "id": "prs",
+   "label": "Shipped",
+   "value": "55 PRs",
+   "detail": "4,968 co-authored commits",
+   "source": "git + gh"
+  },
+  {
+   "id": "ctrlZ",
+   "label": "Ctrl+Z Award",
+   "value": "288 undos",
+   "detail": "biggest cleanup 2,810 lines",
+   "source": "git undos + rewinds + asks"
+  }
+ ],
+ "roast": "1,906 pleases, 13 wtfs. Your agent has seen both sides of you.",
+ "privacy": {
+  "projectsHidden": true
+ }
+}

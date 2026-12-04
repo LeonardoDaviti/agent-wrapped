@@ -1,0 +1,45 @@
+{
+ "version": 5,
+ "lastComputedDate": "2026-03-11",
+ "firstSessionDate": "2026-03-10T11:00:00.000Z",
+ "totalSessions": 2,
+ "totalMessages": 15,
+ "dailyActivity": [
+  {
+   "date": "2026-03-10",
+   "messageCount": 10,
+   "sessionCount": 1,
+   "toolCallCount": 4
+  },
+  {
+   "date": "2026-03-11",
+   "messageCount": 5,
+   "sessionCount": 1,
+   "toolCallCount": 3
+  }
+ ],
+ "dailyModelTokens": [
+  {
+   "date": "2026-03-10",
+   "tokensByModel": {
+    "claude-test": 2320
+   }
+  },
+  {
+   "date": "2026-03-11",
+   "tokensByModel": {
+    "claude-test": 2320
+   }
+  }
+ ],
+ "modelUsage": {
+  "claude-test": {
+   "inputTokens": 400,
+   "outputTokens": 200,
+   "cacheReadInputTokens": 4000,
+   "cacheCreationInputTokens": 40,
+   "webSearchRequests": 0,
+   "costUSD": 0
+  }
+ }
+}

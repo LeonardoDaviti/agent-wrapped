@@ -1,0 +1,6 @@
+{"timestamp":"2026-03-10T12:00:05.000Z","type":"session_meta","payload":{"id":"t2","cwd":"/home/u/proj-c","cli_version":"0.1.0","source":{"subagent":{"thread_spawn":{"parent_thread_id":"t1"}}}}}
+{"timestamp":"2026-03-10T12:00:05.000Z","type":"session_meta","payload":{"id":"t1","cwd":"/home/u/proj-c","cli_version":"0.1.0","source":"cli"}}
+{"timestamp":"2026-03-10T12:00:06.000Z","type":"turn_context","payload":{"model":"gpt-test"}}
+{"timestamp":"2026-03-10T12:00:07.000Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"subagent task"}],"internal_chat_message_metadata_passthrough":{"content_item_kinds":["user.text"]}}}
+{"timestamp":"2026-03-10T12:00:08.000Z","type":"response_item","payload":{"type":"function_call","name":"exec","call_id":"c9","arguments":"{\"cmd\":\"ls\"}"}}
+{"timestamp":"2026-03-10T12:00:09.000Z","type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":200,"cached_input_tokens":0,"output_tokens":20}}}}

@@ -1,0 +1,14 @@
+{
+  "name": "agent-wrapped",
+  "version": "0.1.0",
+  "description": "Your year with AI coding agents, wrapped. Claude Code, Codex, Pi, Mistral Vibe. Runs locally; your usage data never leaves your machine.",
+  "type": "module",
+  "bin": { "agent-wrapped": "src/cli.mjs" },
+  "files": ["src", "page", "SKILL.md", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/", "wrap": "node src/cli.mjs" },
+  "keywords": ["wrapped", "year in review", "claude code", "codex", "pi", "mistral vibe", "ai agents", "stats", "agent skill"],
+  "license": "MIT",
+  "author": "leonardodaviti",
+  "repository": { "type": "git", "url": "https://github.com/leonardodaviti/agent-wrapped" }
+}

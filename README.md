@@ -1,0 +1,50 @@
+# Agent Wrapped
+
+**Your year with AI coding agents, wrapped.** A Spotify-Wrapped-style story of your 2026 with Claude Code, Codex, Pi and Mistral Vibe: tokens, harness and model of the year, streaks, how often you said please, how often your agent said "you're right", your agentic age, what it would have cost at API prices, and a roast written by your own agent.
+
+It runs on your computer. **Your usage data never leaves your machine.**
+
+## Get yours
+
+Paste this into Claude Code, Codex, Pi or Mistral Vibe:
+
+```
+Install and run my Agent Wrapped: npx skills add leonardodaviti/agent-wrapped
+```
+
+Or run it yourself in a terminal:
+
+```bash
+npx agent-wrapped
+```
+
+Claude Code plugin:
+
+```bash
+claude plugin install agent-wrapped --marketplace leonardodaviti/agent-wrapped
+```
+
+It opens a story in your browser. The last slide saves images for Instagram stories (1080×1920), X (1200×1600) and Reddit (1080×1350), and its QR code opens your wrap on your phone.
+
+## What it reads
+
+| Harness | Folder |
+|---|---|
+| Claude Code | `~/.claude` (history.jsonl, stats-cache.json, projects/) |
+| Codex | `~/.codex` |
+| Pi | `~/.pi/agent` |
+| Mistral Vibe | `~/.vibe` |
+
+Read-only. Prompt text is counted inside the reader and never stored: credentials, paths, emails and your user/host names are dropped before anything is counted. Project names are hidden on cards by default.
+
+Claude Code deletes transcripts after 30 days by default. To keep next year complete, set `"cleanupPeriodDays": 36500` in `~/.claude/settings.json`.
+
+## Themes
+
+The story wears the brand of the harness you use most, or your own theme from that harness's config. Also: wrapped, Anthropic, Claude Code, Codex, OpenCode, Pi, Hermes, Mistral Vibe (`--skin <name>`).
+
+## Develop
+
+Zero dependencies, Node ≥ 18. `npm test` · `node src/cli.mjs --no-open` · `node src/render.mjs test/fixtures/sample-wrapped.json`. Data flow and formats: [docs/CONTRACT.md](docs/CONTRACT.md).
+
+MIT · logos are trademarks of their owners, used to name the harnesses.

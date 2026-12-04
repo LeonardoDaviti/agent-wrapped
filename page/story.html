@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Agent Wrapped</title>
+<style id="aw-fonts"></style>
+<style id="aw-css">
+:root{--ink:#0b0b0b;--sf:#1b1b1b;--pp:#f3f0e8;--opp:#0b0b0b;--obl:#f3f0e8;--lg:#f3f0e8;--fd:Inter,"Mona Sans",system-ui,sans-serif;--fw:900;--ls:-.045em;--lh:.86;--fst:normal;--fm:"JetBrains Mono","Commit Mono",ui-monospace,monospace;--tt:uppercase;--r:44px;--li:#d6ff3d;--pk:#ff4fb4;--lv:#c9b8ff;--or:#ff6a1f;--bl:#2f3bff;--gr:#35e06a;--fg:#f3f0e8;--bg:#0b0b0b;--paper:#f6f3ea;--body:Inter,"Mona Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{background:#070707}
+body{color:var(--fg);font-family:var(--body);-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* ---------- the stage: one 9:16 frame ---------- */
+#stage{position:relative;height:100vh;height:100dvh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(60% 55% at 50% 42%,color-mix(in srgb,var(--li) 16%,transparent),transparent 70%),#070707}
+#frame{position:relative;overflow:hidden;background:var(--bg);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent;contain:layout paint}
+#frame.boxed{border-radius:22px;box-shadow:0 40px 120px #000a,0 0 0 1px #ffffff14}
+#view{position:absolute;left:0;top:0;transform-origin:0 0}
+#seg{position:absolute;left:10px;right:10px;top:10px;display:flex;gap:4px;z-index:5;pointer-events:none}
+#seg b{flex:1;height:3px;border-radius:2px;background:color-mix(in srgb,var(--chrome,var(--fg)) 28%,transparent);overflow:hidden}
+#seg i{display:block;height:100%;background:var(--chrome,var(--fg));transform-origin:0 0;transform:scaleX(0)}
+.chip{position:absolute;z-index:6;top:24px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--chrome,var(--fg));background:color-mix(in srgb,var(--chrome,var(--fg)) 12%,transparent);opacity:.8;transition:opacity .2s}
+.chip:hover{opacity:1}.chip svg{width:18px;height:18px}
+#b-save{right:12px}
+#toast{position:absolute;z-index:7;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--pp);color:var(--opp);font:600 14px/1 var(--fm);padding:12px 16px;border-radius:99px;white-space:nowrap;transition:opacity .25s,transform .35s cubic-bezier(.2,.9,.3,1.2)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.nav{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#ffffff12;opacity:.55;transition:opacity .2s,background .2s}
+.nav:hover{opacity:1;background:#ffffff24}.nav svg{width:22px;height:22px}
+.nav[hidden]{display:none}
+#cue{position:absolute;bottom:10px;left:50%;margin-left:-14px;width:28px;height:28px;color:#fff;opacity:.35}
+/* ---------- slides: 1080 wide, 1920+ tall, scaled into the frame ---------- */
+.slide{position:absolute;inset:0;overflow:hidden;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;padding:104px 44px 44px;font-family:var(--body);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.slide.x{padding-top:60px}
+.x .pt{padding-top:60px!important}
+.bgr{-webkit-mask:linear-gradient(#000 70%,#0000 92%);mask:linear-gradient(#000 70%,#0000 92%)}
+.H{font-family:var(--fd);font-weight:var(--fw);letter-spacing:var(--ls);line-height:var(--lh);font-style:var(--fst,normal)}
+.M{font-family:var(--fm);text-transform:var(--tt);letter-spacing:.14em;font-weight:600}
+.N{text-transform:none;letter-spacing:.02em}
+.k{color:var(--ink)}
+.row{display:flex;gap:26px}
+.col{display:flex;flex-direction:column}
+.grow{flex:1 1 0;min-height:0}
+.tile{border-radius:var(--r);padding:40px;position:relative;overflow:hidden}
+.lab{font-size:30px;opacity:.62}
+.pill{display:inline-block;border-radius:99px;padding:14px 28px;font-size:30px;background:var(--pp);color:var(--opp);white-space:nowrap}
+.fit{white-space:nowrap}
+.top{flex:none;display:flex;justify-content:space-between;align-items:center;font-size:30px;margin-bottom:46px}
+.foot{flex:none;margin-top:auto;padding-top:34px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.gh{display:inline-flex;align-items:center;gap:12px;white-space:nowrap}
+.gh svg{fill:currentColor;flex:none}
+.logo{flex:none;border-radius:calc(var(--r) * 1.2);background:var(--lg);display:grid;grid-template-columns:repeat(5,1fr);gap:9px;padding:30px}
+.logo i{border-radius:7px}
+.logo{overflow:hidden}
+.logo .lw{grid-column:1/-1;grid-row:1/-1;padding:14px;display:grid;min-width:0;min-height:0;overflow:hidden}
+.logo .lw svg,.mark svg{display:block;width:100%;height:100%;min-height:0}
+.mark{display:grid;place-items:center;flex:none}
+.mark svg{width:100%;height:100%}
+.bar{display:block;height:100%;transform-origin:0 50%}
+.hl{background:var(--ink);color:var(--li);padding:0 14px;border-radius:12px;font-weight:800}
+/* race */
+.race{position:relative}
+.rr{position:absolute;left:0;right:0;top:0;will-change:transform}
+.rr .rn{font-size:54px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+.rr .rn .M{font-size:30px;opacity:.8}
+.rr .rt{height:62px;border-radius:31px;overflow:hidden}
+.rr .rt i{display:block;height:100%;border-radius:31px;transform-origin:0 50%}
+/* heat */
+.heat{display:flex;gap:4px;flex:none}
+.heat b{flex:1;display:flex;flex-direction:column;gap:4px}
+.heat i{aspect-ratio:1;border-radius:3px;background:var(--sf)}
+/* receipt */
+.paper{background:var(--paper);color:#111;border-radius:6px;padding:56px 60px 80px;font:600 31px/1.45 "JetBrains Mono","Commit Mono",monospace;-webkit-mask:radial-gradient(14px at 50% 100%,#0000 98%,#000) 0 0/40px 100%;mask:radial-gradient(14px at 50% 100%,#0000 98%,#000) 0 0/40px 100%;display:flex;flex-direction:column}
+.paper .ln{display:flex;justify-content:space-between;gap:20px}
+.paper .sub{opacity:.55;font-size:25px;margin-bottom:10px}
+.paper hr{border:0;border-top:4px dashed #111;margin:26px 0}
+/* share controls */
+.btn{display:flex;align-items:center;justify-content:center;gap:16px;border-radius:calc(var(--r) * .7 + 10px);font-size:40px;height:118px;padding:0 34px;cursor:pointer;white-space:nowrap}
+.btn svg{width:40px;height:40px;flex:none}
+.seg3{display:flex;border-radius:99px;background:var(--sf);padding:8px;gap:6px}
+.seg3 button{flex:1;height:84px;border-radius:99px;font-size:30px;font-family:var(--fm);font-weight:600;letter-spacing:.04em;opacity:.7}
+.seg3 button[aria-pressed=true]{background:var(--fg);color:var(--bg);opacity:1}
+.sw{width:64px;height:64px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 3px #ffffff30}
+.sw[aria-pressed=true]{outline:5px solid var(--fg);outline-offset:6px}
+.tog{display:flex;align-items:center;gap:22px;font-size:32px}
+.tog i{width:96px;height:56px;border-radius:28px;background:var(--sf);position:relative;flex:none;transition:background .2s}
+.tog i::after{content:"";position:absolute;left:6px;top:6px;width:44px;height:44px;border-radius:50%;background:var(--fg);transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
+.tog[aria-pressed=true] i{background:var(--li)}
+.tog[aria-pressed=true] i::after{transform:translateX(40px);background:var(--ink)}
+.qr{background:#fff;border-radius:22px;padding:18px;flex:none}
+.qr svg{display:block;width:100%;height:100%}
+/* ---------- wall overlay ---------- */
+#wall{position:fixed;inset:0;z-index:20;background:#000d;display:grid;place-items:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#wall[hidden]{display:none}
+#wall-card{position:relative;overflow:hidden;border-radius:18px;box-shadow:0 40px 120px #000c}
+#wall-card>div{position:absolute;left:0;top:0;transform-origin:0 0;width:1080px;height:1920px}
+.wbar{position:fixed;top:16px;right:16px;display:flex;gap:10px}
+.wbar button{width:46px;height:46px;border-radius:50%;background:#ffffff1f;color:#fff;display:grid;place-items:center}
+.wbar svg{width:20px;height:20px}
+/* ---------- report ---------- */
+#report{background:var(--bg);color:var(--fg);padding:72px 22px 120px;min-height:60vh}
+#report .in{max-width:1040px;margin:0 auto}
+#report h2{font-size:clamp(44px,9vw,96px);margin:10px 0 34px}
+#report h3{font-size:15px;margin:54px 0 16px;opacity:.6}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.rc{background:var(--sf);border-radius:min(var(--r),22px);padding:18px 20px;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.rc .M{font-size:12px;opacity:.7}
+.rc .H{font-size:34px;line-height:1;margin:6px 0 2px;overflow-wrap:anywhere}
+.rc p{font-size:14px;opacity:.85}
+.rc small{margin-top:auto;font:500 11px/1.3 var(--fm);opacity:.5}
+.rl{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 14px/1.5 var(--fm);padding:12px 0;border-top:1px solid color-mix(in srgb,var(--fg) 14%,transparent)}
+.rl b{font-weight:700;min-width:140px}
+.rl span{opacity:.7}
+#host{position:fixed;left:-40000px;top:0;pointer-events:none;contain:strict}
+@media (prefers-reduced-motion:reduce){#toast,.tog i,.tog i::after{transition:none}}
+</style>
+</head><body>
+<main id="stage">
+ <div id="frame" role="region" aria-label="Story">
+  <div id="view"></div>
+  <div id="seg"></div>
+  <button id="b-save" class="chip" aria-label="Save this slide" title="Save this slide (S)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg></button>
+  <div id="toast" role="status"></div>
+ </div>
+ <button class="nav" id="b-prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+ <button class="nav" id="b-next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+ <svg id="cue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+</main>
+<section id="report" aria-label="Report"></section>
+<div id="wall" hidden><div id="wall-card"></div><div class="wbar"><button data-act="save-wall" aria-label="Save card" title="Save card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg></button><button data-act="close-wall" aria-label="Close" title="Close (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+<div id="host" aria-hidden="true"></div>
+<script id="aw-data"></script>
+<script>
+(() => {
+'use strict';
+// <qr> · QR encoder: byte mode, ECC M, versions 1–15, all 8 masks scored (ISO 18004 penalty rules)
+const QR = (() => {
+  // [ecc codewords per block, [blocks, data codewords], [blocks, data codewords]?] for ECC level M
+  const M = [null, [10, [1, 16]], [16, [1, 28]], [26, [1, 44]], [18, [2, 32]], [24, [2, 43]], [16, [4, 27]], [18, [4, 31]],
+    [22, [2, 38], [2, 39]], [22, [3, 36], [2, 37]], [26, [4, 43], [1, 44]], [30, [1, 50], [4, 51]], [22, [6, 36], [2, 37]],
+    [22, [8, 37], [1, 38]], [24, [4, 40], [5, 41]], [24, [5, 41], [5, 42]]];
+  const ALIGN = [null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50],
+    [6, 30, 54], [6, 32, 58], [6, 34, 62], [6, 26, 46, 66], [6, 26, 48, 70]];
+  const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+  for (let i = 0, x = 1; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 0x11d; }
+  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+  const mul = (a, b) => a && b ? EXP[LOG[a] + LOG[b]] : 0;
+  const gen = deg => { let g = [1]; for (let i = 0; i < deg; i++) { const n = new Array(g.length + 1).fill(0); g.forEach((c, j) => { n[j] ^= c; n[j + 1] ^= mul(c, EXP[i]); }); g = n; } return g; };
+  const ecc = (data, deg) => { const g = gen(deg), r = new Array(deg).fill(0); for (const b of data) { const f = b ^ r.shift(); r.push(0); for (let j = 0; j < deg; j++) r[j] ^= mul(g[j + 1], f); } return r; };
+  const dataCw = v => M[v].slice(1).reduce((s, [n, d]) => s + n * d, 0);
+  const capacity = v => Math.floor((dataCw(v) * 8 - 4 - (v < 10 ? 8 : 16)) / 8);
+  const formatBits = mask => { const d = (0 << 3) | mask; let r = d; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537); return ((d << 10) | (r & 0x3ff)) ^ 0x5412; };
+  const MASKS = [(x, y) => (x + y) % 2 == 0, (x, y) => y % 2 == 0, (x, y) => x % 3 == 0, (x, y) => (x + y) % 3 == 0,
+    (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 == 0, (x, y) => x * y % 2 + x * y % 3 == 0,
+    (x, y) => (x * y % 2 + x * y % 3) % 2 == 0, (x, y) => ((x + y) % 2 + x * y % 3) % 2 == 0];
+  function penalty(m, n) {
+    let p = 0;
+    const line = get => { // rule 1 (runs of 5+) and rule 3 (1:1:3:1:1 finder look-alikes next to 4 light modules)
+      let run = 1;
+      for (let i = 1; i <= n; i++) { if (i < n && get(i) === get(i - 1)) run++; else { if (run >= 5) p += run - 2; run = 1; } }
+      for (let i = 0; i + 7 <= n; i++) {
+        if (get(i) && !get(i + 1) && get(i + 2) && get(i + 3) && get(i + 4) && !get(i + 5) && get(i + 6)) {
+          const light = (a, b) => { for (let k = a; k < b; k++) if (k >= 0 && k < n && get(k)) return false; return true; };
+          if (light(i - 4, i) || light(i + 7, i + 11)) p += 40;
+        }
+      }
+    };
+    for (let y = 0; y < n; y++) line(x => m[y][x]);
+    for (let x = 0; x < n; x++) line(y => m[y][x]);
+    let dark = 0;
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      if (m[y][x]) dark++;
+      if (x < n - 1 && y < n - 1 && m[y][x] === m[y][x + 1] && m[y][x] === m[y + 1][x] && m[y][x] === m[y + 1][x + 1]) p += 3;
+    }
+    return p + Math.floor(Math.abs(dark * 20 - n * n * 10) / (n * n)) * 10; // rule 4
+  }
+  /** text → { version, size, mask, modules: boolean[y][x] }; throws above version 15 */
+  function encode(text, { minVersion = 1, mask: forceMask } = {}) {
+    const bytes = [...new TextEncoder().encode(text)];
+    let v = minVersion; while (v <= 15 && capacity(v) < bytes.length) v++;
+    if (v > 15) throw new Error(`QR payload too big: ${bytes.length} bytes > ${capacity(15)}`);
+    const bits = [], put = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+    put(4, 4); put(bytes.length, v < 10 ? 8 : 16); bytes.forEach(b => put(b, 8));
+    put(0, Math.min(4, dataCw(v) * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+    const cw = []; for (let i = 0; i < bits.length; i += 8) cw.push(bits.slice(i, i + 8).reduce((a, b) => a * 2 + b, 0));
+    for (let pad = 0xec; cw.length < dataCw(v); pad ^= 0xec ^ 0x11) cw.push(pad);
+    const [ec, ...groups] = M[v], blocks = []; let k = 0;
+    groups.forEach(([n, d]) => { for (let i = 0; i < n; i++) { const b = cw.slice(k, k += d); blocks.push([b, ecc(b, ec)]); } });
+    const out = [], maxD = Math.max(...blocks.map(b => b[0].length));
+    for (let i = 0; i < maxD; i++) blocks.forEach(([d]) => i < d.length && out.push(d[i]));
+    for (let i = 0; i < ec; i++) blocks.forEach(([, e]) => out.push(e[i]));
+    const n = v * 4 + 17, mod = Array.from({ length: n }, () => new Array(n).fill(false)), fn = Array.from({ length: n }, () => new Array(n).fill(false));
+    const set = (x, y, on) => { mod[y][x] = on; fn[y][x] = true; };
+    for (let i = 0; i < n; i++) { set(6, i, i % 2 == 0); set(i, 6, i % 2 == 0); }
+    [[3, 3], [n - 4, 3], [3, n - 4]].forEach(([cx, cy]) => {
+      for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
+        const x = cx + dx, y = cy + dy, d = Math.max(Math.abs(dx), Math.abs(dy));
+        if (x >= 0 && x < n && y >= 0 && y < n) set(x, y, d != 2 && d != 4);
+      }
+    });
+    const al = ALIGN[v], L = al.length;
+    for (let i = 0; i < L; i++) for (let j = 0; j < L; j++) {
+      if ((i == 0 && j == 0) || (i == 0 && j == L - 1) || (i == L - 1 && j == 0)) continue;
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(al[i] + dx, al[j] + dy, Math.max(Math.abs(dx), Math.abs(dy)) != 1);
+    }
+    const drawFormat = mask => {
+      const b = formatBits(mask), bit = i => ((b >>> i) & 1) == 1;
+      for (let i = 0; i <= 5; i++) set(8, i, bit(i));
+      set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8));
+      for (let i = 9; i < 15; i++) set(14 - i, 8, bit(i));
+      for (let i = 0; i < 8; i++) set(n - 1 - i, 8, bit(i));
+      for (let i = 8; i < 15; i++) set(8, n - 15 + i, bit(i));
+      set(8, n - 8, true);
+    };
+    drawFormat(0);
+    if (v >= 7) {
+      let r = v; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1f25);
+      const b = (v << 12) | r;
+      for (let i = 0; i < 18; i++) { const on = ((b >>> i) & 1) == 1, a = n - 11 + i % 3, c = Math.floor(i / 3); set(a, c, on); set(c, a, on); }
+    }
+    let i = 0;
+    for (let right = n - 1; right >= 1; right -= 2) {
+      if (right == 6) right = 5;
+      for (let vert = 0; vert < n; vert++) for (let j = 0; j < 2; j++) {
+        const x = right - j, up = ((right + 1) & 2) == 0, y = up ? n - 1 - vert : vert;
+        if (!fn[y][x]) { mod[y][x] = i < out.length * 8 && ((out[i >>> 3] >>> (7 - (i & 7))) & 1) == 1; i++; }
+      }
+    }
+    const apply = mk => { for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!fn[y][x] && MASKS[mk](x, y)) mod[y][x] = !mod[y][x]; };
+    let best = forceMask ?? -1;
+    if (best < 0) {
+      let bp = Infinity;
+      for (let mk = 0; mk < 8; mk++) { apply(mk); drawFormat(mk); const p = penalty(mod, n); if (p < bp) { bp = p; best = mk; } apply(mk); }
+    }
+    apply(best); drawFormat(best);
+    return { version: v, size: n, mask: best, modules: mod };
+  }
+  return { encode, ecc, formatBits, capacity };
+})();
+// </qr>
+
+// <b64u> · base64url of UTF-8
+const B64U = {
+  enc: s => { const b = new TextEncoder().encode(s); let t = ''; for (let i = 0; i < b.length; i += 0x8000) t += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); },
+  dec: s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; const t = atob(s); return new TextDecoder().decode(Uint8Array.from(t, c => c.charCodeAt(0))); },
+};
+// </b64u>
+
+/* ================= data ================= */
+// <share>
+const SITE = 'https://leonardodaviti.github.io/agent-wrapped/', REPO = 'leonardodaviti/agent-wrapped';
+const HARNESS = { 'claude-code': 'Claude Code', codex: 'Codex', pi: 'Pi', 'mistral-vibe': 'Mistral Vibe', opencode: 'OpenCode', hermes: 'Hermes', 'gemini-cli': 'Gemini CLI', cursor: 'Cursor', copilot: 'Copilot CLI', goose: 'Goose', aider: 'Aider', cline: 'Cline' };
+const LABELS = { harness: 'Harness of the Year', model: 'Model of the Year', tokens: 'Tokens', spendings: 'Spendings', prompts: 'Prompts', sessions: 'Sessions', streak: 'Streak', marathon: 'Marathon', swarm: 'Swarm', peakHour: 'Peak hour', politeness: 'Politeness', backseat: 'Backseat driver', lines: 'Lines written', mostResumed: 'Most resumed', wordOfYear: 'Word of the Year', agentClass: 'Agent class', tier: 'Top X%', skill: 'Skill of the Year', rateLimits: 'Rate limits', age: 'Agentic Age', twin: 'Agent Twin', youreRight: '“You’re right”', modelRace: 'Model race', caps: 'ALL CAPS', screenshots: 'Screenshots', compactions: 'Compactions', prs: 'Shipped', ctrlZ: 'Ctrl+Z Award', roast: 'Roast' };
+// order in which award values ride along in the QR link (most wanted first)
+const QR_AWARDS = ['peakHour', 'politeness', 'backseat', 'youreRight', 'spendings', 'marathon', 'wordOfYear', 'lines', 'ctrlZ', 'prs', 'skill', 'rateLimits', 'mostResumed', 'screenshots', 'caps', 'compactions', 'modelRace'];
+
+/** the compact subset that travels in the #d= fragment; drops optional fields until the QR fits (v15, ECC M) */
+function compact(W, maxBytes = QR.capacity(15)) {
+  const t = W.totals || {}, aw = Object.fromEntries((W.awards || []).map(a => [a.id, a.value]));
+  const base = { v: 1, y: W.year, h: W.handle?.github || W.handle?.display || '', s: W.theme?.skin || 'wrapped',
+    t: [t.prompts || 0, t.sessions || 0, t.activeDays || 0, t.streak?.days || 0, Math.round((t.tokens || 0) / 1e6), Math.round((t.cacheShare || 0) * 100), t.subagents || 0] };
+  const pc = x => Math.round((x || 0) * 100);
+  const extras = [
+    o => W.harnesses?.length && (o.H = W.harnesses.slice(0, 2).map(h => [h.id, pc(h.share)])),
+    o => W.models?.length && (o.M = W.models.slice(0, 1).map(m => [m.label, pc(m.share)])),
+    o => W.tier && (o.T = [W.tier.label]),
+    o => W.age?.years != null && (o.A = W.age.years),
+    o => W.twin && (o.X = [W.twin.name, W.twin.match]),
+    o => W.roast && (o.r = W.roast),
+    o => W.harnesses?.length > 2 && (o.H = W.harnesses.slice(0, 3).map(h => [h.id, pc(h.share)])),
+    o => W.tier?.power && (o.T = [W.tier.label, W.tier.power]),
+    o => W.models?.length > 1 && (o.M = W.models.slice(0, 3).map(m => [m.label, pc(m.share)])),
+    ...QR_AWARDS.map(id => o => aw[id] && ((o.a = o.a || {})[id] = aw[id])),
+    o => W.twin?.why && (o.X = [W.twin.name, W.twin.match, W.twin.why]),
+    o => W.spendings?.usd && (o.u = [W.spendings.usd, W.spendings.perDay || 0]),
+  ];
+  const size = o => SITE.length + 3 + B64U.enc(JSON.stringify(o)).length;
+  let o = base;
+  for (const add of extras) { const n = structuredClone(o); if (add(n) && size(n) <= maxBytes) o = n; }
+  return o;
+}
+const shareURL = W => SITE + '#d=' + B64U.enc(JSON.stringify(compact(W)));
+
+/** #d= payload → a Wrapped-shaped object (fields not carried stay empty and their slides are skipped) */
+function expand(c) {
+  const t = c.t || [];
+  const awards = Object.entries(c.a || {}).map(([id, value]) => ({ id, label: LABELS[id] || id, value, detail: '', source: '' }));
+  if (c.u) awards.push({ id: 'spendings', label: 'Spendings', value: '≈ $' + Math.round(c.u[0]).toLocaleString('en-US'), detail: '', source: '' });
+  return { schema: 1, year: c.y, viewer: true, handle: { github: c.h || null, display: c.h || '' }, coverage: [],
+    theme: { skin: c.s || 'wrapped', yours: null },
+    totals: { prompts: t[0], sessions: t[1], activeDays: t[2], streak: { days: t[3] }, tokens: (t[4] || 0) * 1e6, cacheShare: (t[5] || 0) / 100, subagents: t[6] },
+    harnesses: (c.H || []).map(([id, s]) => ({ id, label: HARNESS[id] || id, share: s / 100 })),
+    models: (c.M || []).map(([label, s]) => ({ label, share: s / 100 })),
+    series: {}, spendings: c.u ? { usd: c.u[0], perDay: c.u[1], byModel: [] } : null,
+    tier: c.T ? { label: c.T[0], power: c.T[1] || '' } : null, age: c.A != null ? { years: c.A, why: [] } : null,
+    twin: c.X ? { name: c.X[0], match: c.X[1], why: c.X[2] || '' } : null, awards, roast: c.r || null, privacy: { projectsHidden: true } };
+}
+// </share>
+
+let W = window.WRAPPED || null;
+const VIEWER = !W && /^#d=/.test(location.hash);
+if (VIEWER) { try { W = expand(JSON.parse(B64U.dec(location.hash.slice(3)))); } catch (e) { W = null; } }
+const LOGOS = window.AW_LOGOS || {};
+const Q = new URLSearchParams(location.search);
+const STATIC = Q.get('static') === '1';
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ================= skins ================= */
+const SK = {
+  wrapped: {},
+  anthropic: { bg: '#faf9f5', fg: '#141413', ink: '#141413', sf: '#e8e6dc', pp: '#141413', opp: '#faf9f5', lg: '#d97757', obl: '#faf9f5', li: '#d97757', pk: '#6a9bcc', lv: '#e8e6dc', or: '#788c5d', bl: '#141413', gr: '#d97757', fd: '"Source Serif 4",serif', fw: '600', ls: '-.025em', lh: '.98', r: '4px', fm: '"Commit Mono",monospace', tt: 'none', logo: 'anthropic' },
+  'claude-code': { bg: '#141413', fg: '#ffffff', ink: '#141413', sf: '#373737', pp: '#faf9f5', opp: '#141413', lg: '#faf9f5', obl: '#ffffff', li: '#d77757', pk: '#b1b9f9', lv: '#af87ff', or: '#d4a27f', bl: '#373737', gr: '#d77757', fd: '"JetBrains Mono",monospace', fw: '800', ls: '-.06em', lh: '.95', r: '12px', logo: 'claude-code' },
+  codex: { bg: 'radial-gradient(60% 40% at 20% 10%,#dbdffe,transparent),radial-gradient(70% 50% at 90% 60%,#a4cdfb,transparent),radial-gradient(80% 50% at 10% 100%,#7b7fe5,transparent),#eef0ff', fg: '#000000', ink: '#000000', sf: '#ffffff99', pp: '#000000', opp: '#ffffff', lg: '#ffffff', obl: '#ffffff', li: '#ffffff', pk: '#dbdffe', lv: '#a4cdfb', or: '#63a8f8', bl: '#7b7fe5', gr: '#3b82f6', fd: 'Inter,sans-serif', fw: '600', ls: '-.05em', lh: '.92', r: '40px', logo: 'codex' },
+  opencode: { bg: '#0a0a0a', fg: '#eeeeee', ink: '#0a0a0a', sf: '#1e1e1e', pp: '#eeeeee', opp: '#0a0a0a', lg: '#0a0a0a', obl: '#eeeeee', li: '#fab283', pk: '#9d7cd8', lv: '#5c9cf5', or: '#eeeeee', bl: '#4b4b4b', gr: '#fab283', fd: 'OpenMono,monospace', fw: '800', ls: '-.07em', lh: '.95', r: '0px', fm: 'OpenMono,monospace', logo: 'opencode' },
+  pi: { bg: 'linear-gradient(#ffffff0a 2px,transparent 2px) 0 0/40px 40px,linear-gradient(90deg,#ffffff0a 2px,transparent 2px) 0 0/40px 40px,#0d1116', fg: '#ebe7e4', ink: '#0d1116', sf: '#161d27', pp: '#ebe7e4', opp: '#0d1116', lg: '#ebe7e4', obl: '#ebe7e4', li: '#6a9fcc', pk: '#f09082', lv: '#f1be58', or: '#4d9abf', bl: '#161d27', gr: '#6a9fcc', fd: '"EB Garamond",Georgia,serif', fw: '500', ls: '-.03em', lh: '.9', r: '0px', fst: 'italic', fm: '"Commit Mono",monospace', logo: 'pi' },
+  hermes: { bg: '#1a1a2e', fg: '#fff8dc', ink: '#1a1a2e', sf: '#24243c', pp: '#ffd700', opp: '#1a1a2e', lg: '#fdfdfd', obl: '#fdfdfd', li: '#ffd700', pk: '#ffbf00', lv: '#fff8dc', or: '#cd7f32', bl: '#0000f2', gr: '#ffd700', fd: 'Oswald,sans-serif', fw: '600', ls: '-.01em', lh: '.95', r: '2px', fm: '"Mona Sans",sans-serif', logo: 'hermes' },
+  'mistral-vibe': { bg: '#1d1d2a', fg: '#f5f4ef', ink: '#1d1d2a', sf: '#2c2c3c', pp: '#ff8204', opp: '#1d1d2a', lg: '#2c2c3c', obl: '#1d1d2a', li: '#ffaf01', pk: '#fa500f', lv: '#ff8204', or: '#e51300', bl: '#55b3fb', gr: '#ff8204', fd: 'Inter,sans-serif', fw: '900', ls: '-.045em', lh: '.86', r: '0px', fm: '"DM Mono",monospace', logo: 'mistral-vibe' },
+};
+const TOKENS = ['bg', 'fg', 'ink', 'sf', 'pp', 'opp', 'lg', 'obl', 'li', 'pk', 'lv', 'or', 'bl', 'gr', 'fd', 'fw', 'fst', 'ls', 'lh', 'fm', 'tt', 'r'];
+if (W?.theme?.yours && typeof W.theme.yours === 'object') {
+  const y = {}; for (const k of TOKENS) if (W.theme.yours[k] != null) y[k] = String(W.theme.yours[k]);
+  SK.yours = { ...y, logo: W.harnesses?.[0]?.id };
+}
+const SKINS = Object.keys(SK);
+// free bundled faces stand in when a brand face is not installed (all OFL, inlined by render.mjs)
+const withFallback = v => v.replace(/(^|,)\s*Inter\b(?![^,]*")/, '$1Inter,"Mona Sans"').replace(/"JetBrains Mono"/, '"JetBrains Mono","Commit Mono"').replace(/"EB Garamond"/, '"EB Garamond",Lora');
+let skin = SK[Q.get('skin')] ? Q.get('skin') : SK[W?.theme?.skin] ? W.theme.skin : 'wrapped';
+function applySkin(name) {
+  skin = SK[name] ? name : 'wrapped';
+  const st = document.documentElement.style, k = SK[skin];
+  TOKENS.forEach(t => st.removeProperty('--' + t));
+  for (const [a, b] of Object.entries(k)) if (a !== 'logo') st.setProperty('--' + a, a === 'fd' || a === 'fm' ? withFallback(b) : b);
+  document.documentElement.dataset.skin = skin;
+}
+
+/* ================= helpers ================= */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const N = n => Math.round(n || 0).toLocaleString('en-US');
+const unit = n => n >= 1e12 ? [1e12, 'T'] : n >= 1e9 ? [1e9, 'B'] : n >= 1e6 ? [1e6, 'M'] : null;
+const BIG = (n, ref = n) => { const u = unit(ref); return u ? (n / u[0]).toFixed(1) + u[1] : N(n); };
+const USD = n => '$' + N(n);
+const FMT = { n: (v) => N(v), b: (v, to) => BIG(v, to), u: (v) => USD(v), p: (v) => Math.round(v) + '%' };
+const num = s => { const m = String(s ?? '').match(/[\d][\d,]*(\.\d+)?/); return m ? +m[0].replace(/,/g, '') : null; };
+const AW = id => (W?.awards || []).find(a => a.id === id);
+const C = v => `var(--${v})`;
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const md = s => { const m = /^(\d{4})-(\d\d)(?:-(\d\d))?/.exec(s || ''); return m ? MON[+m[2] - 1] + (m[3] ? ' ' + +m[3] : '') : ''; };
+const projects = () => [...new Set([...(W?.privacy?.projects || []), ...(W?.projects || []).map(p => p?.name || p), ...(W?.awards || []).map(a => a.project)].filter(p => typeof p === 'string' && p.length > 1))];
+let hideProjects = W?.privacy?.projectsHidden !== false;
+const red = s => { s = String(s ?? ''); if (!hideProjects) return s; for (const p of projects()) s = s.split(p).join('▒▒▒▒'); return s; };
+const T = () => W.totals || {};
+const handle = () => W.handle?.display || W.handle?.github || '';
+const GH = px => `<svg viewBox="0 0 24 24" style="width:${px}px;height:${px}px" aria-hidden="true"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg>`; // primer/octicons (MIT)
+let uid = 0;
+/** a brand logo with ids made unique, so two copies on one page never fight over a gradient */
+const mark = id => { const s = LOGOS[id]; if (!s) return ''; const u = 'u' + (++uid); return s.replace(/\bid="([^"]+)"/g, `id="$1${u}"`).replace(/url\(#([^)]+)\)/g, `url(#$1${u})`).replace(/href="#([^"]+)"/g, `href="#$1${u}"`); };
+const logoTile = (px = 264) => {
+  const id = SK[skin].logo;
+  if (id && LOGOS[id]) return `<div class="logo in" style="width:${px}px;height:${px}px;padding:${px * .114}px"><div class="lw">${mark(id)}</div></div>`;
+  const m = '0101011111011101101110001', g = px / 264;
+  return `<div class="logo in" style="width:${px}px;height:${px}px;padding:${30 * g}px;gap:${9 * g}px">${[...m].map((b, i) => `<i style="border-radius:${7 * g}px;background:${b == '1' ? C(['li', 'li', 'pk', 'li', 'bl'][i % 5]) : 'transparent'}"></i>`).join('')}</div>`;
+};
+const top = (dark) => `<div class="top M N in"${dark ? ' style="color:var(--ink)"' : ''}><span class="gh">${GH(32)}${esc(handle())}${W.year ? `<span style="opacity:.55">· ${W.year}</span>` : ''}</span></div>`;
+const foot = () => `<div class="foot"><span class="H" style="font-size:48px;white-space:nowrap">■ Agent Wrapped</span><span class="M N gh" style="font-size:31px;letter-spacing:0">${GH(36)}${REPO}</span></div>`;
+const cnt = (v, f = 'n', to = v) => `<span data-n="${v}" data-f="${f}" data-to="${to}">${FMT[f](v, to)}</span>`;
+const COLORS = ['li', 'pk', 'lv', 'or', 'bl'];
+
+/* ================= slides ================= */
+// every slide: html(o) → markup at its final state; run(el) → motion only (never needed for a correct still)
+const S = {};
+
+S.tokens = {
+  ok: () => T().tokens > 0, dur: 5500, chrome: 'ink',
+  html: () => {
+    const t = T().tokens, hp = t / 1.45e6, line = hp >= 10
+      ? `That’s every Harry Potter book, read <b class="hl">${N(+hp.toPrecision(2))}</b> times.`
+      : `That’s <b class="hl">${N(Math.max(1, t / 1.2e5))}</b> novels’ worth of words.`;
+    const pills = [T().cacheShare ? Math.round(T().cacheShare * 100) + '% re-read from cache' : '', T().toolCalls ? N(T().toolCalls) + ' tool calls' : ''].filter(Boolean);
+    return `<div class="slide" style="background:var(--li);color:var(--ink)">${top(1)}
+      <div class="M in" style="font-size:40px">This year your agents burned</div><div class="grow"></div>
+      <div class="H fit in" style="font-size:300px">${cnt(t, 'b')}</div><div class="H in" style="font-size:130px;margin-top:14px">tokens.</div>
+      <div class="grow"></div>
+      <div class="in" style="font-size:56px;font-weight:700;line-height:1.18;max-width:920px">${line}</div>
+      <div class="row in" style="margin-top:56px;gap:16px;flex-wrap:wrap">${pills.map(p => `<span class="pill M N" style="background:var(--ink);color:var(--li)">${p}</span>`).join('')}</div>
+      ${foot()}</div>`;
+  },
+};
+
+S.harness = {
+  ok: () => W.harnesses?.length > 0, dur: 5000,
+  html: () => {
+    const H = W.harnesses.slice(0, 4), w = H[0], total = T().prompts;
+    return `<div class="slide">${top()}
+      <div class="M lab in">The ${W.year || ''} Agent Awards</div><div class="H in" style="font-size:132px;margin-top:24px">Harness of<br>the Year</div>
+      <div class="grow" style="min-height:60px"></div>
+      <div class="tile in col" style="background:var(--li);color:var(--ink);height:400px;margin-bottom:26px">
+        <div class="row" style="justify-content:space-between;align-items:flex-start">
+          ${LOGOS[w.id] ? `<div class="mark" style="width:150px;height:150px;border-radius:calc(var(--r) * .8);background:var(--ink);padding:26px">${mark(w.id)}</div>` : '<span class="H" style="font-size:110px">✦</span>'}
+          <div style="text-align:right"><div class="H" style="font-size:96px">${cnt(Math.round(w.share * 100), 'p')}</div>${w.prompts ? `<div class="M N" style="font-size:28px;margin-top:10px">${N(w.prompts)} prompts</div>` : ''}</div></div>
+        <div class="H fit" style="font-size:120px;margin-top:auto">${esc(w.label || HARNESS[w.id] || w.id)}</div></div>
+      ${H.slice(1).map(h => `<div class="tile in" style="background:var(--sf);height:150px;margin-bottom:22px;display:flex;align-items:center;padding:0 40px">
+        <span class="H fit" style="font-size:62px;flex:1;min-width:0">${esc(h.label || HARNESS[h.id] || h.id)}</span><span class="M" style="font-size:34px">${Math.round(h.share * 100)}%</span>
+        <i class="bar" style="position:absolute;left:40px;right:40px;bottom:24px;height:12px;border-radius:6px;background:var(--pk);transform:scaleX(${Math.max(.015, h.share)})"></i></div>`).join('')}
+      ${total ? `<div class="M lab in" style="margin-top:10px">of ${N(total)} prompts</div>` : ''}
+      ${foot()}</div>`;
+  },
+  run: el => $$('.bar', el).forEach((b, i) => grow(b, 'scaleX', 500 + i * 120)),
+};
+
+// model race: month by month, then the year
+function raceFrames() {
+  const R = W.series?.race;
+  if (R?.months?.length > 1 && R.models?.length) {
+    const models = R.models.map(m => m.label), F = R.months.map((m, i) => ({ label: MON[+m.slice(5, 7) - 1] || m, vals: R.models.map(x => +x.values[i] || 0) }));
+    // the year frame: the model totals when the stats engine gave them (same numbers as Model of the Year), else the month sums
+    const tok = R.models.map(x => (W.models || []).find(m => m.label === x.label)?.tokens);
+    const all = tok.every(v => v > 0);
+    F.push({ label: String(W.year || ''), vals: all ? tok : R.models.map(x => x.values.reduce((a, b) => a + (+b || 0), 0)), tot: all && T().tokens || 0, year: 1 });
+    return { models, F };
+  }
+  return { models: (W.models || []).map(m => m.label), F: [{ label: String(W.year || ''), vals: (W.models || []).map(m => m.share || 0), tot: 1, year: 1 }] };
+}
+const RACE_ROW = 168;
+S.race = {
+  ok: () => raceFrames().F.length > 1 || raceFrames().models.length > 1, dur: () => raceFrames().F.length > 1 ? 9500 : 5000,
+  html: () => {
+    const { models, F } = raceFrames(), fin = F.at(-1).vals, rank = order(fin), n = Math.min(models.length, 6);
+    const col = i => C(COLORS[rank.indexOf(i) % 5]), tot = F.at(-1).tot || fin.reduce((a, b) => a + b, 0) || 1, mx = Math.max(...fin) || 1;
+    const win = models[rank[0]], wm = (W.models || []).find(m => m.label === win);
+    return `<div class="slide">${top()}
+      <div class="M lab in">Model race · ${W.year || ''}</div><div class="H in" style="font-size:150px;margin-top:24px">Who ruled<br><span class="rm" style="color:var(--li)">${esc(F.at(-1).label)}</span>?</div>
+      <div class="race in grow" style="margin-top:80px;min-height:${n * RACE_ROW}px">${rank.slice(0, n).map((i, r) => `<div class="rr" data-i="${i}" style="transform:translateY(${r * RACE_ROW}px)">
+        <div class="rn H"><span class="fit" style="min-width:0">${esc(models[i])}</span><span class="M rv">${Math.round(fin[i] / tot * 100)}%</span></div>
+        <div class="rt"><i style="background:${col(i)};transform:scaleX(${Math.max(.02, fin[i] / mx)})"></i></div></div>`).join('')}</div>
+      <div class="row in" style="align-items:baseline;justify-content:space-between;margin-top:20px"><span class="M lab">Model of the Year</span><span class="H fit" style="font-size:64px;color:var(--li)">${esc(win)}${wm?.share ? ` · ${Math.round(wm.share * 100)}%` : ''}</span></div>
+      ${foot()}</div>`;
+  },
+  run: el => {
+    const { F } = raceFrames(), rows = $$('.rr', el), lbl = $('.rm', el), idx = rows.map(r => +r.dataset.i);
+    if (F.length < 2) { rows.forEach((r, k) => grow($('i', r), 'scaleX', 450 + k * 110)); return; }
+    const step = 680, y = rows.map((r, k) => k * RACE_ROW), sum = a => a.reduce((s, v) => s + v, 0) || 1;
+    let last = -1;
+    const paint = (t, dt) => {
+      const i = Math.min(F.length - 2, Math.floor(t)), f = ease(Math.min(1, t - i)), v = F[i].vals.map((a, k) => a + (F[i + 1].vals[k] - a) * f);
+      const mx = Math.max(...idx.map(k => v[k])) || 1, tot = t >= F.length - 1 && F.at(-1).tot ? F.at(-1).tot : sum(v), rk = order(idx.map(k => v[k])), cur = Math.min(F.length - 1, Math.round(t));
+      if (cur !== last) { last = cur; lbl.textContent = F[cur].label; }
+      const a = dt ? 1 - Math.exp(-dt / 70) : 1;
+      rows.forEach((r, k) => {
+        y[k] += (rk.indexOf(k) * RACE_ROW - y[k]) * a;
+        r.style.transform = `translateY(${y[k].toFixed(1)}px)`;
+        $('.rt i', r).style.transform = `scaleX(${Math.max(.02, v[idx[k]] / mx).toFixed(4)})`;
+        $('.rv', r).textContent = Math.round(v[idx[k]] / tot * 100) + '%';
+      });
+    };
+    paint(0, 0);
+    tween((F.length - 1) * step, (p, dt) => paint(p * (F.length - 1), dt), 500);
+    tween(1200, (p, dt) => p === 1 && paint(F.length - 1, 0), 500 + (F.length - 1) * step);
+  },
+};
+const order = vals => vals.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).map(x => x[1]);
+
+// prompts + streak bento
+function heatCells() {
+  const days = W.series?.days, y = W.year;
+  if (!days || !y || !Object.keys(days).length) return null;
+  const vals = Object.values(days).filter(v => v > 0).sort((a, b) => a - b), q = p => vals[Math.floor((vals.length - 1) * p)] || 1;
+  const t0 = Date.UTC(y, 0, 1), off = (new Date(t0).getUTCDay() + 6) % 7, cols = [];
+  for (let w = 0; w < 53; w++) {
+    const col = [];
+    for (let d = 0; d < 7; d++) {
+      const dt = new Date(t0 + ((w * 7 + d) - off) * 864e5), key = dt.toISOString().slice(0, 10), v = dt.getUTCFullYear() === y ? days[key] || 0 : -1;
+      col.push(v < 0 ? 'opacity:0' : v === 0 ? '' : `background:var(--gr);opacity:${v >= q(.75) ? 1 : v >= q(.5) ? .78 : v >= q(.25) ? .56 : .36}`);
+    }
+    cols.push(col);
+  }
+  return cols;
+}
+const head = (w) => `<div class="row" style="align-items:center;gap:40px;margin-bottom:30px;flex:none">${logoTile(236)}<div style="min-width:0;flex:1">
+  <div class="H fit in" style="font-size:150px">${w}</div><div class="row in" style="gap:24px;align-items:center;margin-top:22px;flex-wrap:wrap">
+  <span class="M N gh" style="font-size:36px">${GH(40)}${esc(handle())}</span>${W.tier?.label ? `<span class="pill M">${esc(W.tier.label)}</span>` : ''}</div></div></div>`;
+S.bento = {
+  ok: () => T().prompts > 0, dur: 6500,
+  html: () => {
+    const t = T(), mo = W.series?.months, mx = mo ? Math.max(...mo, 1) : 1, heat = heatCells();
+    const st = t.streak || {}, small = [['Sessions', t.sessions, 'lv'], ['Active days', t.activeDays, 'or'], ['Subagents', t.subagents, 'bl']].filter(x => x[1] != null);
+    const cls = W.tier?.power || AW('agentClass')?.value, slogan = AW('agentClass')?.detail;
+    return `<div class="slide">
+      ${head('My ' + (W.year || ''))}
+      <div class="col grow" style="gap:26px">
+      <div class="row" style="flex:1.5;min-height:0">
+        <div class="tile in" style="flex:1.35;background:var(--li);color:var(--ink);display:flex;flex-direction:column"><div class="M" style="font-size:28px">Prompts</div><div class="H fit" style="font-size:150px;margin-top:40px">${cnt(t.prompts)}</div>
+          ${mo ? `<div class="mb" style="margin-top:auto;display:flex;gap:8px;align-items:flex-end;height:110px">${mo.map(v => `<i class="bar" style="flex:1;height:${Math.max(8, v / mx * 110)}px;border-radius:6px;background:var(--ink);opacity:${(.25 + v / mx * .75).toFixed(2)};transform-origin:50% 100%"></i>`).join('')}</div>` : ''}</div>
+        ${st.days ? `<div class="tile in" style="flex:1;background:var(--pk);color:var(--ink);display:flex;flex-direction:column"><div class="M" style="font-size:28px">Streak</div><div class="H" style="font-size:190px;margin-top:30px">${cnt(st.days)}</div><div style="font-size:42px;font-weight:800;margin-top:16px">days in a row</div>
+          <div class="sq" style="margin-top:auto;display:flex;gap:10px">${'<i style="width:44px;height:44px;border-radius:12px;background:var(--ink)"></i>'.repeat(7)}</div>${st.from ? `<div class="M N" style="font-size:24px;margin-top:16px;opacity:.75">${md(st.from)} – ${md(st.to)}</div>` : ''}</div>` : ''}
+      </div>
+      ${small.length ? `<div class="row" style="flex:1;min-height:0">${small.map(([a, v, c]) => `<div class="tile in" style="flex:1;background:${C(c)};color:${c === 'bl' ? 'var(--obl)' : 'var(--ink)'};display:flex;flex-direction:column;justify-content:space-between"><div class="M" style="font-size:26px">${a}</div><div class="H fit" style="font-size:88px">${cnt(v)}</div></div>`).join('')}</div>` : ''}
+      ${cls ? `<div class="tile in" style="flex:none;border:4px solid var(--fg);padding:28px 40px;display:flex;justify-content:space-between;align-items:center;gap:30px"><div class="col" style="flex:none;gap:10px"><span class="M" style="font-size:28px">Agent class</span>${slogan ? `<span style="font-size:26px;opacity:.7;max-width:420px">${esc(slogan)}</span>` : ''}</div><span class="H fit" style="font-size:68px;min-width:0;text-align:right">${esc(cls)}</span></div>` : ''}
+      </div>
+      ${heat ? `<div class="heat in" style="margin-top:30px">${heat.map(c => `<b>${c.map(s => `<i${s ? ` style="${s}"` : ''}></i>`).join('')}</b>`).join('')}</div>` : ''}
+      ${W.coverage?.length ? `<div class="M N in" style="font-size:24px;opacity:.55;margin-top:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${W.coverage.map(c => `${esc(c.label)} since ${md(c.from)}`).join(' · ')}</div>` : ''}
+      ${foot()}</div>`;
+  },
+  run: el => {
+    $$('.mb i', el).forEach((b, i) => grow(b, 'scaleY', 450 + i * 45));
+    $$('.sq i', el).forEach((b, i) => anim(b, [{ transform: 'scale(0)', opacity: 0 }, { transform: 'none', opacity: 1 }], 700 + i * 90, SP.pop));
+    $$('.heat b', el).forEach((b, i) => anim(b, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], 900 + i * 18, SP.spring));
+  },
+};
+
+// peak hour, 24 h clock
+const hours = () => { const h = W.series?.hours; return h?.length === 24 && h.some(v => v > 0) ? h : null; };
+S.clock = {
+  ok: () => !!(hours() || AW('peakHour')), dur: 5500,
+  html: () => {
+    const h = hours(), peak = h ? h.indexOf(Math.max(...h)) : num(AW('peakHour')?.value) ?? 0;
+    const title = peak >= 5 && peak < 9 ? 'Early<br>bird.' : peak >= 9 && peak < 17 ? 'Day<br>shift.' : peak >= 17 && peak < 21 ? 'Prime<br>time.' : 'Night<br>owl.';
+    const tot = h ? h.reduce((a, b) => a + b, 0) : 0, night = h ? Math.round(h.slice(0, 5).reduce((a, b) => a + b, 0) / tot * 100) : null;
+    const wd = W.series?.weekdays, bd = wd?.length === 7 ? ['Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays', 'Sundays'][wd.indexOf(Math.max(...wd))] : '';
+    const top3 = h ? order(h).slice(0, 3) : [peak], mx = h ? Math.max(...h) : 1;
+    const nightTxt = night != null ? night + '% after midnight' : AW('peakHour')?.detail || '';
+    return `<div class="slide">${top()}
+      <div class="M lab in">When you prompt</div><div class="H in" style="font-size:170px;margin-top:24px">${title}</div>
+      <div class="grow in" style="display:grid;place-items:center;min-height:700px">
+      <svg viewBox="-500 -500 1000 1000" style="width:min(100%,900px);height:min(100%,900px);overflow:visible">
+        ${[0, 6, 12, 18].map(k => { const a = k / 24 * Math.PI * 2 - Math.PI / 2; return `<text x="${(Math.cos(a) * 180).toFixed(1)}" y="${(Math.sin(a) * 180 + 10).toFixed(1)}" text-anchor="middle" font-size="28" fill="currentColor" opacity=".45" style="font-family:var(--fm)">${String(k).padStart(2, '0')}</text>`; }).join('')}
+        ${(h || Array.from({ length: 24 }, (_, k) => k === peak ? 1 : .12)).map((v, k) => `<g transform="rotate(${k * 15 - 90})"><rect class="hb" x="230" y="-15" width="${Math.max(30, v / mx * 250).toFixed(1)}" height="30" rx="15" fill="${top3.includes(k) ? C('li') : C('lv')}" style="transform-box:fill-box;transform-origin:0 50%"/></g>`).join('')}
+        <text y="-6" text-anchor="middle" font-size="120" fill="currentColor" style="font-family:var(--fd);font-weight:var(--fw);letter-spacing:var(--ls);font-style:var(--fst)">${String(peak).padStart(2, '0')}:00</text>
+        <text y="58" text-anchor="middle" font-size="28" fill="currentColor" opacity=".6" letter-spacing="5" style="font-family:var(--fm)">PEAK HOUR</text></svg></div>
+      <div class="row in" style="justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px 30px"><span class="M" style="font-size:32px">${esc(nightTxt)}</span>${bd ? `<span class="M" style="font-size:32px;opacity:.6">Busiest on ${bd}</span>` : ''}</div>
+      ${foot()}</div>`;
+  },
+  run: el => $$('.hb', el).forEach((b, i) => grow(b, 'scaleX', 400 + i * 28)),
+};
+
+// manners: please vs Esc
+const please = () => num(AW('politeness')?.value), escs = () => num(AW('backseat')?.value);
+S.manners = {
+  ok: () => please() != null || escs() != null, dur: 5000, chrome: 'ink',
+  html: () => {
+    const parts = [['lv', 'Please', please(), 'You were polite'], ['or', 'Esc', escs(), please() != null ? 'and impatient' : 'You were impatient']].filter(p => p[2] != null);
+    return `<div class="slide" style="padding:0;color:var(--ink)">
+      ${parts.map(([c, a, b, l], i) => `<div class="col${i ? '' : ' pt'}" style="flex:1;background:${C(c)};padding:${i ? 90 : 104}px 44px ${i === parts.length - 1 ? 44 : 60}px;min-height:0">
+        ${i ? '' : top(1)}<div class="M in" style="font-size:34px">${l}</div>
+        <div class="H fit in" style="font-size:330px;margin-top:40px">${cnt(b)}</div><div class="H in" style="font-size:96px;margin-top:56px">× ${a}</div>
+        ${i === parts.length - 1 ? foot() : ''}</div>`).join('')}
+      ${AW('backseat') ? `<div class="pill M in" style="position:absolute;right:44px;top:50%;margin-top:-50px;font-size:40px;padding:24px 40px;transform:rotate(-6deg)">Backseat driver</div>` : ''}</div>`;
+  },
+};
+
+// "You're (absolutely) right"
+S.right = {
+  ok: () => num(AW('youreRight')?.value) != null, dur: 5500,
+  html: () => {
+    const a = AW('youreRight'), n = num(a.value), abs = num(a.detail);
+    return `<div class="slide">
+      <div class="bgr" style="position:absolute;inset:-40px 0 0;overflow:hidden;pointer-events:none">${Array.from({ length: 30 }, (_, i) => `<div class="H" style="font-size:92px;white-space:nowrap;opacity:${(.05 + i / 30 * .22).toFixed(3)};margin-left:${-(i * 137 % 420)}px">You’re absolutely right. You’re absolutely right. You’re absolutely right.</div>`).join('')}</div>
+      <div style="position:relative;display:flex;flex-direction:column;flex:1">${top()}<div class="grow"></div>
+      <div class="tile in" style="background:var(--li);color:var(--ink);padding:60px"><div class="M" style="font-size:30px">Your agent told you</div>
+        <div class="H" style="font-size:140px;margin-top:40px">“You’re (absolutely) right”</div>
+        <div class="H fit" style="font-size:300px;margin-top:50px">${cnt(n)}×</div><div class="row" style="justify-content:space-between;align-items:center;margin-top:20px;flex-wrap:wrap;gap:16px"><span class="M" style="font-size:32px">times this year</span>${abs != null ? `<span class="pill M N" style="background:var(--ink);color:var(--li)">${N(abs)}× absolutely</span>` : ''}</div></div>
+      <div class="grow"></div>${foot()}</div></div>`;
+  },
+  run: el => $$('.bgr > div', el).forEach((r, i) => anim(r, [{ transform: `translateX(${i % 2 ? -160 : 160}px)` }, { transform: 'none' }], 0, { easing: 'cubic-bezier(.2,.7,.2,1)', ms: 5200 }, 'both')),
+};
+
+// agentic age + agent twin
+S.age = {
+  ok: () => !!(W.age || W.twin), dur: 6500, chrome: 'ink',
+  html: () => {
+    const A = W.age, X = W.twin, why = A?.why || [];
+    const wp = why.map(w => /(\d+)-word prompts/.exec(w)).find(Boolean), late = why.some(w => /after 2[2-4]/.test(w));
+    const line = [wp ? `Old enough for <span style="white-space:nowrap">${wp[1]}-word</span> prompts.` : '', late ? 'Young enough to code at 2 a.m.' : ''].filter(Boolean).join(' ');
+    return `<div class="slide" style="padding:0">
+      ${A ? `<div class="col pt" style="flex:${X ? 1.15 : 1};background:var(--pk);color:var(--ink);padding:104px 44px 50px;min-height:0">${top(1)}
+        <div class="M in" style="font-size:34px">Your agentic age is</div>
+        <div class="row" style="align-items:flex-end;gap:40px;flex:1;min-height:0"><div class="H in" style="font-size:${X ? 460 : 640}px;letter-spacing:-.07em;line-height:.8">${cnt(A.years)}</div>
+        ${line ? `<div class="in" style="font-size:46px;font-weight:800;line-height:1.12;padding-bottom:20px">${line}</div>` : ''}</div>
+        ${why.length ? `<div class="row in" style="flex-wrap:wrap;gap:14px;margin-top:34px">${why.map(w => `<span class="pill M N" style="font-size:28px;background:var(--ink);color:var(--pk)">${esc(w)}</span>`).join('')}</div>` : ''}</div>` : ''}
+      ${X ? `<div class="col${A ? '' : ' pt'}" style="flex:1;padding:${A ? 60 : 104}px 44px 44px;min-height:0">${A ? '' : top()}
+        <div class="M lab in">Your agent twin</div><div class="H fit in" style="font-size:120px;margin-top:20px">${esc(X.name)}</div>
+        <div class="row" style="gap:30px;margin-top:50px;flex:1;min-height:240px;max-height:420px">
+          <div class="tile in" style="flex:1;background:var(--li);color:var(--ink);transform:rotate(-3deg);display:flex;flex-direction:column;justify-content:space-between"><span class="M" style="font-size:26px">you</span><span class="H" style="font-size:150px">✦</span><span class="M N gh" style="font-size:26px">${GH(26)}${esc(handle())}</span></div>
+          <div class="tile in" style="flex:1;background:var(--lv);color:var(--ink);transform:rotate(3deg);display:flex;flex-direction:column;justify-content:space-between"><span class="M" style="font-size:26px">twin</span><span class="H" style="font-size:150px">∞</span><span class="M N" style="font-size:26px">${esc(X.why || X.name)}</span></div></div>
+        <div class="row in" style="align-items:baseline;gap:20px;margin-top:40px"><span class="H" style="font-size:150px">${cnt(X.match || 0)}</span><span class="M" style="font-size:34px">% match</span></div>
+        ${foot()}</div>` : ''}
+      ${X ? '' : `<div style="padding:0 44px 44px">${foot()}</div>`}</div>`;
+  },
+};
+
+// spendings receipt
+S.spend = {
+  ok: () => !!(W.spendings?.usd || AW('spendings')), dur: 7000,
+  html: () => {
+    const s = W.spendings || {}, by = (s.byModel || []).slice(), un = s.unpriced || [], lo = s.local || [];
+    const items = by.map(m => [m.label, m.usd != null ? USD(m.usd) : 'unpriced', m.tokens ? BIG(m.tokens) + ' tok' : '']);
+    un.forEach(id => { const m = (W.models || []).find(x => x.id === id); if (!by.some(b => b.label === m?.label)) items.push([m?.label || id, 'unpriced', m?.tokens ? BIG(m.tokens) + ' tok' : '']); });
+    lo.forEach(id => items.push([id, '$0', 'ran local']));
+    const shown = items.slice(0, 8), more = items.length - shown.length;
+    const total = s.usd != null ? '≈ ' + USD(s.usd) : AW('spendings')?.value || '';
+    const pd = s.priceDate ? s.priceDate.slice(0, 7) : '', cache = T().cacheShare ? Math.round(T().cacheShare * 100) + '% WAS CACHE' : '';
+    return `<div class="slide">${top()}
+      <div class="grow" style="display:flex;justify-content:center;align-items:flex-start;overflow:hidden;padding-top:10px">
+      <div class="paper" style="width:840px;max-height:100%"><div style="text-align:center;font-size:46px;font-weight:800">SPENDINGS ${W.year || ''}</div><div style="text-align:center;opacity:.6;font-size:26px">${esc(handle())} · AT API LIST PRICES</div><hr>
+        ${shown.map(([a, b, c]) => `<div class="ln"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a)}</span><span style="flex:none">${b}</span></div>${c ? `<div class="sub">  ${c}</div>` : ''}`).join('')}${more > 0 ? `<div class="sub">+ ${more} more</div>` : ''}
+        <hr><div class="ln" style="font-size:46px;font-weight:800"><span>TOTAL</span><span>${esc(total)}</span></div>
+        ${s.perDay ? `<div class="tot" style="margin:36px 0 30px;background:#111;color:var(--li);text-align:center;border-radius:20px;padding:30px"><div class="H" style="font-size:110px">${USD(s.perDay)}/day</div><div style="font-size:26px;margin-top:8px">IF YOU PAID PER TOKEN</div></div>` : ''}
+        <div style="height:96px;flex:none;margin-top:${s.perDay ? 0 : 30}px;background:repeating-linear-gradient(90deg,#111 0 4px,transparent 4px 9px,#111 9px 11px,transparent 11px 17px)"></div>
+        <div style="text-align:center;opacity:.6;font-size:22px;margin-top:10px">${[pd && 'LIST PRICES ' + pd, cache].filter(Boolean).join(' · ')}</div></div></div>
+      ${foot()}</div>`;
+  },
+  run: el => {
+    const p = $('.paper', el);
+    anim(p, [{ transform: 'translateY(-105%)' }, { transform: 'none' }], 250, { easing: 'steps(28,end)', ms: 1700 });
+    const t = $('.tot', el); t && anim(t, [{ transform: 'scale(.6) rotate(-4deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], 2000, SP.pop);
+  },
+};
+
+// the agent's line
+S.roast = {
+  ok: () => typeof W.roast === 'string' && W.roast.trim().length > 0, dur: 6500, chrome: 'obl',
+  html: () => {
+    const r = W.roast.trim(), fs = r.length <= 40 ? 150 : r.length <= 70 ? 118 : 96, h = W.harnesses?.[0];
+    return `<div class="slide" style="background:var(--bl);color:var(--obl)">${top()}
+      <div class="row in" style="align-items:center;gap:22px">${h && LOGOS[h.id] ? `<span class="mark" style="width:64px;height:64px;border-radius:14px;background:var(--ink);padding:10px">${mark(h.id)}</span>` : ''}<span class="M" style="font-size:32px">Your agent’s line</span></div>
+      <div class="grow"></div>
+      <div class="H" style="font-size:${fs}px;line-height:1.02">${esc('“' + r + '”').split(' ').map(w => `<span class="in" style="display:inline-block">${w}</span>`).join(' ')}</div>
+      <div class="M in" style="font-size:30px;margin-top:60px;opacity:.75">— ${esc(h?.label || 'your agent')}, from your numbers</div>
+      <div class="grow"></div>${foot()}</div>`;
+  },
+};
+
+// share
+const SIZES = { story: [1080, 1920, 'Story'], x: [1200, 1600, 'X'], reddit: [1080, 1350, 'Reddit'] };
+let size = 'story';
+const swatch = k => { const s = SK[k], bg = s.bg && !/gradient/.test(s.bg) ? s.bg : s.ink || '#0b0b0b'; return `conic-gradient(${s.li || '#d6ff3d'} 0 33%,${s.pk || '#ff4fb4'} 0 66%,${bg} 0)`; };
+const DL = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg>`;
+function qrSVG(text) {
+  const q = QR.encode(text), n = q.size, p = [];
+  q.modules.forEach((r, y) => r.forEach((on, x) => on && p.push(`M${x + 4} ${y + 4}h1v1h-1z`)));
+  return `<svg viewBox="0 0 ${n + 8} ${n + 8}" shape-rendering="crispEdges" aria-label="QR code"><rect width="${n + 8}" height="${n + 8}" fill="#fff"/><path d="${p.join('')}" fill="#0b0b0b"/></svg>`;
+}
+S.share = {
+  ok: () => true, dur: 0, share: 1,
+  html: () => `<div class="slide">${top()}
+    <div class="M lab in">That’s a wrap</div><div class="H in" style="font-size:170px;margin-top:24px">Now show<br>them.</div>
+    <div class="row grow" style="margin-top:56px;gap:40px;align-items:center;min-height:620px">
+      <button class="in ctl" data-act="wall" aria-label="Wall" style="flex:none;width:346px;height:615px;position:relative;border-radius:calc(var(--r) * .6 + 8px);overflow:hidden;transform:rotate(-3deg);box-shadow:0 40px 120px #0009"><div class="mini" style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform:scale(.3204);transform-origin:0 0;pointer-events:none">${wallHTML({ mini: 1 })}</div></button>
+      <div class="col in" style="flex:1;min-width:0;gap:26px;align-items:flex-start">
+        ${VIEWER ? `<div class="H" style="font-size:72px">Get yours</div><div class="M N" style="font-size:30px;line-height:1.5;overflow-wrap:anywhere;opacity:.8">npx skills add ${REPO}</div>`
+        : `<div class="qr" style="width:100%;max-width:420px;aspect-ratio:1">${qrSVG(shareURL(W))}</div><div class="M N" style="font-size:30px;display:flex;gap:14px;align-items:center"><svg viewBox="0 0 24 24" style="width:38px;height:38px" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>→ phone</div>`}
+      </div></div>
+    <div class="seg3 in ctl" role="group" aria-label="Size" style="margin-top:46px">${Object.entries(SIZES).map(([k, [w, h, l]]) => `<button data-size="${k}" aria-pressed="${k === size}">${l} <span style="opacity:.55">${w}×${h}</span></button>`).join('')}</div>
+    <div class="row in" style="margin-top:22px;gap:22px">
+      <button class="btn ctl" data-act="save-all" style="flex:1;background:var(--li);color:var(--ink)">${DL}<span class="H" style="font-size:48px">Save all</span></button>
+      <button class="btn ctl" data-act="save-wall" style="flex:1;background:var(--sf)">${DL}<span class="H" style="font-size:48px">Save card</span></button></div>
+    <div class="row in" style="margin-top:34px;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
+      <button class="tog ctl M N" data-act="hide" aria-pressed="${hideProjects}"><i></i>Hide projects</button>
+      <div class="row ctl" style="gap:22px">${['report', 'wall'].map(k => `<button class="M N ctl" data-act="${k}" style="font-size:32px;padding:14px 4px;border-bottom:3px solid currentColor">${k === 'wall' ? 'Wall' : 'Report'}</button>`).join('')}</div></div>
+    <div class="row in ctl" role="group" aria-label="Skin" style="margin-top:34px;gap:26px;flex-wrap:wrap;padding:6px 10px">${SKINS.map(k => `<button class="sw" data-skin="${k}" aria-pressed="${k === skin}" title="${k}" aria-label="${k}" style="background:${swatch(k)}"></button>`).join('')}</div>
+    ${foot()}</div>`,
+};
+
+// wall: every award on one card (the share image)
+function wallHTML({ mini } = {}) {
+  const aw = (W.awards || []).filter(a => a.value).map(a => [a.label || LABELS[a.id] || a.id, red(a.value)]);
+  if (W.roast) aw.push(['Roast', '“' + (W.roast.split(/(?<=[.!?])\s/)[0] || W.roast).slice(0, 40) + '”']);
+  const hs = (W.harnesses || []).map(h => h.label || HARNESS[h.id] || h.id).slice(0, 4).join(' · ');
+  return `<div class="slide${mini ? ' x' : ''}" style="padding-top:${mini ? 60 : ''}px">${head(String(W.year || ''))}
+    <div class="M N" style="font-size:26px;opacity:.6;margin-bottom:22px">${aw.length} agent awards${hs ? ' · ' + esc(hs) : ''}</div>
+    <div class="grow" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));grid-auto-rows:${aw.length > 24 ? '1fr' : '150px'};align-content:start;gap:14px">
+    ${aw.map(([a, b], i) => { const c = COLORS[[0, 3, 1, 2, 4][i % 5]], dk = c === 'bl'; const L = String(b).length;
+      return `<div class="tile in" style="border-radius:calc(var(--r) * .6);padding:16px 20px;background:${C(c)};color:${dk ? 'var(--obl)' : 'var(--ink)'};display:flex;flex-direction:column;justify-content:space-between;min-height:0"><div class="M" style="font-size:19px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(a)}</div><div class="H" style="font-size:${L > 20 ? 26 : L > 14 ? 30 : L > 9 ? 38 : 48}px;overflow-wrap:anywhere;line-height:1">${esc(b)}</div></div>`; }).join('')}
+    </div>${foot()}</div>`;
+}
+
+/* ================= motion ================= */
+// spring (P7, damping 0.9–1) → CSS linear(); falls back to a cubic-bezier where linear() is missing
+const spring = (z, k, n = 40) => {
+  const w = Math.sqrt(k), d = w * Math.sqrt(Math.max(1e-6, 1 - z * z));
+  const x = t => z < 1 ? 1 - Math.exp(-z * w * t) * (Math.cos(d * t) + (z * w / d) * Math.sin(d * t)) : 1 - Math.exp(-w * t) * (1 + w * t);
+  let end = 0; for (let t = 0; t < 10; t += .002) if (Math.abs(1 - x(t)) > .001) end = t;
+  const p = Array.from({ length: n + 1 }, (_, i) => i === n ? 1 : +x(end * i / n).toFixed(4));
+  return { easing: CSS.supports('transition-timing-function', 'linear(0,1)') ? `linear(${p.join(',')})` : 'cubic-bezier(.2,.9,.25,1)', ms: Math.round(end * 1000) };
+};
+const SP = { spring: spring(.9, 300), soft: spring(1, 120), pop: spring(.9, 520), fast: spring(.95, 1400) };
+const reduced = () => RM.matches;
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function anim(el, kf, delay, sp = SP.spring, fill = 'backwards') {
+  if (STATIC) return;
+  if (reduced()) { el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: Math.min(delay, 300), fill: 'backwards' }); return; }
+  return el.animate(kf, { duration: sp.ms, easing: sp.easing, delay, fill });
+}
+const grow = (el, axis, delay) => anim(el, [{ transform: `${axis}(0)` }, { transform: getComputedStyle(el).transform === 'none' ? 'none' : getComputedStyle(el).transform }], delay, SP.soft);
+
+// a tiny clock for JS-driven tweens (count-ups, race). Runs only while a tween is alive; freezes on pause
+const TK = { list: [], raf: 0, t: 0, last: 0 };
+function tween(ms, fn, delay = 0) { if (STATIC) return fn(1, 0); if (reduced()) return fn(1, 0); TK.list.push({ start: TK.t + delay, ms, fn, done: false }); kick(); }
+function kick() { if (!TK.raf && !paused()) { TK.last = performance.now(); TK.raf = requestAnimationFrame(tick); } }
+function tick(now) {
+  TK.raf = 0; const dt = Math.min(50, now - TK.last); TK.last = now; TK.t += dt;
+  TK.list = TK.list.filter(tw => { const p = (TK.t - tw.start) / tw.ms; if (p < 0) return true; tw.fn(Math.min(1, p), dt); return p < 1; });
+  if (TK.list.length && !paused()) TK.raf = requestAnimationFrame(tick);
+}
+function countUps(el, base) {
+  $$('[data-n]', el).forEach(c => {
+    const to = +c.dataset.n, f = FMT[c.dataset.f] || FMT.n, ref = +c.dataset.to || to, fin = c.textContent;
+    const d = (base.get(c.closest('.in')) || 0) + 120;
+    c.textContent = f(0, ref);
+    tween(1500, p => { c.textContent = p >= 1 ? fin : f(to * (1 - Math.pow(1 - p, 4)), ref); }, d);
+  });
+}
+function enter(el, def) {
+  if (STATIC) return;
+  const base = new Map();
+  $$('.in', el).forEach((n, i) => { const d = 60 + i * 70; base.set(n, d); anim(n, [{ transform: 'translateY(140px) scale(.92)', opacity: 0 }, { transform: getComputedStyle(n).transform === 'none' ? 'none' : getComputedStyle(n).transform, opacity: 1 }], d); });
+  countUps(el, base);
+  def.run && def.run(el);
+}
+
+/* ================= fit ================= */
+function fit(root) {
+  $$('.fit', root).forEach(el => {
+    if (el.dataset.fs) el.style.fontSize = el.dataset.fs; else el.dataset.fs = el.style.fontSize || getComputedStyle(el).fontSize;
+    let fs = parseFloat(getComputedStyle(el).fontSize);
+    for (let i = 0; i < 5; i++) {
+      const max = el.clientWidth || el.parentElement.clientWidth, w = el.scrollWidth;
+      if (!max || w <= max + 1) break;
+      fs = Math.floor(fs * max / w * .985); el.style.fontSize = fs + 'px';
+    }
+  });
+}
+
+/* ================= story ================= */
+const frame = $('#frame'), view = $('#view'), segEl = $('#seg');
+let list = [], cur = 0, prog = null, LW = 1080, LH = 1920;
+const why = new Set();
+const paused = () => why.size > 0;
+const durOf = d => typeof d.dur === 'function' ? d.dur() : d.dur;
+function build() {
+  list = Object.entries(S).filter(([, d]) => { try { return d.ok(); } catch (e) { return false; } }).map(([key, d]) => ({ key, ...d }));
+  segEl.innerHTML = list.map(() => '<b><i></i></b>').join('');
+}
+function slideHTML(key) { return key === 'wall' ? wallHTML() : S[key].html(); }
+function mount(i, animate) {
+  const d = list[i];
+  const wrap = document.createElement('div'); wrap.innerHTML = slideHTML(d.key);
+  const el = wrap.firstElementChild; el.classList.add('live'); el.dataset.key = d.key;
+  view.appendChild(el); fit(el);
+  if (d.share) { const m = $('.mini', el); m && fit(m); }
+  frame.style.setProperty('--chrome', C(d.chrome || 'fg'));
+  if (animate) enter(el, d);
+  return el;
+}
+function go(i, dir = 1, animate = !STATIC) {
+  i = Math.max(0, Math.min(list.length - 1, i));
+  TK.list.length = 0; cur = i;
+  const old = $$('.slide.live', view);
+  const el = mount(i, animate);
+  old.forEach(o => {
+    o.classList.remove('live'); o.style.pointerEvents = 'none';
+    if (!animate || reduced()) return o.remove();
+    o.getAnimations({ subtree: true }).forEach(a => a.pause());
+    const a = o.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-dir * 50}px) scale(.96)` }], { duration: 220, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
+    a.onfinish = () => o.remove(); setTimeout(() => o.remove(), 600);
+  });
+  if (animate && !reduced()) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+  progress();
+  $('#b-prev').hidden = cur === 0; $('#b-next').hidden = cur === list.length - 1;
+  $('#b-save').hidden = false;
+  if (paused()) pauseSlide(true);
+}
+const next = () => cur < list.length - 1 && go(cur + 1, 1);
+const prev = () => go(cur - 1, -1);
+function progress() {
+  if (prog) { prog.onfinish = null; prog.cancel(); prog = null; }
+  const segs = $$('i', segEl), d = durOf(list[cur]);
+  segs.forEach((s, k) => s.style.transform = k < cur || (k === cur && (!d || STATIC)) ? 'scaleX(1)' : 'scaleX(0)');
+  if (!d || STATIC) return;
+  prog = segs[cur].animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: d, easing: 'linear', fill: 'forwards' });
+  prog.onfinish = () => next();
+  if (paused()) prog.pause();
+}
+function pauseSlide(on) {
+  const el = $('.slide.live', view);
+  el && el.getAnimations({ subtree: true }).forEach(a => on ? a.pause() : a.play());
+}
+function setPause(reason, on) {
+  const was = paused(); on ? why.add(reason) : why.delete(reason);
+  if (was === paused()) return;
+  if (paused()) { prog?.pause(); pauseSlide(true); cancelAnimationFrame(TK.raf); TK.raf = 0; }
+  else { prog?.play(); pauseSlide(false); TK.list.length && kick(); }
+}
+function remountCurrent() { const el = $('.slide.live', view); el && el.remove(); mount(cur, false); }
+function setSkin(k) {
+  applySkin(k); remountCurrent(); renderReport();
+  if (!$('#wall').hidden) openWall();
+}
+
+/* ================= layout ================= */
+function layout() {
+  const vw = innerWidth, vh = innerHeight, r = vw / vh;
+  let fw, fh;
+  if (r <= 9 / 16 + .001) { fw = vw; LW = 1080; LH = Math.min(2400, Math.round(1080 * vh / vw)); fh = Math.round(fw * LH / LW); frame.classList.remove('boxed'); }
+  else { const m = vw > 700 ? 48 : 0; fh = vh - m; fw = Math.round(fh * 9 / 16); LW = 1080; LH = 1920; frame.classList.toggle('boxed', m > 0); }
+  const s = fw / LW;
+  frame.style.width = fw + 'px'; frame.style.height = fh + 'px';
+  view.style.width = LW + 'px'; view.style.height = LH + 'px'; view.style.transform = `scale(${s})`;
+  const side = (vw - fw) / 2 > 90;
+  $('#b-prev').style.cssText = side ? `left:${(vw - fw) / 2 - 76}px` : 'display:none';
+  $('#b-next').style.cssText = side ? `right:${(vw - fw) / 2 - 76}px` : 'display:none';
+  $('#cue').style.display = vh - fh > 40 ? '' : 'none';
+  $$('.slide.live', view).forEach(fit);
+  sizeWall();
+}
+
+/* ================= input ================= */
+let ptr = null, holdT = 0;
+frame.addEventListener('pointerdown', e => {
+  if (e.button > 0 || e.target.closest('button,a,input,.ctl')) return;
+  ptr = { x: e.clientX, y: e.clientY, held: false };
+  holdT = setTimeout(() => { if (ptr) { ptr.held = true; setPause('hold', true); } }, 220);
+});
+frame.addEventListener('pointermove', e => { if (ptr && Math.hypot(e.clientX - ptr.x, e.clientY - ptr.y) > 14) cancelPtr(); });
+const cancelPtr = () => { clearTimeout(holdT); if (ptr?.held) setPause('hold', false); ptr = null; };
+frame.addEventListener('pointercancel', cancelPtr);
+frame.addEventListener('pointerleave', e => e.pointerType === 'mouse' && cancelPtr());
+frame.addEventListener('pointerup', e => {
+  if (!ptr) return; clearTimeout(holdT);
+  const p = ptr; ptr = null;
+  if (p.held) return setPause('hold', false);
+  const r = frame.getBoundingClientRect();
+  (e.clientX - r.left < r.width * .33) ? prev() : next();
+});
+frame.addEventListener('contextmenu', e => e.preventDefault());
+$('#b-prev').onclick = () => prev(); $('#b-next').onclick = () => next();
+$('#b-save').onclick = () => saveCurrent();
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act],[data-size],[data-skin]'); if (!b) return;
+  if (b.dataset.size) { size = b.dataset.size; $$('[data-size]').forEach(x => x.setAttribute('aria-pressed', x.dataset.size === size)); return; }
+  if (b.dataset.skin) { setSkin(b.dataset.skin); return; }
+  const a = b.dataset.act;
+  if (a === 'wall') openWall();
+  else if (a === 'close-wall') closeWall();
+  else if (a === 'save-wall') save('wall');
+  else if (a === 'save-all') saveAll();
+  else if (a === 'report') $('#report').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
+  else if (a === 'hide') { hideProjects = !hideProjects; $$('[data-act=hide]').forEach(x => x.setAttribute('aria-pressed', hideProjects)); renderReport(); const m = $('.slide.live .mini', view); if (m) { m.innerHTML = wallHTML({ mini: 1 }); fit(m); } }
+});
+$('#wall').addEventListener('click', e => { if (e.target.id === 'wall') closeWall(); });
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const inStory = scrollY < innerHeight * .5, k = e.key;
+  if (k === 'Escape' && !$('#wall').hidden) return closeWall();
+  if (k === 't' || k === 'T') { const i = SKINS.indexOf(skin); setSkin(SKINS[(i + (k === 'T' ? -1 : 1) + SKINS.length) % SKINS.length]); return; }
+  if (k === 'w') return $('#wall').hidden ? openWall() : closeWall();
+  if (k === 's') return $('#wall').hidden ? saveCurrent() : save('wall');
+  if (k === 'r') return $('#report').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
+  if (!inStory || !$('#wall').hidden) return;
+  if (k === 'ArrowRight' || k === ' ' || k === 'l') { e.preventDefault(); next(); }
+  else if (k === 'ArrowLeft' || k === 'h') { e.preventDefault(); prev(); }
+  else if (k === 'p' || k === 'k') setPause('user', !why.has('user'));
+});
+document.addEventListener('visibilitychange', () => setPause('hidden', document.hidden));
+addEventListener('resize', () => { cancelAnimationFrame(layout.r); layout.r = requestAnimationFrame(layout); });
+new IntersectionObserver(([en]) => setPause('away', en.intersectionRatio < .5), { threshold: [0, .5, 1] }).observe($('#stage'));
+
+/* ================= wall ================= */
+function sizeWall() {
+  const c = $('#wall-card'); if (!c || $('#wall').hidden) return;
+  const h = Math.min(innerHeight * .9, (innerWidth - 32) * 16 / 9), s = h / 1920;
+  c.style.width = 1080 * s + 'px'; c.style.height = h + 'px'; c.firstElementChild.style.transform = `scale(${s})`;
+}
+function openWall() {
+  const c = $('#wall-card'); c.innerHTML = `<div>${wallHTML()}</div>`;
+  $('#wall').hidden = false; sizeWall(); fit(c);
+  setPause('wall', true);
+  if (!STATIC && !reduced()) {
+    c.animate([{ transform: 'translateY(60px) scale(.94)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: SP.spring.ms, easing: SP.spring.easing });
+    $$('.tile', c).forEach((t, i) => t.animate([{ transform: 'scale(.7)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: SP.pop.ms, easing: SP.pop.easing, delay: 120 + i * 28, fill: 'backwards' }));
+  }
+}
+function closeWall() { $('#wall').hidden = true; $('#wall-card').innerHTML = ''; setPause('wall', false); }
+
+/* ================= export: DOM → SVG foreignObject → canvas → PNG ================= */
+let fontCache = {};
+function fontsFor(css) {
+  const all = $('#aw-fonts')?.textContent || '';
+  const fams = new Set(['Mona Sans', 'Commit Mono']);
+  for (const m of css.matchAll(/"([^"]+)"|([A-Za-z][\w ]+)/g)) fams.add((m[1] || m[2]).trim());
+  const key = [...fams].sort().join('|');
+  return fontCache[key] ??= all.split('@font-face').slice(1).filter(r => { const f = /font-family:\s*'([^']+)'/.exec(r); return f && fams.has(f[1]); }).map(r => '@font-face' + r.trim()).join('\n');
+}
+function vars() {
+  const cs = getComputedStyle(document.documentElement);
+  return ['paper', 'body', ...TOKENS].map(t => `--${t}:${cs.getPropertyValue('--' + t).trim()}`).filter(s => !/:$/.test(s)).join(';');
+}
+function buildSVG(key, sz = size) {
+  const [w, h] = SIZES[sz] || sz, lw = Math.round(1920 * w / h), lh = 1920;
+  const host = $('#host'); host.style.width = lw + 'px'; host.style.height = lh + 'px';
+  host.innerHTML = slideHTML(key);
+  const el = host.firstElementChild; el.classList.add('x');
+  fit(el);
+  const v = vars(), css = $('#aw-css').textContent;
+  const fonts = fontsFor(getComputedStyle(document.documentElement).getPropertyValue('--fd') + ',' + getComputedStyle(document.documentElement).getPropertyValue('--fm') + ',"JetBrains Mono"');
+  const xhtml = new XMLSerializer().serializeToString(el);
+  host.innerHTML = '';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${lw} ${lh}"><foreignObject x="0" y="0" width="${lw}" height="${lh}"><div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:${lw}px;height:${lh}px;${esc(v)}"><style><![CDATA[${fonts}\n${css}]]></style>${xhtml}</div></foreignObject></svg>`;
+  return { svg, w, h };
+}
+async function exportPNG(key, sz = size) {
+  const { svg, w, h } = buildSVG(key, sz);
+  const img = new Image();
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  await img.decode();
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const ctx = cv.getContext('2d');
+  ctx.drawImage(img, 0, 0, w, h);
+  await new Promise(r => setTimeout(r, 60)); ctx.clearRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h); // second pass: late-decoding fonts
+  return new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error('toBlob failed')), 'image/png'));
+}
+function download(blob, name) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+const CAPTION = () => `my ${W.year || ''} with AI agents 🫠 get yours: ${REPO}`;
+async function copyCaption() {
+  try { await navigator.clipboard.writeText(CAPTION()); return true; }
+  catch (e) { const t = document.createElement('textarea'); t.value = CAPTION(); t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (_) { } t.remove(); return ok; }
+}
+let toastT = 0;
+function toast(s) { const t = $('#toast'); t.textContent = s; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2200); }
+const fname = (key, i) => `agent-wrapped-${W.year || ''}-${i != null ? String(i + 1).padStart(2, '0') + '-' : ''}${key}-${size}.png`;
+async function save(key, i) {
+  try { const b = await exportPNG(key); download(b, fname(key, i)); const c = await copyCaption(); toast(c ? '✓ Saved · caption copied' : '✓ Saved'); return b; }
+  catch (e) { console.error(e); toast('✕ ' + (e.message || 'export failed')); }
+}
+const saveCurrent = () => list[cur].share ? save('wall') : save(list[cur].key, cur);
+async function saveAll() {
+  const keys = list.filter(d => !d.share).map(d => d.key).concat('wall');
+  setPause('saving', true);
+  for (let i = 0; i < keys.length; i++) { toast(`↓ ${i + 1}/${keys.length}`); const b = await exportPNG(keys[i]).catch(e => (console.error(e), null)); b && download(b, fname(keys[i], i)); await new Promise(r => setTimeout(r, 250)); }
+  const c = await copyCaption(); toast(c ? `✓ ${keys.length} saved · caption copied` : `✓ ${keys.length} saved`);
+  setPause('saving', false);
+}
+
+/* ================= report ================= */
+function renderReport() {
+  const r = $('#report'); if (!W) { r.innerHTML = ''; return; }
+  const s = W.spendings || {};
+  r.innerHTML = `<div class="in">
+    <div class="row" style="align-items:center;gap:18px">${logoTile(72).replace(' in"', '"')}<div><div class="M N" style="font-size:14px;opacity:.6">■ Agent Wrapped</div><div class="M N gh" style="font-size:16px;margin-top:6px">${GH(18)}${esc(handle())}${W.tier?.label ? ` · ${esc(W.tier.label)}` : ''}</div></div></div>
+    <h2 class="H">${W.year || ''}, in full.</h2>
+    <h3 class="M">Awards · ${(W.awards || []).length}</h3>
+    <div class="rg">${(W.awards || []).map(a => `<div class="rc"><span class="M">${esc(a.label || LABELS[a.id] || a.id)}</span><span class="H">${esc(red(a.value))}</span>${a.detail ? `<p>${esc(red(a.detail))}</p>` : ''}${a.source ? `<small>${esc(a.source)}</small>` : ''}</div>`).join('')}
+    ${W.roast ? `<div class="rc" style="grid-column:1/-1"><span class="M">Roast · by your agent</span><span class="H" style="font-size:26px">“${esc(W.roast)}”</span><small>written from wrapped.json</small></div>` : ''}</div>
+    ${W.coverage?.length ? `<h3 class="M">Coverage</h3>${W.coverage.map(c => `<div class="rl"><b>${esc(c.label || HARNESS[c.harness] || c.harness)}</b><span>${esc(c.from || '?')} – ${esc(c.to || '?')}</span>${(c.notes || []).map(n => `<span>${esc(n)}</span>`).join('')}</div>`).join('')}` : ''}
+    ${s.usd != null ? `<h3 class="M">Spendings</h3>
+      <div class="rl"><b>Total</b><span>≈ ${USD(s.usd)}${s.perDay ? ` · ${USD(s.perDay)}/day` : ''}</span></div>
+      ${s.priceDate ? `<div class="rl"><b>Price table</b><span>API list prices as of ${esc(s.priceDate)}</span></div>` : ''}
+      ${(s.byModel || []).map(m => `<div class="rl"><b>${esc(m.label)}</b><span>${m.usd != null ? USD(m.usd) : 'unpriced'}</span>${m.tokens ? `<span>${BIG(m.tokens)} tokens</span>` : ''}</div>`).join('')}
+      ${s.unpriced?.length ? `<div class="rl"><b>Unpriced</b><span>${s.unpriced.map(esc).join(', ')}</span></div>` : ''}
+      ${s.local?.length ? `<div class="rl"><b>Local · $0</b><span>${s.local.map(esc).join(', ')}</span></div>` : ''}` : ''}
+    <h3 class="M">Made with</h3><div class="rl"><b>■ Agent Wrapped</b><span>npx skills add ${REPO}</span>${W.generatedAt ? `<span>${esc(W.generatedAt.slice(0, 10))}</span>` : ''}</div>
+  </div>`;
+}
+
+/* ================= boot ================= */
+async function boot() {
+  applySkin(skin);
+  if (!W) {
+    $('#view').innerHTML = `<div class="slide live" style="justify-content:center;align-items:center;gap:40px">${logoTile(200).replace(' in"', '"')}<div class="H" style="font-size:96px">■ Agent Wrapped</div><div class="M N" style="font-size:32px;opacity:.6">npx skills add ${REPO}</div></div>`;
+    $('#b-save').hidden = true; layout(); return;
+  }
+  document.title = `${handle() ? handle() + ' · ' : ''}Agent Wrapped ${W.year || ''}`;
+  try { await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]); } catch (e) { }
+  build(); layout(); renderReport();
+  const q = Q.get('slide'), qi = q == null ? 0 : isNaN(+q) ? list.findIndex(d => d.key === q) : +q;
+  go(Math.max(0, qi), 1);
+  if (Q.get('wall') === '1') openWall();
+}
+window.AW = { exportPNG, buildSVG, go: i => go(typeof i === 'string' ? list.findIndex(d => d.key === i) : i), setSkin, list: () => list.map(d => d.key), compact: () => W && compact(W), shareURL: () => W && shareURL(W), QR, B64U, expand, openWall, closeWall, pause: on => setPause('user', on), state: () => ({ cur, skin, size, paused: paused() }) };
+boot();
+})();
+</script>
+</body></html>

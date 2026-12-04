@@ -1,0 +1,20 @@
+{
+ "name": "ember",
+ "vars": {
+  "bg": "#101010",
+  "fg": "#EEEEEE",
+  "hot": "#ff5500",
+  "warm": "hot",
+  "panel": "#202020"
+ },
+ "colors": {
+  "accent": "warm",
+  "text": "fg",
+  "success": "#00aa44",
+  "selectedBg": "panel",
+  "muted": "fg"
+ },
+ "export": {
+  "pageBg": "#101010"
+ }
+}

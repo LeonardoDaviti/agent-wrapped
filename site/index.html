@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Agent Wrapped — your year with AI coding agents, wrapped (Claude Code, Codex, Pi, Mistral Vibe)</title>
+<meta name="description" content="Spotify-Wrapped for AI coding agents: Claude Code wrapped, Codex wrapped, Pi wrapped, Mistral Vibe wrapped. Tokens, harness and model of the year, streaks, a roast by your own agent. Runs locally; your usage data never leaves your machine.">
+<link rel="canonical" href="https://leonardodaviti.github.io/agent-wrapped/">
+<meta property="og:type" content="website"><meta property="og:title" content="Agent Wrapped · your year with AI coding agents">
+<meta property="og:description" content="Paste one line into your agent. Get your 2026 wrapped: tokens, streaks, “you’re right” count, a roast.">
+<meta property="og:url" content="https://leonardodaviti.github.io/agent-wrapped/"><meta property="og:image" content="https://leonardodaviti.github.io/agent-wrapped/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#141413">
+<link rel="icon" href="icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Agent Wrapped","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Year in review for AI coding agents: Claude Code, Codex, Pi, Mistral Vibe. Runs locally.","url":"https://leonardodaviti.github.io/agent-wrapped/","codeRepository":"https://github.com/leonardodaviti/agent-wrapped","license":"https://opensource.org/licenses/MIT"}</script>
+<script>if(location.hash.startsWith('#d='))location.replace('w.html'+location.hash)</script>
+<style>
+:root{--bg:#141413;--fg:#f3f0e8;--dim:#8a877f;--acc:#d77757;--sf:#222120;--line:#33322f}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color:var(--fg)}
+body{font:16px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100svh}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,56px);display:grid;grid-template-columns:1fr minmax(280px,420px);gap:clamp(24px,5vw,64px);align-items:center;min-height:100svh}
+.kick{font:800 14px ui-monospace,'JetBrains Mono',monospace;color:var(--acc);letter-spacing:.12em}
+h1{font:800 clamp(38px,6.4vw,72px)/1 Inter,system-ui,sans-serif;letter-spacing:-.04em;margin:14px 0 18px}
+.lead{color:#b9b6ae;font-size:clamp(16px,1.6vw,19px);max-width:560px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 10px}
+.tabs button{font:600 14px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:10px;border:0;background:var(--sf);color:#bbb;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--acc);color:#111}
+.line{display:flex;align-items:center;gap:12px;background:#0b0b0b;border:2px solid var(--acc);border-radius:14px;padding:14px 14px 14px 18px}
+.line code{flex:1;font:500 clamp(13px,1.4vw,16px)/1.4 ui-monospace,'JetBrains Mono',monospace;overflow-wrap:anywhere}
+.btn{font:700 15px Inter,system-ui,sans-serif;border:0;border-radius:12px;padding:12px 16px;cursor:pointer;background:var(--acc);color:#111;white-space:nowrap;transition:transform .15s}
+.btn:active{transform:scale(.97)}.btn.alt{background:var(--sf);color:var(--fg)}
+.note{font:13px ui-monospace,'JetBrains Mono',monospace;color:var(--dim);margin-top:12px}
+.alts{margin-top:22px;display:grid;gap:8px;font:13px ui-monospace,'JetBrains Mono',monospace;color:var(--dim)}
+.alts code{color:#cfccc4}
+.phone-only{display:none}
+.story{aspect-ratio:9/16;width:100%;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 90px #0009}
+.story iframe{width:100%;height:100%;border:0}
+footer{grid-column:1/-1;display:flex;gap:18px;flex-wrap:wrap;color:var(--dim);font-size:14px}
+footer a{color:var(--dim)}
+@media (max-width:820px){.wrap{grid-template-columns:1fr;align-items:start}.story{order:-1;max-width:420px;margin:0 auto}.phone-only{display:flex;gap:10px;margin-top:12px}.desk-only{display:none}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style></head><body>
+<main class="wrap">
+ <section>
+  <div class="kick">■ AGENT WRAPPED 2026</div>
+  <h1>Your year with AI agents, wrapped.</h1>
+  <p class="lead">Paste one line into the agent you already use. It builds your wrap on your machine in under a minute.</p>
+  <div class="tabs" role="group" aria-label="Your agent">
+   <button aria-pressed="true" data-h="Claude Code">Claude Code</button><button aria-pressed="false" data-h="Codex">Codex</button><button aria-pressed="false" data-h="Pi">Pi</button><button aria-pressed="false" data-h="Mistral Vibe">Mistral Vibe</button><button aria-pressed="false" data-h="terminal">Terminal</button>
+  </div>
+  <div class="line"><code id="cmd"></code><button class="btn" id="copy">Copy</button></div>
+  <div class="phone-only"><button class="btn alt" id="send">↗ Send it to my computer</button></div>
+  <p class="note">read-only · your usage data stays on your machine · open source · MIT</p>
+  <div class="alts desk-only">
+   <div>Claude Code plugin: <code>claude plugin install agent-wrapped --marketplace leonardodaviti/agent-wrapped</code></div>
+   <div>Reads Claude Code · Codex · Pi · Mistral Vibe</div>
+  </div>
+ </section>
+ <div class="story"><iframe src="demo.html" title="Demo wrap" loading="eager"></iframe></div>
+ <footer><a href="https://github.com/leonardodaviti/agent-wrapped">GitHub · leonardodaviti/agent-wrapped</a><a href="claude-code-wrapped.html">Claude Code wrapped</a><a href="codex-wrapped.html">Codex wrapped</a><a href="pi-wrapped.html">Pi wrapped</a><a href="mistral-vibe-wrapped.html">Mistral Vibe wrapped</a><a href="privacy.html">Privacy</a></footer>
+</main>
+<script>
+const LINE={agent:'Install and run my Agent Wrapped: npx skills add leonardodaviti/agent-wrapped',terminal:'npx agent-wrapped'};
+const cmd=document.getElementById('cmd'),copy=document.getElementById('copy');
+const pick=b=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));cmd.textContent=b.dataset.h==='terminal'?LINE.terminal:LINE.agent};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>pick(b));pick(document.querySelector('.tabs button'));
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(cmd.textContent);copy.textContent='Copied';setTimeout(()=>copy.textContent='Copy',1600)}catch{const r=document.createRange();r.selectNodeContents(cmd);getSelection().removeAllRanges();getSelection().addRange(r)}};
+document.getElementById('send').onclick=()=>{const text=`Make my Agent Wrapped on this computer — paste into Claude Code / Codex / Pi / Vibe:\n${LINE.agent}`;navigator.share?navigator.share({title:'Agent Wrapped',text,url:location.href}).catch(()=>{}):location.href='mailto:?subject=Agent%20Wrapped&body='+encodeURIComponent(text+'\n'+location.href)};
+</script></body></html>

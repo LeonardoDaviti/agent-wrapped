@@ -1,0 +1,118 @@
+#!/usr/bin/env node
+// agent-wrapped: detect harnesses → read logs locally → build wrapped.json → render one HTML file → open it.
+// Nothing about your usage leaves this machine.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFile, spawn } from 'node:child_process';
+import { promisify } from 'node:util';
+import { readers } from './readers/index.mjs';
+import { buildWrapped } from './stats/index.mjs';
+import { render } from './render.mjs';
+
+const run = promisify(execFile);
+const HELP = `agent-wrapped — your year with AI coding agents, wrapped
+
+usage: npx agent-wrapped [options]
+
+  --year <yyyy>        year to wrap (default: this year)
+  --handle <name>      GitHub username shown on the cards (default: detected)
+  --skin <name>        wrapped | anthropic | claude-code | codex | opencode | pi | hermes | mistral-vibe | yours
+  --out <dir>          where to write the page (default: ${path.join(os.tmpdir(), 'agent-wrapped')})
+  --json               build wrapped.json only and print its path (for agents)
+  --from <file>        render from an existing wrapped.json instead of reading logs
+  --roast "<line>"     add your agent's roast (≤ 12 words) before rendering
+  --show-projects      show project names (hidden by default)
+  --no-git             skip git commits / PRs
+  --no-open            don't open the browser
+  -h, --help`;
+
+function args(argv) {
+  const a = { year: new Date().getFullYear(), out: path.join(os.tmpdir(), 'agent-wrapped'), git: true, open: true };
+  for (let i = 0; i < argv.length; i++) {
+    const k = argv[i], v = () => argv[++i];
+    if (k === '-h' || k === '--help') a.help = true;
+    else if (k === '--year') a.year = +v();
+    else if (k === '--handle') a.handle = v();
+    else if (k === '--skin') a.skin = v();
+    else if (k === '--out') a.out = path.resolve(v());
+    else if (k === '--json') a.json = true;
+    else if (k === '--from') a.from = path.resolve(v());
+    else if (k === '--roast') a.roast = v();
+    else if (k === '--show-projects') a.showProjects = true;
+    else if (k === '--no-git') a.git = false;
+    else if (k === '--no-open') a.open = false;
+    else { console.error(`unknown option ${k}\n\n${HELP}`); process.exit(2); }
+  }
+  return a;
+}
+
+const log = (...m) => process.stderr.write(m.join(' ') + '\n');
+
+/** GitHub username: gh (if already logged in) → git config github.user → null (the skill then asks) */
+async function detectHandle() {
+  try { const { stdout } = await run('gh', ['api', 'user', '--jq', '.login'], { timeout: 5000 }); if (stdout.trim()) return stdout.trim(); } catch {}
+  try { const { stdout } = await run('git', ['config', '--global', 'github.user'], { timeout: 3000 }); if (stdout.trim()) return stdout.trim(); } catch {}
+  return null;
+}
+
+function openFile(file) {
+  const cmd = process.platform === 'darwin' ? ['open', [file]] : process.platform === 'win32' ? ['cmd', ['/c', 'start', '', file]] : ['xdg-open', [file]];
+  try { spawn(cmd[0], cmd[1], { detached: true, stdio: 'ignore' }).unref(); return true; } catch { return false; }
+}
+
+function cleanRoast(s) {
+  const r = String(s || '').replace(/\s+/g, ' ').trim();
+  if (!r) return null;
+  const words = r.split(' ');
+  return words.length > 14 ? words.slice(0, 14).join(' ') + '…' : r;
+}
+
+async function main() {
+  const a = args(process.argv.slice(2));
+  if (a.help) return console.log(HELP);
+  const env = { home: os.homedir(), platform: process.platform, now: new Date(), year: a.year };
+  let wrapped;
+
+  if (a.from) {
+    wrapped = JSON.parse(fs.readFileSync(a.from, 'utf8'));
+  } else {
+    const t0 = Date.now(), facts = [];
+    for (const r of readers) {
+      let d;
+      try { d = await r.detect(env); } catch (e) { log(`  ${r.label}: skipped (${e.message})`); continue; }
+      if (!d?.found) continue;
+      log(`  reading ${r.label}…`);
+      try { facts.push(await r.read(env, { year: a.year, onProgress: m => log(`    ${m}`) })); }
+      catch (e) { log(`  ${r.label}: could not read (${e.message})`); }
+    }
+    if (!facts.length) { log('No agent history found for', a.year, '(looked for Claude Code, Codex, Pi, Mistral Vibe).'); process.exit(1); }
+    let extras = null;
+    if (a.git) { try { const { collectExtras } = await import('./stats/git.mjs'); extras = await collectExtras({ home: env.home, year: a.year }); } catch (e) { log(`  git: skipped (${e.message})`); } }
+    const handle = a.handle || await detectHandle();
+    wrapped = buildWrapped(facts, { year: a.year, extras, handle, now: env.now });
+    log(`  done in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+  }
+
+  if (a.handle) wrapped.handle = { ...(wrapped.handle || {}), github: a.handle, display: a.handle };
+  if (a.skin) wrapped.theme = { ...(wrapped.theme || {}), skin: a.skin };
+  if (a.roast !== undefined) {
+    wrapped.roast = cleanRoast(a.roast);
+    // every number in the roast must exist in this wrap (agents sometimes reuse numbers from an older run)
+    const hay = JSON.stringify(wrapped.awards || []) + JSON.stringify(wrapped.totals || {});
+    const bad = (wrapped.roast || '').match(/\d[\d,.]*/g)?.filter(n => !hay.includes(n.replace(/[.,]$/, '')) && !hay.includes(n.replace(/[,.]/g, '')));
+    if (bad?.length) log(`warning: roast cites ${bad.join(', ')}, not found in this wrap; please re-write it from wrapped-${wrapped.year}.json`);
+  }
+  if (a.showProjects) wrapped.privacy = { ...(wrapped.privacy || {}), projectsHidden: false };
+
+  fs.mkdirSync(a.out, { recursive: true });
+  const json = path.join(a.out, `wrapped-${wrapped.year}.json`);
+  fs.writeFileSync(json, JSON.stringify(wrapped, null, 1));
+  if (a.json) { console.log(json); return; }
+
+  const page = render(wrapped, { outDir: a.out });
+  console.log(page);
+  if (a.open && !openFile(page)) log('Open this file in your browser:', page);
+}
+
+main().catch(e => { log('agent-wrapped failed:', e.stack || e.message); process.exit(1); });

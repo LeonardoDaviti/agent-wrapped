@@ -1,0 +1,15 @@
+{
+  "name": "leonardodaviti",
+  "owner": {
+    "name": "leonardodaviti"
+  },
+  "description": "Agent Wrapped: your year with AI coding agents, wrapped.",
+  "plugins": [
+    {
+      "name": "agent-wrapped",
+      "source": "./",
+      "description": "Your year with AI coding agents, wrapped: Claude Code, Codex, Pi, Mistral Vibe. Local only.",
+      "version": "0.1.0"
+    }
+  ]
+}

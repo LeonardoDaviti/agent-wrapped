@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "currency": "USD",
+  "unit": "per 1M tokens",
+  "tier": "standard (short context, no batch / fast / priority discounts or surcharges)",
+  "notes": [
+    "Spendings are what the year would cost at API list prices; they are not what the user paid.",
+    "estimated: true means at least one field is not on the provider's page and was derived: cacheWrite = 1.25 x input, cacheRead = 0.1 x input (Anthropic standard ratios); Mistral cached input = 0.1 x input ('cached input tokens cost 90% less'). estimatedFields lists which.",
+    "OpenAI long-context (> 272K input) and Mistral regional (+10%) surcharges are ignored: logs don't say which requests hit them.",
+    "Unknown models are never guessed: they go to spendings.unpriced. Local / open-weight models served without a provider cost $0 and go to spendings.local."
+  ],
+  "models": {
+    "claude-opus-5-5":   { "label": "Opus 5.5",   "provider": "anthropic", "input": 4,    "output": 20,   "cacheWrite": 5,     "cacheRead": 0.2,   "estimated": true,  "estimatedFields": ["cacheWrite"], "source": "https://docs.claude.com/en/docs/about-claude/pricing", "date": "2026-11-03" },
+    "claude-opus-5":     { "label": "Opus 5",     "provider": "anthropic", "input": 5,    "output": 25,   "cacheWrite": 6.25,  "cacheRead": 0.5,   "estimated": true,  "estimatedFields": ["cacheWrite", "cacheRead"], "source": "https://docs.claude.com/en/docs/about-claude/pricing", "date": "2026-11-03" },
+    "claude-opus-4-8":   { "label": "Opus 4.8",   "provider": "anthropic", "input": 5,    "output": 25,   "cacheWrite": 6.25,  "cacheRead": 0.5,   "estimated": true,  "estimatedFields": ["cacheWrite", "cacheRead"], "source": "https://docs.claude.com/en/docs/about-claude/pricing", "date": "2026-11-03" },
+    "claude-opus-4-7":   { "label": "Opus 4.7",   "provider": "anthropic", "input": 5,    "output": 25,   "cacheWrite": 6.25,  "cacheRead": 0.5,   "estimated": true,  "estimatedFields": ["cacheWrite", "cacheRead"], "source": "https://docs.claude.com/en/docs/about-claude/pricing", "date": "2026-11-03" },
+    "claude-fable-5":    { "label": "Fable 5",    "provider": "anthropic", "input": 10,   "output": 50,   "cacheWrite": 12.5,  "cacheRead": 1,     "estimated": true,  "estimatedFields": ["cacheWrite", "cacheRead"], "source": "https://docs.claude.com/en/docs/about-claude/pricing", "date": "2026-11-03" },
+    "claude-fable-5-1":  { "label": "Fable 5.1",  "provider": "anthropic", "input": 10,   "output": 50,   "cacheWrite": 12.5,  "cacheRead": 1,     "estimated": true,  "estimatedFields": ["cacheWrite", "cacheRead"], "source": "https://docs.claude.com/en/docs/about-claude/pricing", "date": "2026-11-03" },
+    "claude-fable-5-2":  { "label": "Fable 5.2",  "provider": "anthropic", "input": 8,    "output": 40,   "cacheWrite": 10,    "cacheRead": 0.2,   "estimated": true,  "estimatedFields": ["cacheWrite"], "source": "https://docs.claude.com/en/docs/about-claude/pricing", "date": "2026-11-03" },
+    "claude-sonnet-5-5": { "label": "Sonnet 5.5", "provider": "anthropic", "input": 2,    "output": 10,   "cacheWrite": 2.5,   "cacheRead": 0.1,   "estimated": true,  "estimatedFields": ["cacheWrite"], "source": "https://docs.claude.com/en/docs/about-claude/pricing", "date": "2026-11-03" },
+    "claude-sonnet-5":   { "label": "Sonnet 5",   "provider": "anthropic", "input": 2,    "output": 10,   "cacheWrite": 2.5,   "cacheRead": 0.2,   "estimated": true,  "estimatedFields": ["cacheWrite", "cacheRead"], "source": "https://docs.claude.com/en/docs/about-claude/pricing", "date": "2026-11-03" },
+    "claude-sonnet-4-6": { "label": "Sonnet 4.6", "provider": "anthropic", "input": 3,    "output": 15,   "cacheWrite": 3.75,  "cacheRead": 0.3,   "estimated": true,  "estimatedFields": ["cacheWrite", "cacheRead"], "source": "https://docs.claude.com/en/docs/about-claude/pricing", "date": "2026-11-03" },
+    "claude-haiku-5-5":  { "label": "Haiku 5.5",  "provider": "anthropic", "input": 0.1,  "output": 0.5,  "cacheWrite": 0.125, "cacheRead": 0.01,  "estimated": true,  "estimatedFields": ["cacheWrite", "cacheRead"], "source": "https://docs.claude.com/en/docs/about-claude/pricing", "date": "2026-11-03" },
+    "claude-haiku-4-5":  { "label": "Haiku 4.5",  "provider": "anthropic", "input": 1,    "output": 5,    "cacheWrite": 1.25,  "cacheRead": 0.1,   "estimated": true,  "estimatedFields": ["cacheWrite", "cacheRead"], "source": "https://docs.claude.com/en/docs/about-claude/pricing", "date": "2026-11-03" },
+
+    "gpt-6-astra":   { "label": "GPT-6 Astra",   "provider": "openai", "input": 10,   "output": 50,   "cacheWrite": 12.5,  "cacheRead": 1,    "estimated": false, "source": "https://developers.openai.com/api/docs/pricing", "date": "2026-12-04" },
+    "gpt-6-sol":     { "label": "GPT-6 Sol",     "provider": "openai", "input": 2,    "output": 10,   "cacheWrite": 2.5,   "cacheRead": 0.2,  "estimated": false, "source": "https://developers.openai.com/api/docs/pricing", "date": "2026-12-04" },
+    "gpt-6-luna":    { "label": "GPT-6 Luna",    "provider": "openai", "input": 0.1,  "output": 0.5,  "cacheWrite": 0.125, "cacheRead": 0.01, "estimated": false, "source": "https://developers.openai.com/api/docs/pricing", "date": "2026-12-04" },
+    "gpt-6.1-sol":   { "label": "GPT-6.1 Sol",   "provider": "openai", "input": 2,    "output": 10,   "cacheWrite": 2.5,   "cacheRead": 0.1,  "estimated": false, "source": "https://developers.openai.com/api/docs/pricing", "date": "2026-12-04" },
+    "gpt-6.1-terra": { "label": "GPT-6.1 Terra", "provider": "openai", "input": 1,    "output": 5,    "cacheWrite": 1.25,  "cacheRead": 0.05, "estimated": false, "source": "https://developers.openai.com/api/docs/pricing", "date": "2026-12-04" },
+    "gpt-6.2-astra": { "label": "GPT-6.2 Astra", "provider": "openai", "input": 8,    "output": 40,   "cacheWrite": 10,    "cacheRead": 0.4,  "estimated": false, "source": "https://developers.openai.com/api/docs/pricing", "date": "2026-12-04" },
+    "gpt-6.2-sol":   { "label": "GPT-6.2 Sol",   "provider": "openai", "input": 2,    "output": 10,   "cacheWrite": 2.5,   "cacheRead": 0.1,  "estimated": false, "source": "https://developers.openai.com/api/docs/pricing", "date": "2026-12-04" },
+    "gpt-5.3-codex": { "label": "GPT-5.3 Codex", "provider": "openai", "input": 1.75, "output": 14,   "cacheWrite": 1.75,  "cacheRead": 0.175, "estimated": true, "estimatedFields": ["cacheWrite"], "source": "https://developers.openai.com/api/docs/pricing", "date": "2026-12-04" },
+
+    "mistral-large-4":        { "label": "Mistral Large 4",     "provider": "mistral", "input": 0.7,  "output": 2.1, "cacheWrite": 0.7,  "cacheRead": 0.07,  "estimated": false, "source": "https://docs.mistral.ai/inference/pricing", "date": "2026-12-04" },
+    "mistral-medium-3-5":     { "label": "Mistral Medium 3.5",  "provider": "mistral", "input": 1.5,  "output": 7.5, "cacheWrite": 1.5,  "cacheRead": 0.15,  "estimated": true, "estimatedFields": ["cacheRead"], "source": "https://docs.mistral.ai/models/mistral-medium-3-5-26-04", "date": "2026-12-04" },
+    "devstral-2":             { "label": "Devstral 2",          "provider": "mistral", "input": 0.4,  "output": 2,   "cacheWrite": 0.4,  "cacheRead": 0.04,  "estimated": true, "estimatedFields": ["cacheRead"], "source": "https://docs.mistral.ai/models/devstral-2-25-12", "date": "2026-12-04" },
+    "devstral-small-2":       { "label": "Devstral Small 2",    "provider": "mistral", "input": 0.1,  "output": 0.3, "cacheWrite": 0.1,  "cacheRead": 0.01,  "estimated": true, "estimatedFields": ["cacheRead"], "source": "https://mistral.ai/news/devstral-2-vibe-cli/", "date": "2026-12-04" },
+    "zai-glm-5-3":            { "label": "GLM 5.3",             "provider": "mistral", "input": 1.4,  "output": 4.4, "cacheWrite": 1.4,  "cacheRead": 0.14,  "estimated": false, "source": "https://docs.mistral.ai/inference/pricing", "date": "2026-12-04" },
+    "zai-glm-5-3-flash":      { "label": "GLM 5.3 Flash",       "provider": "mistral", "input": 0.15, "output": 0.5, "cacheWrite": 0.15, "cacheRead": 0.03,  "estimated": false, "source": "https://docs.mistral.ai/inference/pricing", "date": "2026-12-04" },
+    "deepseek-v4-1-flash-1017": { "label": "DeepSeek V4.1 Flash", "provider": "mistral", "input": 0.3, "output": 1.2, "cacheWrite": 0.3, "cacheRead": 0.007, "estimated": false, "source": "https://docs.mistral.ai/inference/pricing", "date": "2026-12-04" }
+  },
+  "aliases": {
+    "mistral-large-4-0": "mistral-large-4",
+    "mistral-large-latest": "mistral-large-4",
+    "mistral-medium-latest": "mistral-medium-3-5",
+    "mistral-medium": "mistral-medium-3-5",
+    "mistral-medium-3.5": "mistral-medium-3-5",
+    "mistral-vibe-cli-latest": "mistral-medium-3-5",
+    "devstral-2-25-12": "devstral-2",
+    "devstral-2512": "devstral-2",
+    "devstral-latest": "devstral-2",
+    "devstral-medium-latest": "devstral-2",
+    "devstral-small-latest": "devstral-small-2",
+    "glm-5-3": "zai-glm-5-3",
+    "zai-glm-5": "zai-glm-5-3",
+    "zai-glm-latest": "zai-glm-5-3",
+    "deepseek-v4-flash-1017": "deepseek-v4-1-flash-1017"
+  },
+  "labels": {
+    "codex-auto-review": "Codex Auto Review"
+  },
+  "local": {
+    "rule": "open-weight families with no provider prefix (or a model the reader marks local: true) ran on the user's machine: $0",
+    "patterns": ["^qwen", "^qwopus", "^gemma", "^llama", "^lfm", "^nemotron", "^phi-?\\d", "^gpt-oss", "^olmo", "^granite", "^smollm", "^deepseek-r1", "^mistral-nemo", "^ministral-\\d+b", "^codellama", "^starcoder", "^[a-z0-9.-]+:(\\d+(\\.\\d+)?b|latest)$"]
+  }
+}

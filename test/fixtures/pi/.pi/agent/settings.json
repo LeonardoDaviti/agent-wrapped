@@ -1,0 +1,5 @@
+{
+ "theme": "ember",
+ "lastChangelogVersion": "0.9.9",
+ "defaultProvider": "local-llm"
+}

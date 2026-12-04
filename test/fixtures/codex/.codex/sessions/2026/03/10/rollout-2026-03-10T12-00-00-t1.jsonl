@@ -1,0 +1,15 @@
+{"timestamp":"2026-03-10T12:00:00.000Z","type":"session_meta","payload":{"id":"t1","cwd":"/home/u/proj-c","cli_version":"0.1.0","originator":"codex_cli","model_provider":"openai","source":"cli"}}
+{"timestamp":"2026-03-10T12:00:01.000Z","type":"turn_context","payload":{"model":"gpt-test","cwd":"/home/u/proj-c"}}
+{"timestamp":"2026-03-10T12:00:02.000Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"please refactor the parser"}],"internal_chat_message_metadata_passthrough":{"content_item_kinds":["user.text"]}}}
+{"timestamp":"2026-03-10T12:00:02.000Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"<environment_context>...</environment_context>"}],"internal_chat_message_metadata_passthrough":{"content_item_kinds":["user.instructions"]}}}
+{"timestamp":"2026-03-10T12:00:03.000Z","type":"response_item","payload":{"type":"function_call","name":"exec","call_id":"c1","arguments":"{\"cmd\":\"git stash\"}"}}
+{"timestamp":"2026-03-10T12:00:04.000Z","type":"response_item","payload":{"type":"custom_tool_call","name":"exec","call_id":"c2","input":"tools.apply_patch(\"*** Begin Patch\n*** Update File: a.txt\n@@\n+x\n+y\n-z\n*** End Patch\")"}}
+{"timestamp":"2026-03-10T12:00:05.000Z","type":"response_item","payload":{"type":"function_call","name":"spawn_agent","call_id":"c3","arguments":"{}"}}
+{"timestamp":"2026-03-10T12:00:06.000Z","type":"response_item","payload":{"type":"message","role":"assistant","id":"r1","content":[{"type":"output_text","text":"You're right, fixing it."}]}}
+{"timestamp":"2026-03-10T12:00:07.000Z","type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":1000,"cached_input_tokens":600,"output_tokens":100,"reasoning_output_tokens":20}},"rate_limits":null}}
+{"timestamp":"2026-03-10T12:10:00.000Z","type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":1500,"cached_input_tokens":800,"output_tokens":150,"reasoning_output_tokens":30}},"rate_limits":{"primary":{"used_percent":100,"window_minutes":300,"resets_at":1773150000}}}}
+{"timestamp":"2026-03-10T12:11:00.000Z","type":"compacted","payload":{"message":""}}
+{"timestamp":"2026-03-10T12:12:00.000Z","type":"event_msg","payload":{"type":"turn_aborted","turn_id":"x1","reason":"interrupted"}}
+{"timestamp":"2026-03-11T12:00:00.000Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"my password is hunter2"}],"internal_chat_message_metadata_passthrough":{"content_item_kinds":["user.text"]}}}
+{"timestamp":"2025-12-31T12:00:00.000Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"last year"}],"internal_chat_message_metadata_passthrough":{"content_item_kinds":["user.text"]}}}
+not json
