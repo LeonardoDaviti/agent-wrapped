@@ -1,0 +1,23 @@
+name: release
+# Push a tag vX.Y.Z → test → publish agent-wrapped to npm with provenance.
+# First release: uses the NPM_TOKEN secret. After it, switch the package to npm Trusted Publishing
+# (npm → package settings → Trusted Publisher → GitHub Actions, this repo, release.yml) and delete the secret.
+on:
+  push: { tags: ['v*'] }
+permissions: { contents: write, id-token: write }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, registry-url: 'https://registry.npmjs.org' }
+      - run: node --test
+      - name: version matches tag
+        run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
+      - run: npm pack --dry-run
+      - run: npm publish --provenance --access public
+        env: { NODE_AUTH_TOKEN: '${{ secrets.NPM_TOKEN }}' }
+      - name: GitHub release
+        run: gh release create "${GITHUB_REF_NAME}" --generate-notes --title "${GITHUB_REF_NAME}"
+        env: { GH_TOKEN: '${{ github.token }}' }
