@@ -85,7 +85,7 @@ Every count covers `year` only (Jan 1 – now, local time). Unknown = `null`, ne
   "series": { "months": [12], "hours": [24], "weekdays": [7], "days": { "2026-04-04": 12 },
               "race": { "months": ["2026-04", ...], "models": [ { "label": "Opus 5.5", "values": [..] } ] } },
   "spendings": { "usd": 29429, "perDay": 81, "priceDate": "2026-11-03", "unpriced": ["gpt-6-astra"], "local": ["qwen3.6-35b"], "byModel": [ { "label": "Opus 5.5", "usd": 17140, "tokens": 46428728661 } ] },
-  "tier": { "score": 2178174, "top": 1, "label": "Top 1%", "power": "Swarm Commander" },
+  "tier": { "score": 2178174, "top": 1, "label": "Top 1%", "power": "Tokenmaxxer" },
   "age":  { "years": 35, "why": ["17-word prompts", "35-day streak", "20% after 22:00", "19% please"] },
   "twin": { "name": "The Marathoner", "match": 91, "why": "198 h in one session" },
   "awards": [ { "id": "harness", "label": "Harness of the Year", "value": "Claude Code", "detail": "76% of prompts", "source": "prompts per harness" } ],

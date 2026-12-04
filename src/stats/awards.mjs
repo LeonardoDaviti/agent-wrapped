@@ -2,7 +2,7 @@
 // An award whose data is unknown (null) is omitted, never invented.
 
 export const AWARD_IDS = ['harness', 'model', 'tokens', 'spendings', 'prompts', 'sessions', 'streak', 'marathon', 'swarm',
-  'peakHour', 'politeness', 'backseat', 'lines', 'mostResumed', 'wordOfYear', 'agentClass', 'tier', 'skill', 'rateLimits',
+  'peakHour', 'politeness', 'backseat', 'lines', 'mostResumed', 'wordOfYear', 'agentClass', 'tier', 'skill', 'tool', 'rateLimits',
   'age', 'twin', 'youreRight', 'modelRace', 'caps', 'screenshots', 'compactions', 'prs', 'ctrlZ', 'roast'];
 
 export const num = n => Math.round(n).toLocaleString('en-US');
@@ -83,6 +83,11 @@ export function buildAwards(ctx) {
   if (sk) add('skill', 'Skill of the Year', sk[0], `${num(sk[1])} runs`, 'skill calls');
   else if (mcp) add('skill', 'Skill of the Year', mcp[0], `${num(mcp[1])} MCP calls`, 'MCP calls');
 
+  // Tool of the Year
+  const tools = mergeTools(m.tools);
+  const tl = top(tools);
+  if (tl) add('tool', 'Tool of the Year', tl[0], `${num(tl[1])} calls`, 'tool calls, merged across harnesses');
+
   if (m.rateLimits) add('rateLimits', 'Rate limits', `${num(m.rateLimits.hits)} hit${m.rateLimits.hits === 1 ? '' : 's'}`,
     m.rateLimits.days ? `on ${m.rateLimits.days}+ days` : '', 'limit messages');
 
@@ -130,3 +135,9 @@ function top(map) {
   for (const [k, v] of Object.entries(map)) if (v > 0 && (!best || v > best[1])) best = [k, v];
   return best;
 }
+
+// same tool under different harness names counts once (Bash / exec / bash / run_shell_command …)
+const TOOL = { bash: 'Bash', exec: 'Bash', shell: 'Bash', local_shell: 'Bash', run_shell_command: 'Bash', exec_command: 'Bash', terminal: 'Bash',
+  read: 'Read', read_file: 'Read', view: 'Read', edit: 'Edit', multiedit: 'Edit', str_replace: 'Edit', apply_patch: 'Edit', replace: 'Edit', write: 'Write', write_file: 'Write',
+  grep: 'Grep', search: 'Grep', glob: 'Glob', websearch: 'WebSearch', web_search: 'WebSearch', webfetch: 'WebFetch', web_fetch: 'WebFetch', agent: 'Agent', task: 'Agent', spawn_agent: 'Agent', send_message: 'SendMessage', sendmessage: 'SendMessage', todowrite: 'TodoWrite', todo_write: 'TodoWrite' };
+export function mergeTools(t) { const out = {}; for (const [k, v] of Object.entries(t || {})) { const n = TOOL[k.toLowerCase()] || k; out[n] = (out[n] || 0) + v; } return out; }

@@ -23,6 +23,8 @@ usage: npx wrapped-agents [options]
   --json               build wrapped.json only and print its path (for agents)
   --from <file>        render from an existing wrapped.json instead of reading logs
   --roast "<line>"     your agent's roast (≤ 12 words, numbers from this wrap)
+  --quip "<line>"     your agent's funny line for the tokens slide (numbers from compare.options)
+  --day "<line>"       your agent's guess at what happened on your busiest day
   --roast-by <name>    who wrote it, e.g. "Claude Code" (shown under the roast)
   --no-roast           no roast slide
   --show-projects      show project names (hidden by default)
@@ -44,6 +46,8 @@ function args(argv) {
     else if (k === '--roast') a.roast = v();
     else if (k === '--no-roast') a.roast = '';
     else if (k === '--roast-by') a.roastBy = v();
+    else if (k === '--quip') a.quip = v();
+    else if (k === '--day') a.day = v();
     else if (k === '--show-projects') a.showProjects = true;
     else if (k === '--no-git') a.git = false;
     else if (k === '--no-open') a.open = false;
@@ -66,11 +70,11 @@ function openFile(file) {
   try { spawn(cmd[0], cmd[1], { detached: true, stdio: 'ignore' }).unref(); return true; } catch { return false; }
 }
 
-function cleanRoast(s) {
+function cleanRoast(s, max = 14) {
   const r = String(s || '').replace(/\s+/g, ' ').trim();
   if (!r) return null;
   const words = r.split(' ');
-  return words.length > 14 ? words.slice(0, 14).join(' ') + '…' : r;
+  return words.length > max ? words.slice(0, max).join(' ') + '…' : r;
 }
 
 async function main() {
@@ -99,6 +103,7 @@ async function main() {
     log(`  done in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   }
 
+  delete wrapped.letter; // retired: no agent letter slide
   if (a.handle) wrapped.handle = { ...(wrapped.handle || {}), github: a.handle, display: a.handle };
   if (a.skin) wrapped.theme = { ...(wrapped.theme || {}), skin: a.skin };
   if (a.roast !== undefined) {
@@ -106,6 +111,17 @@ async function main() {
     wrapped.roastBy = a.roastBy || 'your agent';
     // every number in the roast must exist in this wrap (agents sometimes reuse numbers from an older run)
     if (wrapped.roast && !roastNumbersOk(wrapped, wrapped.roast)) log(`warning: the roast cites numbers that aren't in this wrap; please re-write it from wrapped-${wrapped.year}.json`);
+  }
+  if (a.quip !== undefined && wrapped.compare) {
+    const q = cleanRoast(a.quip, 18);
+    if (q && !roastNumbersOk(wrapped, q)) log(`warning: the quip cites numbers that aren't in this wrap (use compare.options); please re-write it`);
+    if (q) { wrapped.compare.text = q; wrapped.compare.by = a.roastBy || 'your agent'; }
+  }
+  for (const [key, val, max] of [['dayLine', a.day, 20]]) {
+    if (val === undefined) continue;
+    const t = String(val).replace(/\s+/g, ' ').trim(), words = t.split(' ');
+    wrapped[key] = t ? (words.length > max ? words.slice(0, max).join(' ') + '…' : t) : null;
+    if (wrapped[key] && !roastNumbersOk(wrapped, wrapped[key])) log(`warning: --${key === 'dayLine' ? 'day' : key} cites numbers that aren't in this wrap; please re-write it`);
   }
   if (a.showProjects) wrapped.privacy = { ...(wrapped.privacy || {}), projectsHidden: false };
 

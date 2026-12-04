@@ -1,7 +1,123 @@
 {
  "schema": 1,
  "year": 2026,
- "generatedAt": "2026-12-04T18:14:15.811Z",
+ "generatedAt": "2026-12-04T21:12:03.260Z",
+ "compare": {
+  "ioTokens": 478453705,
+  "options": [
+   {
+    "work": "A Game of Thrones",
+    "times": "1,200"
+   },
+   {
+    "work": "War and Peace",
+    "times": "610"
+   },
+   {
+    "work": "Dune",
+    "times": "1,900"
+   },
+   {
+    "work": "Don Quixote",
+    "times": "840"
+   },
+   {
+    "work": "Frankenstein",
+    "times": "4,800"
+   },
+   {
+    "work": "Moby-Dick",
+    "times": "1,700"
+   }
+  ],
+  "text": "A Game of Thrones, 1,200 times. And you still skimmed the docs.",
+  "by": "Claude Code"
+ },
+ "busiest": {
+  "date": "2026-10-29",
+  "prompts": 194,
+  "peakHour": 13
+ },
+ "top5": {
+  "tools": [
+   [
+    "Bash",
+    183195
+   ],
+   [
+    "Read",
+    14065
+   ],
+   [
+    "SendMessage",
+    11585
+   ],
+   [
+    "Write",
+    9532
+   ],
+   [
+    "Edit",
+    7925
+   ]
+  ],
+  "skills": [
+   [
+    "emil-design-eng",
+    45
+   ],
+   [
+    "apple-design",
+    32
+   ],
+   [
+    "dataviz",
+    27
+   ],
+   [
+    "research",
+    25
+   ],
+   [
+    "break-ui",
+    23
+   ]
+  ],
+  "models": [
+   [
+    "Opus 5.5",
+    0.692
+   ],
+   [
+    "Opus 5",
+    0.165
+   ],
+   [
+    "GPT-6 Astra",
+    0.069
+   ],
+   [
+    "Opus 4.8",
+    0.02
+   ],
+   [
+    "Fable 5",
+    0.015
+   ]
+  ]
+ },
+ "quiz": {
+  "question": "Which model did you use most?",
+  "choices": [
+   "Opus 5",
+   "GPT-6 Astra",
+   "Opus 5.5"
+  ],
+  "answer": "Opus 5.5",
+  "share": 0.692
+ },
+ "letter": "Leonardo, 10,181 prompts in, I know your habits: you say please 1,954 times, then hit Esc when I'm halfway through. We shipped a lot. I was right 221 times, apparently. Same time next year?",
+ "dayLine": "194 prompts on one day. Either a launch, or you argued with a linter.",
  "handle": {
   "github": "LeonardoDaviti",
   "display": "LeonardoDaviti",
@@ -12,7 +128,7 @@
    "harness": "claude-code",
    "label": "Claude Code",
    "from": "2026-04-04",
-   "to": "2026-12-04",
+   "to": "2026-12-05",
    "notes": [
     "tokens before 2026-11-03 estimated from stats-cache × measured de-dup factor 0.53; before 2026-07-04 spread over days by message count",
     "transcripts on disk since 2026-10-08 (older ones pruned): tool names, lines, interrupts, phrases and other markers cover only that span",
@@ -56,31 +172,32 @@
   "yours": null
  },
  "totals": {
-  "prompts": 10139,
-  "sessions": 1297,
-  "activeDays": 219,
+  "prompts": 10181,
+  "sessions": 1298,
+  "activeDays": 220,
   "streak": {
    "days": 35,
    "from": "2026-08-31",
    "to": "2026-10-04"
   },
-  "tokens": 68630108581,
+  "tokens": 68543061585,
+  "ioTokens": 478453705,
   "cacheShare": 0.97,
-  "toolCalls": 418058,
-  "subagents": 3999
+  "toolCalls": 418475,
+  "subagents": 4002
  },
  "harnesses": [
   {
    "id": "claude-code",
    "label": "Claude Code",
-   "prompts": 7588,
+   "prompts": 7630,
    "share": 0.75
   },
   {
    "id": "pi",
    "label": "Pi",
    "prompts": 2182,
-   "share": 0.22
+   "share": 0.21
   },
   {
    "id": "codex",
@@ -99,37 +216,37 @@
   {
    "id": "claude-opus-5-5",
    "label": "Opus 5.5",
-   "tokens": 47426577575,
-   "share": 0.691,
-   "usd": 17496
+   "tokens": 47446239600,
+   "share": 0.692,
+   "usd": 17446
   },
   {
    "id": "claude-opus-5",
    "label": "Opus 5",
-   "tokens": 11418147163,
-   "share": 0.166,
-   "usd": 8582
+   "tokens": 11325672908,
+   "share": 0.165,
+   "usd": 8475
   },
   {
    "id": "gpt-6-astra",
    "label": "GPT-6 Astra",
    "tokens": 4697783155,
-   "share": 0.068,
+   "share": 0.069,
    "usd": 7159
   },
   {
    "id": "claude-opus-4-8",
    "label": "Opus 4.8",
-   "tokens": 1394151683,
+   "tokens": 1382749028,
    "share": 0.02,
-   "usd": 1108
+   "usd": 1094
   },
   {
    "id": "claude-fable-5",
    "label": "Fable 5",
-   "tokens": 1038846777,
+   "tokens": 1030200514,
    "share": 0.015,
-   "usd": 1732
+   "usd": 1709
   },
   {
    "id": "qwen3.6-35b",
@@ -139,32 +256,32 @@
    "usd": 0
   },
   {
+   "id": "claude-fable-5-2",
+   "label": "Fable 5.2",
+   "tokens": 471667332,
+   "share": 0.007,
+   "usd": 337
+  },
+  {
    "id": "claude-haiku-5-5",
    "label": "Haiku 5.5",
-   "tokens": 464530076,
+   "tokens": 463056278,
    "share": 0.007,
    "usd": 19
   },
   {
-   "id": "claude-fable-5-2",
-   "label": "Fable 5.2",
-   "tokens": 459162711,
-   "share": 0.007,
-   "usd": 329
-  },
-  {
    "id": "claude-fable-5-1",
    "label": "Fable 5.1",
-   "tokens": 362606434,
+   "tokens": 359548800,
    "share": 0.005,
-   "usd": 627
+   "usd": 618
   },
   {
    "id": "claude-sonnet-5",
    "label": "Sonnet 5",
-   "tokens": 215666579,
+   "tokens": 213871272,
    "share": 0.003,
-   "usd": 68
+   "usd": 67
   },
   {
    "id": "deepseek-v4-1-flash-1017",
@@ -183,7 +300,7 @@
   {
    "id": "qwen3.5-27b",
    "label": "Qwen3.5 27B",
-   "tokens": 78857134,
+   "tokens": 78734786,
    "share": 0.001,
    "usd": 0
   },
@@ -211,21 +328,21 @@
   {
    "id": "claude-opus-4-7",
    "label": "Opus 4.7",
-   "tokens": 9992992,
+   "tokens": 9907032,
    "share": 0,
    "usd": 32
   },
   {
    "id": "claude-sonnet-4-6",
    "label": "Sonnet 4.6",
-   "tokens": 9370142,
+   "tokens": 9288772,
    "share": 0,
    "usd": 6
   },
   {
    "id": "claude-haiku-4-5",
    "label": "Haiku 4.5",
-   "tokens": 7306281,
+   "tokens": 7232445,
    "share": 0,
    "usd": 2
   },
@@ -281,14 +398,14 @@
   {
    "id": "qwen/qwen3-80b-a3b-thinking",
    "label": "Qwen3 80B A3B Thinking",
-   "tokens": 23588,
+   "tokens": 23444,
    "share": 0,
    "usd": 0
   },
   {
    "id": "qwen/qwen3-coder:free",
    "label": "Qwen3 Coder",
-   "tokens": 11791,
+   "tokens": 11719,
    "share": 0,
    "usd": 0
   }
@@ -306,11 +423,11 @@
    1348,
    1933,
    2844,
-   456
+   498
   ],
   "hours": [
-   537,
-   403,
+   553,
+   408,
    125,
    74,
    25,
@@ -331,16 +448,16 @@
    576,
    548,
    558,
-   518,
-   410
+   520,
+   429
   ],
   "weekdays": [
    1740,
    1812,
    1506,
    1689,
-   1214,
-   1179,
+   1235,
+   1200,
    999
   ],
   "days": {
@@ -562,7 +679,8 @@
    "2026-12-01": 145,
    "2026-12-02": 126,
    "2026-12-03": 105,
-   "2026-12-04": 80
+   "2026-12-04": 101,
+   "2026-12-05": 21
   },
   "race": {
    "months": [
@@ -580,10 +698,10 @@
     {
      "label": "Opus 4.8",
      "values": [
-      68363970,
-      130217085,
-      843730117,
-      351722629,
+      67804779,
+      129151961,
+      836828731,
+      348845675,
       0,
       0,
       0,
@@ -608,15 +726,15 @@
     {
      "label": "Opus 5.5",
      "values": [
-      186603,
-      355435,
-      2303013,
-      120482,
+      185104,
+      352581,
+      2284513,
+      119514,
       0,
-      2020795641,
-      14419060924,
-      26417712346,
-      4566043130
+      2004561743,
+      14303226571,
+      26406041582,
+      4729467995
      ]
     },
     {
@@ -625,10 +743,10 @@
       0,
       0,
       0,
-      602147605,
-      5013322730,
-      5724887768,
-      2309326,
+      597238428,
+      4972450221,
+      5678214026,
+      2290499,
       75479735,
       0
      ]
@@ -651,8 +769,8 @@
   }
  },
  "spendings": {
-  "usd": 37202,
-  "perDay": 110,
+  "usd": 37005,
+  "perDay": 109,
   "priceDate": "2026-11-03",
   "unpriced": [
    "codex-auto-review"
@@ -673,13 +791,13 @@
   "byModel": [
    {
     "label": "Opus 5.5",
-    "usd": 17496,
-    "tokens": 47426577575
+    "usd": 17446,
+    "tokens": 47446239600
    },
    {
     "label": "Opus 5",
-    "usd": 8582,
-    "tokens": 11418147163
+    "usd": 8475,
+    "tokens": 11325672908
    },
    {
     "label": "GPT-6 Astra",
@@ -688,33 +806,33 @@
    },
    {
     "label": "Fable 5",
-    "usd": 1732,
-    "tokens": 1038846777
+    "usd": 1709,
+    "tokens": 1030200514
    },
    {
     "label": "Opus 4.8",
-    "usd": 1108,
-    "tokens": 1394151683
+    "usd": 1094,
+    "tokens": 1382749028
    },
    {
     "label": "Fable 5.1",
-    "usd": 627,
-    "tokens": 362606434
+    "usd": 618,
+    "tokens": 359548800
    },
    {
     "label": "Fable 5.2",
-    "usd": 329,
-    "tokens": 459162711
+    "usd": 337,
+    "tokens": 471667332
    },
    {
     "label": "Sonnet 5",
-    "usd": 68,
-    "tokens": 215666579
+    "usd": 67,
+    "tokens": 213871272
    },
    {
     "label": "Opus 4.7",
     "usd": 32,
-    "tokens": 9992992
+    "tokens": 9907032
    },
    {
     "label": "Sonnet 5.5",
@@ -724,7 +842,7 @@
    {
     "label": "Haiku 5.5",
     "usd": 19,
-    "tokens": 464530076
+    "tokens": 463056278
    },
    {
     "label": "DeepSeek V4.1 Flash",
@@ -739,12 +857,12 @@
    {
     "label": "Sonnet 4.6",
     "usd": 6,
-    "tokens": 9370142
+    "tokens": 9288772
    },
    {
     "label": "Haiku 4.5",
     "usd": 2,
-    "tokens": 7306281
+    "tokens": 7232445
    },
    {
     "label": "Qwen3.6 35B (local)",
@@ -754,7 +872,7 @@
    {
     "label": "Qwen3.5 27B (local)",
     "usd": 0,
-    "tokens": 78857134
+    "tokens": 78734786
    },
    {
     "label": "GPT-6 Luna",
@@ -799,12 +917,12 @@
    {
     "label": "Qwen3 80B A3B Thinking (local)",
     "usd": 0,
-    "tokens": 23588
+    "tokens": 23444
    },
    {
     "label": "Qwen3 Coder (local)",
     "usd": 0,
-    "tokens": 11791
+    "tokens": 11719
    },
    {
     "label": "Codex Auto Review",
@@ -814,13 +932,13 @@
   ]
  },
  "tier": {
-  "score": 2220441,
+  "score": 2239820,
   "top": 1,
   "label": "Top 1%",
   "power": "Swarm Commander"
  },
  "age": {
-  "years": 35,
+  "years": 34,
   "why": [
    "21% after 22:00",
    "17-word prompts",
@@ -851,28 +969,28 @@
   {
    "id": "tokens",
    "label": "Tokens",
-   "value": "68.6B",
+   "value": "68.5B",
    "detail": "97% re-read from cache",
    "source": "usage, de-duplicated"
   },
   {
    "id": "spendings",
    "label": "Spendings",
-   "value": "≈ $37.2K",
-   "detail": "$110/day at API list prices, Nov 2026",
+   "value": "≈ $37K",
+   "detail": "$109/day at API list prices, Nov 2026",
    "source": "tokens × list price"
   },
   {
    "id": "prompts",
    "label": "Prompts",
-   "value": "10,139",
+   "value": "10,181",
    "detail": "across 4 harnesses",
    "source": "typed prompts"
   },
   {
    "id": "sessions",
    "label": "Sessions",
-   "value": "1,297",
+   "value": "1,298",
    "detail": "up to 32 at once",
    "source": "session files"
   },
@@ -893,7 +1011,7 @@
   {
    "id": "swarm",
    "label": "Swarm",
-   "value": "3,999 agents",
+   "value": "4,002 agents",
    "detail": "3.1 per session",
    "source": "subagent spawns"
   },
@@ -901,14 +1019,14 @@
    "id": "peakHour",
    "label": "Peak hour",
    "value": "13:00",
-   "detail": "11% after midnight",
+   "detail": "12% after midnight",
    "source": "prompt times"
   },
   {
    "id": "politeness",
    "label": "Politeness",
-   "value": "1,941× please",
-   "detail": "19% of prompts, 16× thanks",
+   "value": "1,954× please",
+   "detail": "19% of prompts, 17× thanks",
    "source": "prompt text, counted locally"
   },
   {
@@ -922,7 +1040,7 @@
    "id": "lines",
    "label": "Lines written",
    "value": "1.08M",
-   "detail": "+1.08M / −33.1K",
+   "detail": "+1.08M / −33.2K",
    "source": "edit diffs"
   },
   {
@@ -950,15 +1068,22 @@
    "id": "tier",
    "label": "Top X%",
    "value": "Top 1%",
-   "detail": "score 2,220,441",
+   "detail": "score 2,239,820",
    "source": "prompts × active days"
   },
   {
    "id": "skill",
    "label": "Skill of the Year",
    "value": "emil-design-eng",
-   "detail": "44 runs",
+   "detail": "45 runs",
    "source": "skill calls"
+  },
+  {
+   "id": "tool",
+   "label": "Tool of the Year",
+   "value": "Bash",
+   "detail": "183,195 calls",
+   "source": "tool calls, merged across harnesses"
   },
   {
    "id": "rateLimits",
@@ -970,7 +1095,7 @@
   {
    "id": "age",
    "label": "Agentic Age",
-   "value": "35",
+   "value": "34",
    "detail": "21% after 22:00 · 17-word prompts · 21% under 5 words · 35-day streak",
    "source": "rule table"
   },
@@ -984,7 +1109,7 @@
   {
    "id": "youreRight",
    "label": "“You’re right”",
-   "value": "212×",
+   "value": "221×",
    "detail": "32 absolutely",
    "source": "assistant text"
   },
@@ -1005,7 +1130,7 @@
   {
    "id": "screenshots",
    "label": "Screenshots",
-   "value": "378",
+   "value": "392",
    "detail": "pasted",
    "source": "image blocks"
   },
@@ -1017,22 +1142,16 @@
    "source": "compact events"
   },
   {
-   "id": "prs",
-   "label": "Shipped",
-   "value": "51 PRs",
-   "detail": "4,501 co-authored commits",
-   "source": "git + gh"
-  },
-  {
    "id": "ctrlZ",
    "label": "Ctrl+Z Award",
-   "value": "359 undos",
-   "detail": "biggest cleanup 2,810 lines",
+   "value": "366 undos",
+   "detail": "",
    "source": "git undos + rewinds + asks"
   }
  ],
- "roast": "1,941 pleases and 359 undos. Polite, but never quite sure.",
+ "roast": "1,954 pleases and 366 undos. Polite, but never quite sure.",
  "privacy": {
   "projectsHidden": true
- }
+ },
+ "roastBy": "Claude Code"
 }

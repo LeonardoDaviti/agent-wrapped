@@ -1,3 +1,5 @@
+import { tokenComparison } from './compare.mjs';
+import { mergeTools } from './awards.mjs';
 // Stats engine: HarnessFacts[] (+ optional Extras) → Wrapped (CONTRACT §4). Pure: no I/O, no network.
 import { spendings, normalizeModel, modelLabel, PRICES } from './spendings.mjs';
 import { tierFor } from './tiers.mjs';
@@ -154,12 +156,13 @@ export function buildWrapped(facts, { year, extras = null, handle = null, now = 
   const modelIds = Object.keys(m.models);
   const tokens = facts.some(f => f.models) ? modelIds.reduce((a, id) => a + tokSum(m.models[id]), 0) : null;
   const cacheRead = modelIds.reduce((a, id) => a + (m.models[id].cacheRead || 0), 0);
+  const io = modelIds.reduce((a, id) => a + (m.models[id].input || 0) + (m.models[id].output || 0), 0);
   // readers report toolCalls incl. counts from before tool names exist (e.g. Claude Code stats-cache); fall back to summing names
   const toolCalls = facts.some(f => f.toolCalls) ? facts.reduce((a, f) => a + (f.toolCalls || (f.tools ? Object.values(f.tools).reduce((x, y) => x + y, 0) : 0)), 0) : (m.tools ? Object.values(m.tools).reduce((a, b) => a + b, 0) : null);
   const totals = {
     prompts: m.prompts, sessions: m.sessions, activeDays: activeDates.length,
     streak: { days: streak.days, from: streak.from, to: streak.to },
-    tokens, cacheShare: tokens ? r2(cacheRead / tokens) : null,
+    tokens, ioTokens: io || null, cacheShare: tokens ? r2(cacheRead / tokens) : null,
     toolCalls, subagents: m.subagents,
   };
 
@@ -182,8 +185,24 @@ export function buildWrapped(facts, { year, extras = null, handle = null, now = 
   };
   const raceWinners = raceWinnersOf(series.race);
 
+  // story extras: busiest day, top 5 lists, "guess your #1 model" quiz
+  const dayList = Object.entries(series.days).sort((a, b) => b[1] - a[1]);
+  const busiest = dayList.length ? { date: dayList[0][0], prompts: dayList[0][1],
+    peakHour: (m.hours || []).indexOf(Math.max(...(m.hours || [0]))) } : null;
+  const topN = (o, n = 5) => Object.entries(o || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, n);
+  const top5 = { tools: topN(mergeTools(m.tools)), skills: topN(m.skills), models: models.slice(0, 5).map(x => [x.label, x.share]) };
+  const DECOYS = ['Opus 5.5', 'Sonnet 5.5', 'GPT-6 Astra', 'Gemini 3 Pro', 'Opus 5', 'Devstral 2', 'Qwen3 Coder', 'Haiku 5.5'];
+  let quiz = null;
+  if (models.length) {
+    const answer = models[0].label;
+    const pool = [...models.slice(1, 3).map(x => x.label), ...DECOYS].filter((x, i, a) => x !== answer && a.indexOf(x) === i);
+    const choices = [answer, ...pool.slice(0, 2)];
+    for (let i = choices.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [choices[i], choices[j]] = [choices[j], choices[i]]; }
+    quiz = { question: 'Which model did you use most?', choices, answer, share: models[0].share };
+  }
+
   // tier, age, twin
-  const tier = tierFor(m.prompts, totals.activeDays);
+  const tier = tierFor(m.prompts, totals.activeDays, totals.tokens);
   const hTot = m.hours ? m.hours.reduce((a, b) => a + b, 0) : 0;
   const wTot = m.weekdays ? m.weekdays.reduce((a, b) => a + b, 0) : 0;
   const shares = {
@@ -196,7 +215,7 @@ export function buildWrapped(facts, { year, extras = null, handle = null, now = 
   const ageR = m.prompts ? agenticAge({ ...shares, streakDays: streak.days }) : null;
   const coAuthored = extras && extras.commits ? Object.values(extras.commits.coAuthored || {}).reduce((a, b) => a + b, 0) : null;
   const twin = m.prompts ? agentTwin({
-    ...shares, agentClass: tier.power,
+    ...shares, agentClass: tier.power, topTier: tier.top === 1,
     subagentsPerSession: m.subagents != null && m.sessions ? m.subagents / m.sessions : null,
     longestActiveHours: m.longest ? m.longest.activeHours : null,
     harnessShares: harnesses.map(h => h.share), coAuthoredCommits: coAuthored,
@@ -208,6 +227,8 @@ export function buildWrapped(facts, { year, extras = null, handle = null, now = 
 
   const w = {
     schema: 1, year, generatedAt: now.toISOString(),
+    compare: tokenComparison(totals.ioTokens),
+    busiest, top5, quiz, dayLine: null,
     handle: h,
     coverage: facts.map(f => ({ harness: f.harness, label: f.label, from: f.coverage?.from ?? null, to: f.coverage?.to ?? null, notes: f.coverage?.notes || [] })),
     theme: pickTheme(top),

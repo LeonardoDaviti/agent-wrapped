@@ -129,7 +129,8 @@ test('tier boundaries', () => {
   const cases = [[1_000_000, 1], [999_999, 5], [300_000, 5], [299_999, 10], [100_000, 10], [99_999, 25], [20_000, 25], [19_999, 50], [3_000, 50], [2_999, 80], [0, 80]];
   for (const [score, top] of cases) { const t = tierFor(score, 1); assert.equal(t.top, top, String(score)); assert.equal(t.label, `Top ${top}%`); }
   assert.equal(tierFor(9946, 219).score, 2178174);
-  assert.equal(tierFor(9946, 219).power, 'Swarm Commander');
+  assert.equal(tierFor(9946, 219).power, 'Tokenmaxxer');
+  assert.equal(tierFor(10, 1, 2e11).power, 'Unlimited Tokens'); assert.equal(tierFor(10, 1, 2e11).top, 80);
   assert.equal(new Set(TIERS.map(t => t.power)).size, TIERS.length);
 });
 
@@ -184,7 +185,7 @@ test('golden: full build on owner facts → 35, Marathoner 91, Top 1%', { skip: 
   assert.equal(w.totals.activeDays, 219);
   assert.deepEqual(w.totals.streak, { days: 35, from: '2026-08-31', to: '2026-10-04' });
   assert.equal(w.totals.subagents, 4732);
-  assert.deepEqual(w.tier, { score: 2178174, top: 1, label: 'Top 1%', power: 'Swarm Commander' });
+  assert.deepEqual(w.tier, { score: 2178174, top: 1, label: 'Top 1%', power: 'Tokenmaxxer' });
   assert.equal(w.age.years, 35);
   assert.deepEqual(w.twin, { name: 'The Marathoner', match: 91, why: '198 h in one session' });
   assert.deepEqual(w.harnesses.map(h => [h.label, h.share]), [['Claude Code', 0.76], ['Pi', 0.22], ['Codex', 0.02]]);
@@ -194,7 +195,7 @@ test('golden: full build on owner facts → 35, Marathoner 91, Top 1%', { skip: 
   assert.ok(w.spendings.unpriced.includes('codex-auto-review'));
   assert.ok(w.spendings.local.includes('qwen3.6-35b'));
   const aw = Object.fromEntries(w.awards.map(a => [a.id, a]));
-  assert.equal(aw.agentClass.value, 'Swarm Commander');
+  assert.equal(aw.agentClass.value, 'Tokenmaxxer');
   assert.equal(aw.peakHour.value, '18:00'); assert.equal(aw.peakHour.detail, '11% after midnight');
   assert.equal(aw.tokens.value, '67.2B');
 });
@@ -323,4 +324,15 @@ test('git: collectExtras on a temp repo (own email only, reverts, no gh)', async
 test('git: missing git binary → null, quickly', async () => {
   const x = await collectExtras({ git: 'definitely-not-git-xyz', gh: false, timeoutMs: 2000 });
   assert.equal(x, null);
+});
+
+import { tokenComparison, WORKS } from '../src/stats/compare.mjs';
+test('token comparison: facts only (input+output), random options, plain default line', () => {
+  const c = tokenComparison(457_000_000);
+  assert.ok(c.options.length >= 3 && c.options.length <= 6);
+  for (const o of c.options) { const w = WORKS.find(x => x.name === o.work); const x = 457e6 / w.tokens; assert.ok(x >= 3 && x <= 200000); }
+  assert.equal(c.text, `That’s ${c.options[0].work}, ${c.options[0].times} times.`);
+  const seen = new Set(); for (let i = 0; i < 30; i++) seen.add(tokenComparison(457e6).options[0].work);
+  assert.ok(seen.size > 3, 'varies between runs');
+  assert.equal(tokenComparison(0), null);
 });

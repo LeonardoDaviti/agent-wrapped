@@ -1,5 +1,5 @@
 // Agent Twin (spec §17, draft archetypes). First match wins; Swarm Conductor is skipped when the
-// agent class already is a swarm (top tier "Swarm Commander").
+// agent class is already top tier.
 // Match % = 60 + 10 × (value − threshold) / threshold, rounded, capped at 99 (Tinkerer = 60).
 // Owner 2026: The Marathoner, 60 + 10 × (197.85 − 48) / 48 = 91.2 → 91.
 
@@ -8,7 +8,7 @@ const pct = x => Math.round(x * 100);
 const match = (v, t) => Math.min(99, Math.max(60, Math.round(60 + 10 * (v - t) / t)));
 
 export const ARCHETYPES = [
-  { name: 'The Swarm Conductor', test: p => !/swarm/i.test(p.agentClass || '') && p.subagentsPerSession != null && p.subagentsPerSession > 2,
+  { name: 'The Swarm Conductor', test: p => !p.topTier && !/swarm/i.test(p.agentClass || '') && p.subagentsPerSession != null && p.subagentsPerSession > 2,
     match: p => match(p.subagentsPerSession, 2), why: p => `${p.subagentsPerSession.toFixed(1)} subagents per session` },
   { name: 'The Night Architect', test: p => p.lateShare != null && p.lateShare > 0.30,
     match: p => match(p.lateShare, 0.30), why: p => `${pct(p.lateShare)}% after 22:00` },
