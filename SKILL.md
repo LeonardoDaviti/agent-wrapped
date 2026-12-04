@@ -17,7 +17,7 @@ npx -y wrapped-agents@1.1.0 --json --no-open
 
 It prints the path of `wrapped-<year>.json`. Before running, tell the user in one sentence: it reads their local agent logs (~/.claude, ~/.codex, Cursor, ~/.gemini, ~/.qwen, OpenCode, ~/.pi, ~/.vibe) read-only and nothing about their usage leaves the machine.
 
-No Node? Use the first that exists: `bunx wrapped-agents@1.1.0 --json --no-open` · `deno run -A npm:wrapped-agents@1.1.0 --json --no-open` · or `git clone --depth 1 --branch v1.1.0 https://github.com/leonardodaviti/agent-wrapped "$TMPDIR/agent-wrapped" && node "$TMPDIR/agent-wrapped/src/cli.mjs" --json --no-open`. If none works, say so and point to https://leonardodaviti.github.io/agent-wrapped.
+No Node? Use the first that exists: `bunx wrapped-agents@1.1.0 --json --no-open` · `deno run -A npm:wrapped-agents@1.1.0 --json --no-open` · or `git clone --depth 1 --branch v1.1.0 https://github.com/LeonardoDaviti/agent-wrapped "$TMPDIR/agent-wrapped" && node "$TMPDIR/agent-wrapped/src/cli.mjs" --json --no-open`. If none works, say so and point to https://leonardodaviti.github.io/agent-wrapped.
 
 If a sandbox blocks reading a folder, ask the user once for read access; otherwise continue and mention which harness was skipped.
 

@@ -19,8 +19,8 @@ Check:
 ## Stage B · the stranger's path, after the npm release
 - [ ] terminal: `npx wrapped-agents` (no roast slide)
 - [ ] fresh agent session: paste `npx wrapped-agents` → it runs and opens the story
-- [ ] skill: `npx skills add leonardodaviti/agent-wrapped` → "make my wrapped"
-- [ ] Claude Code: `claude plugin install agent-wrapped --marketplace leonardodaviti/agent-wrapped`, then "make my wrapped"
+- [ ] skill: `npx skills add LeonardoDaviti/agent-wrapped` → "make my wrapped"
+- [ ] Claude Code: `claude plugin install agent-wrapped --marketplace LeonardoDaviti/agent-wrapped`, then "make my wrapped"
 - [ ] Save all → 3 sizes download; caption copied
 - [ ] QR on the share slide opens the wrap on a phone (scan from the laptop screen)
 - [ ] Chrome, Firefox (Safari can't export: expected message)

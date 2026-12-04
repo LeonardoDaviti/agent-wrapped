@@ -42,5 +42,8 @@
     "type": "git",
     "url": "git+https://github.com/LeonardoDaviti/agent-wrapped.git"
   },
-  "homepage": "https://leonardodaviti.github.io/agent-wrapped/"
+  "homepage": "https://leonardodaviti.github.io/agent-wrapped/",
+  "bugs": {
+    "url": "https://github.com/LeonardoDaviti/agent-wrapped/issues"
+  }
 }

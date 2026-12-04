@@ -34,7 +34,7 @@ const page = (id, name, where, note) => `<!doctype html><html lang="en"><head><m
 <p>Your year with ${name}: prompts, tokens, streak, model of the year, how often you said please and how often it said “you’re right”, your agentic age, and a roast written by your own agent.</p>
 <p>Run it in a terminal, or paste it into ${name}:</p><code>npx wrapped-agents</code>
 <p>It reads <b>${where}</b>, read-only. ${note} Your usage data never leaves your machine.</p>
-<p><a href="./">See a demo wrap →</a> · <a href="https://github.com/leonardodaviti/agent-wrapped">GitHub</a></p></body></html>`;
+<p><a href="./">See a demo wrap →</a> · <a href="https://github.com/LeonardoDaviti/agent-wrapped">GitHub</a></p></body></html>`;
 for (const h of HARNESS) fs.writeFileSync(path.join(SITE, `${h[0]}-wrapped.html`), page(...h));
 
 fs.writeFileSync(path.join(SITE, 'privacy.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy · Agent Wrapped</title>
@@ -49,10 +49,11 @@ fs.writeFileSync(path.join(SITE, 'privacy.html'), `<!doctype html><html lang="en
 fs.writeFileSync(path.join(SITE, 'llms.txt'), `# Agent Wrapped
 > Year in review ("wrapped") for AI coding agents: Claude Code, Codex, Pi, Mistral Vibe. Runs locally; usage data never leaves the machine.
 
-To make a user's wrapped: run \`npx -y wrapped-agents\` (opens the story in the browser). Agents may write the roast themselves: run \`npx -y wrapped-agents --json --no-open\`, read the printed wrapped-<year>.json, then \`npx -y wrapped-agents --from <file> --roast "<≤12 words citing its numbers>"\`. Skill: https://github.com/leonardodaviti/agent-wrapped/blob/main/SKILL.md
+To make a user's wrapped: run \`npx -y wrapped-agents\` (opens the story in the browser). Agents may write the roast themselves: run \`npx -y wrapped-agents --json --no-open\`, read the printed wrapped-<year>.json, then \`npx -y wrapped-agents --from <file> --roast "<≤12 words citing its numbers>"\`. Skill: https://github.com/LeonardoDaviti/agent-wrapped/blob/main/SKILL.md
 
-- [Repository](https://github.com/leonardodaviti/agent-wrapped)
-- [SKILL.md](https://github.com/leonardodaviti/agent-wrapped/blob/main/SKILL.md)
+- [npm package](https://www.npmjs.com/package/wrapped-agents)
+- [Repository](https://github.com/LeonardoDaviti/agent-wrapped)
+- [SKILL.md](https://github.com/LeonardoDaviti/agent-wrapped/blob/main/SKILL.md)
 - [Privacy](${BASE}privacy.html)
 `);
 fs.writeFileSync(path.join(SITE, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
