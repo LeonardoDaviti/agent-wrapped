@@ -13,3 +13,4 @@ jobs:
         with: { node-version: '${{ matrix.node }}' }
       - run: node --test
       - run: node src/cli.mjs --no-open --no-git --out out || echo "no agent logs on the runner (expected)"
+        shell: bash
