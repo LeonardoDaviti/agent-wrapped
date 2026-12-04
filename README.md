@@ -7,7 +7,7 @@ It runs on your computer. **Your usage data never leaves your machine.**
 ## Get yours
 
 ```bash
-npx agent-wrapped
+npx wrapped-agents
 ```
 
 Run it in a terminal or paste it into Claude Code, Codex, Pi or Mistral Vibe. Needs Node 18+.

@@ -195,7 +195,7 @@ footer a:first-child{margin-right:auto;color:var(--fg)}
 
   <p class="step hud rise r2"><b>02</b><span id="where">Paste into Claude Code</span></p>
   <div class="phone rise r2"><button class="btn" id="send"><span class="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Send it to my computer</span></button></div>
-  <div class="line rise r2" id="line"><span class="p" id="pr" aria-hidden="true">›</span><code id="cmd">npx agent-wrapped</code><button class="btn" id="copy" aria-label="Copy command"><span class="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="txt">Copy</span></span></button></div>
+  <div class="line rise r2" id="line"><span class="p" id="pr" aria-hidden="true">›</span><code id="cmd">npx wrapped-agents</code><button class="btn" id="copy" aria-label="Copy command"><span class="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="txt">Copy</span></span></button></div>
   <p class="plug hud rise r3 desk"><span>or plugin</span><code>claude plugin install agent-wrapped --marketplace leonardodaviti/agent-wrapped</code></p>
   <div class="facts hud rise r4"><span>reads <em id="path">~/.claude</em></span><span>read-only</span><span>0 bytes uploaded</span><span>MIT</span></div>
   <p class="sr" aria-live="polite" id="live"></p>
@@ -226,7 +226,7 @@ const H = {
  'mistral-vibe': { name: 'Mistral Vibe', skin: 'mistral-vibe', path: '~/.vibe', line: 'agent' },
  terminal: { name: 'agentic', skin: 'wrapped', path: '~/.claude ~/.codex ~/.pi ~/.vibe', line: 'terminal' },
 };
-const LINE = { agent: 'npx agent-wrapped', terminal: 'npx agent-wrapped' };
+const LINE = { agent: 'npx wrapped-agents', terminal: 'npx wrapped-agents' };
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const tabs = [...document.querySelectorAll('#tabs .tab')], hi = $('#hi'), demo = $('#demo');
 const cmd = $('#cmd'), copy = $('#copy'), who = $('#who'), ink = $('.who svg');

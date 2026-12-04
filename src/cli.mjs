@@ -14,7 +14,7 @@ import { roastNumbersOk } from './stats/roast.mjs';
 const run = promisify(execFile);
 const HELP = `agent-wrapped — your year with AI coding agents, wrapped
 
-usage: npx agent-wrapped [options]
+usage: npx wrapped-agents [options]
 
   --year <yyyy>        year to wrap (default: this year)
   --handle <name>      GitHub username shown on the cards (default: detected)

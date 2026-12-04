@@ -6,7 +6,7 @@
 ## Stage A · agent behaviour, before an npm release
 In a fresh session of each harness (Claude Code, Codex, Pi, Mistral Vibe), paste:
 
-> Follow `<repo>/SKILL.md` to make my Agent Wrapped, but run `node <repo>/src/cli.mjs` instead of `npx agent-wrapped@<version>`.
+> Follow `<repo>/SKILL.md` to make my Agent Wrapped, but run `node <repo>/src/cli.mjs` instead of `npx wrapped-agents@<version>`.
 
 Check:
 - [ ] it says what it reads and that usage data stays on the machine
@@ -17,8 +17,8 @@ Check:
 - [ ] the story opens; total time under a minute
 
 ## Stage B · the stranger's path, after the npm release
-- [ ] terminal: `npx agent-wrapped` (no roast slide)
-- [ ] fresh agent session: paste `npx agent-wrapped` → it runs and opens the story
+- [ ] terminal: `npx wrapped-agents` (no roast slide)
+- [ ] fresh agent session: paste `npx wrapped-agents` → it runs and opens the story
 - [ ] skill: `npx skills add leonardodaviti/agent-wrapped` → "make my wrapped"
 - [ ] Claude Code: `claude plugin install agent-wrapped --marketplace leonardodaviti/agent-wrapped`, then "make my wrapped"
 - [ ] Save all → 3 sizes download; caption copied

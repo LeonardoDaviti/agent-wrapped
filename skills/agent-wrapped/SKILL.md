@@ -5,19 +5,19 @@ description: Wrapped / year in review / recap / stats of your AI coding agents �
 
 # Agent Wrapped
 
-Build the user's year with AI coding agents, wrapped. All numbers come from the `agent-wrapped` program; you never estimate or invent a number.
+Build the user's year with AI coding agents, wrapped. All numbers come from the `wrapped-agents` program; you never estimate or invent a number.
 
 ## 1 · Build the stats
 
 Run, in a terminal (read-only over the user's agent logs; writes only to the temp folder):
 
 ```bash
-npx -y agent-wrapped@1.0.0 --json --no-open
+npx -y wrapped-agents@1.0.0 --json --no-open
 ```
 
 It prints the path of `wrapped-<year>.json`. Before running, tell the user in one sentence: it reads their local agent logs (~/.claude, ~/.codex, ~/.pi, ~/.vibe) read-only and nothing about their usage leaves the machine.
 
-No Node? Use the first that exists: `bunx agent-wrapped@1.0.0 --json --no-open` · `deno run -A npm:agent-wrapped@1.0.0 --json --no-open` · or `git clone --depth 1 --branch v1.0.0 https://github.com/leonardodaviti/agent-wrapped "$TMPDIR/agent-wrapped" && node "$TMPDIR/agent-wrapped/src/cli.mjs" --json --no-open`. If none works, say so and point to https://leonardodaviti.github.io/agent-wrapped.
+No Node? Use the first that exists: `bunx wrapped-agents@1.0.0 --json --no-open` · `deno run -A npm:wrapped-agents@1.0.0 --json --no-open` · or `git clone --depth 1 --branch v1.0.0 https://github.com/leonardodaviti/agent-wrapped "$TMPDIR/agent-wrapped" && node "$TMPDIR/agent-wrapped/src/cli.mjs" --json --no-open`. If none works, say so and point to https://leonardodaviti.github.io/agent-wrapped.
 
 If a sandbox blocks reading a folder, ask the user once for read access; otherwise continue and mention which harness was skipped.
 
@@ -28,7 +28,7 @@ From the printed `wrapped-<year>.json` only, write one roast line: ≤ 12 words,
 ## 3 · Render and open
 
 ```bash
-npx -y agent-wrapped@1.0.0 --from "<path to wrapped-<year>.json>" --roast "<your line>" --roast-by "<your harness, e.g. Claude Code>"
+npx -y wrapped-agents@1.0.0 --from "<path to wrapped-<year>.json>" --roast "<your line>" --roast-by "<your harness, e.g. Claude Code>"
 ```
 
 If `handle.github` in the file is null, ask the user for their GitHub username first and add `--handle <name>`. If they ask for a different look, add `--skin <wrapped|anthropic|claude-code|codex|opencode|pi|hermes|mistral-vibe|yours>` (default: their most-used harness and its own theme).

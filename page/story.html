@@ -364,7 +364,7 @@ const logoTile = (px = 264) => {
   return `<div class="logo in" style="width:${px}px;height:${px}px;padding:${30 * g}px;gap:${9 * g}px">${[...m].map((b, i) => `<i style="border-radius:${7 * g}px;background:${b == '1' ? C(['li', 'li', 'pk', 'li', 'bl'][i % 5]) : 'transparent'}"></i>`).join('')}</div>`;
 };
 const top = (dark) => `<div class="top M N in"${dark ? ' style="color:var(--ink)"' : ''}><span class="gh">${GH(32)}${esc(handle())}${W.year ? `<span style="opacity:.55">· ${W.year}</span>` : ''}</span></div>`;
-const INSTALL = 'npx agent-wrapped';
+const INSTALL = 'npx wrapped-agents';
 const foot = () => `<div class="foot"><span class="M N" style="font-size:40px;letter-spacing:0;text-transform:none;white-space:nowrap;opacity:.92">$ ${INSTALL}</span></div>`;
 const cnt = (v, f = 'n', to = v) => `<span data-n="${v}" data-f="${f}" data-to="${to}">${FMT[f](v, to)}</span>`;
 const COLORS = ['li', 'pk', 'lv', 'or', 'bl'];

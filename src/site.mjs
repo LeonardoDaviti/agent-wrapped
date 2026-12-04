@@ -32,7 +32,7 @@ const page = (id, name, where, note) => `<!doctype html><html lang="en"><head><m
 <style>body{background:#141413;color:#f3f0e8;font:17px/1.5 Inter,system-ui,sans-serif;max-width:760px;margin:0 auto;padding:48px 24px}a{color:#d77757}code{background:#0b0b0b;border:1px solid #d77757;border-radius:10px;padding:12px 14px;display:block;font:15px ui-monospace,monospace;margin:14px 0;overflow-wrap:anywhere}h1{font:800 46px/1.05 Inter,system-ui,sans-serif;letter-spacing:-.03em}</style></head><body>
 <p><a href="./">■ Agent Wrapped</a></p><h1>${name} wrapped 2026</h1>
 <p>Your year with ${name}: prompts, tokens, streak, model of the year, how often you said please and how often it said “you’re right”, your agentic age, and a roast written by your own agent.</p>
-<p>Run it in a terminal, or paste it into ${name}:</p><code>npx agent-wrapped</code>
+<p>Run it in a terminal, or paste it into ${name}:</p><code>npx wrapped-agents</code>
 <p>It reads <b>${where}</b>, read-only. ${note} Your usage data never leaves your machine.</p>
 <p><a href="./">See a demo wrap →</a> · <a href="https://github.com/leonardodaviti/agent-wrapped">GitHub</a></p></body></html>`;
 for (const h of HARNESS) fs.writeFileSync(path.join(SITE, `${h[0]}-wrapped.html`), page(...h));
@@ -49,7 +49,7 @@ fs.writeFileSync(path.join(SITE, 'privacy.html'), `<!doctype html><html lang="en
 fs.writeFileSync(path.join(SITE, 'llms.txt'), `# Agent Wrapped
 > Year in review ("wrapped") for AI coding agents: Claude Code, Codex, Pi, Mistral Vibe. Runs locally; usage data never leaves the machine.
 
-To make a user's wrapped: run \`npx -y agent-wrapped\` (opens the story in the browser). Agents may write the roast themselves: run \`npx -y agent-wrapped --json --no-open\`, read the printed wrapped-<year>.json, then \`npx -y agent-wrapped --from <file> --roast "<≤12 words citing its numbers>"\`. Skill: https://github.com/leonardodaviti/agent-wrapped/blob/main/SKILL.md
+To make a user's wrapped: run \`npx -y wrapped-agents\` (opens the story in the browser). Agents may write the roast themselves: run \`npx -y wrapped-agents --json --no-open\`, read the printed wrapped-<year>.json, then \`npx -y wrapped-agents --from <file> --roast "<≤12 words citing its numbers>"\`. Skill: https://github.com/leonardodaviti/agent-wrapped/blob/main/SKILL.md
 
 - [Repository](https://github.com/leonardodaviti/agent-wrapped)
 - [SKILL.md](https://github.com/leonardodaviti/agent-wrapped/blob/main/SKILL.md)
