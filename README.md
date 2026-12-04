@@ -6,23 +6,15 @@ It runs on your computer. **Your usage data never leaves your machine.**
 
 ## Get yours
 
-Paste this into Claude Code, Codex, Pi or Mistral Vibe:
-
-```
-npx skills add leonardodaviti/agent-wrapped
-```
-
-Or run it yourself in a terminal:
-
 ```bash
 npx agent-wrapped
 ```
 
-Claude Code plugin:
+Run it in a terminal or paste it into Claude Code, Codex, Pi or Mistral Vibe. Needs Node 18+.
 
-```bash
-claude plugin install agent-wrapped --marketplace leonardodaviti/agent-wrapped
-```
+It writes a roast from your numbers; if Claude Code or Codex is installed it asks whether your own agent should write it instead (it sees your totals only, never your prompts).
+
+Also available as an [Agent Skill](SKILL.md) (`npx skills add leonardodaviti/agent-wrapped`) and a Claude Code plugin (`claude plugin install agent-wrapped --marketplace leonardodaviti/agent-wrapped`).
 
 It opens a story in your browser. The last slide saves images for Instagram stories (1080×1920), X (1200×1600) and Reddit (1080×1350), and its QR code opens your wrap on your phone.
 

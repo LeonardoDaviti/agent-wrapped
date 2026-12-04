@@ -108,3 +108,4 @@ The user's #1 harness by prompts; if that harness uses a custom theme with color
 3. `spendings.byModel` includes unpriced models with `usd: null` (receipt shows "unpriced").
 4. `series.race.models[].values` are **raw token counts**; the page scales them (never assume billions).
 5. `spendings.perDay` = total ÷ calendar days of the year so far.
+6. `roastBy`: who wrote the roast: `"built-in"` (templates), `"Claude Code"`, `"Codex"`, or the agent's name (`--roast` + `--roast-by <name>`; default `"your agent"`).

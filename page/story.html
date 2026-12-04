@@ -362,7 +362,7 @@ const logoTile = (px = 264) => {
   return `<div class="logo in" style="width:${px}px;height:${px}px;padding:${30 * g}px;gap:${9 * g}px">${[...m].map((b, i) => `<i style="border-radius:${7 * g}px;background:${b == '1' ? C(['li', 'li', 'pk', 'li', 'bl'][i % 5]) : 'transparent'}"></i>`).join('')}</div>`;
 };
 const top = (dark) => `<div class="top M N in"${dark ? ' style="color:var(--ink)"' : ''}><span class="gh">${GH(32)}${esc(handle())}${W.year ? `<span style="opacity:.55">· ${W.year}</span>` : ''}</span></div>`;
-const INSTALL = `npx skills add ${REPO}`;
+const INSTALL = 'npx agent-wrapped';
 const foot = () => `<div class="foot" style="flex-direction:column;align-items:flex-start;gap:10px"><span class="H" style="font-size:46px;white-space:nowrap">■ Agent Wrapped</span><span class="M N gh" style="font-size:30px;letter-spacing:0;white-space:nowrap">${GH(34)}${INSTALL}</span></div>`;
 const cnt = (v, f = 'n', to = v) => `<span data-n="${v}" data-f="${f}" data-to="${to}">${FMT[f](v, to)}</span>`;
 const COLORS = ['li', 'pk', 'lv', 'or', 'bl'];
@@ -626,7 +626,7 @@ S.roast = {
       <div class="row in" style="align-items:center;gap:22px">${h && LOGOS[h.id] ? `<span class="mark" style="width:64px;height:64px;border-radius:14px;background:var(--ink);padding:10px">${mark(h.id)}</span>` : ''}<span class="M" style="font-size:32px">Your agent’s line</span></div>
       <div class="grow"></div>
       <div class="H" style="font-size:${fs}px;line-height:1.02">${esc('“' + r + '”').split(' ').map(w => `<span class="in" style="display:inline-block">${w}</span>`).join(' ')}</div>
-      <div class="M in" style="font-size:30px;margin-top:60px;opacity:.75">— ${esc(h?.label || 'your agent')}, from your numbers</div>
+      <div class="M in" style="font-size:30px;margin-top:60px;opacity:.75">— ${esc(W.roastBy === 'built-in' ? 'Agent Wrapped' : (W.roastBy || h?.label || 'your agent'))}, from your numbers</div>
       <div class="grow"></div>${foot()}</div>`;
   },
 };
@@ -648,7 +648,7 @@ S.share = {
     <div class="row grow" style="margin-top:56px;gap:40px;align-items:center;min-height:620px">
       <button class="in ctl" data-act="wall" aria-label="Wall" style="flex:none;width:346px;height:615px;position:relative;border-radius:calc(var(--r) * .6 + 8px);overflow:hidden;transform:rotate(-3deg);box-shadow:0 40px 120px #0009"><div class="mini" style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform:scale(.3204);transform-origin:0 0;pointer-events:none">${wallHTML({ mini: 1 })}</div></button>
       <div class="col in" style="flex:1;min-width:0;gap:26px;align-items:flex-start">
-        ${VIEWER ? `<div class="H" style="font-size:72px">Get yours</div><div class="M N" style="font-size:30px;line-height:1.5;overflow-wrap:anywhere;opacity:.8">npx skills add ${REPO}</div>`
+        ${VIEWER ? `<div class="H" style="font-size:72px">Get yours</div><div class="M N" style="font-size:30px;line-height:1.5;overflow-wrap:anywhere;opacity:.8">${INSTALL}</div>`
         : `<div class="qr" style="width:100%;max-width:420px;aspect-ratio:1">${qrSVG(shareURL(W))}</div><div class="M N" style="font-size:30px;display:flex;gap:14px;align-items:center"><svg viewBox="0 0 24 24" style="width:38px;height:38px" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>→ phone</div>`}
       </div></div>
     <div class="seg3 in ctl" role="group" aria-label="Size" style="margin-top:46px">${Object.entries(SIZES).map(([k, [w, h, l]]) => `<button data-size="${k}" aria-pressed="${k === size}">${l} <span style="opacity:.55">${w}×${h}</span></button>`).join('')}</div>
@@ -792,7 +792,7 @@ function setPause(reason, on) {
   if (paused()) { prog?.pause(); pauseSlide(true); cancelAnimationFrame(TK.raf); TK.raf = 0; }
   else { prog?.play(); pauseSlide(false); TK.list.length && kick(); }
 }
-function remountCurrent() { const el = $('.slide.live', view); el && el.remove(); mount(cur, false); }
+function remountCurrent() { if (!list[cur]) return; const el = $('.slide.live', view); el && el.remove(); mount(cur, false); }
 function setSkin(k) {
   applySkin(k); remountCurrent(); renderReport();
   if (!$('#wall').hidden) openWall();
@@ -964,7 +964,7 @@ function renderReport() {
       ${(s.byModel || []).map(m => `<div class="rl"><b>${esc(m.label)}</b><span>${m.usd != null ? USD(m.usd) : 'unpriced'}</span>${m.tokens ? `<span>${BIG(m.tokens)} tokens</span>` : ''}</div>`).join('')}
       ${s.unpriced?.length ? `<div class="rl"><b>Unpriced</b><span>${s.unpriced.map(esc).join(', ')}</span></div>` : ''}
       ${s.local?.length ? `<div class="rl"><b>Local · $0</b><span>${s.local.map(esc).join(', ')}</span></div>` : ''}` : ''}
-    <h3 class="M">Made with</h3><div class="rl"><b>■ Agent Wrapped</b><span>npx skills add ${REPO}</span>${W.generatedAt ? `<span>${esc(W.generatedAt.slice(0, 10))}</span>` : ''}</div>
+    <h3 class="M">Made with</h3><div class="rl"><b>■ Agent Wrapped</b><span>${INSTALL}</span>${W.generatedAt ? `<span>${esc(W.generatedAt.slice(0, 10))}</span>` : ''}</div>
   </div>`;
 }
 
@@ -972,7 +972,7 @@ function renderReport() {
 async function boot() {
   applySkin(skin);
   if (!W) {
-    $('#view').innerHTML = `<div class="slide live" style="justify-content:center;align-items:center;gap:40px">${logoTile(200).replace(' in"', '"')}<div class="H" style="font-size:96px">■ Agent Wrapped</div><div class="M N" style="font-size:32px;opacity:.6">npx skills add ${REPO}</div></div>`;
+    $('#view').innerHTML = `<div class="slide live" style="justify-content:center;align-items:center;gap:40px">${logoTile(200).replace(' in"', '"')}<div class="H" style="font-size:96px">■ Agent Wrapped</div><div class="M N" style="font-size:32px;opacity:.6">${INSTALL}</div></div>`;
     $('#b-save').hidden = true; layout(); return;
   }
   document.title = `${handle() ? handle() + ' · ' : ''}Agent Wrapped ${W.year || ''}`;

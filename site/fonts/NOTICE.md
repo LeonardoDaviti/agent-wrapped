@@ -1,0 +1,1 @@
+Fonts bundled under the SIL Open Font License 1.1: Poppins, Lora, Mona Sans, Oswald, DM Mono, Source Serif 4, Commit Mono (via Fontsource), OpenMono (github.com/anomalyco/openmono, OFL.txt included). Logos in page/assets/logos are trademarks of their owners, used to identify the harnesses (see docs/brands.md for sources).

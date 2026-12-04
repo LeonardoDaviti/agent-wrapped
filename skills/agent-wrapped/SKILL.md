@@ -31,7 +31,7 @@ Read ONLY the printed `wrapped-<year>.json` (never transcripts, prompts or other
 ## 3 · Render and open
 
 ```bash
-npx -y agent-wrapped@1.0.0 --from "<path to wrapped-<year>.json>" --roast "<your line>"
+npx -y agent-wrapped@1.0.0 --from "<path to wrapped-<year>.json>" --roast "<your line>" --roast-by "<your harness, e.g. Claude Code>"
 ```
 
 If `handle.github` in the file is null, ask the user for their GitHub username first and add `--handle <name>`. If they ask for a different look, add `--skin <wrapped|anthropic|claude-code|codex|opencode|pi|hermes|mistral-vibe|yours>` (default: their most-used harness and its own theme).

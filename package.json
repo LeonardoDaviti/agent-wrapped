@@ -1,6 +1,6 @@
 {
   "name": "agent-wrapped",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Your year with AI coding agents, wrapped. Claude Code, Codex, Pi, Mistral Vibe. Runs locally; your usage data never leaves your machine.",
   "type": "module",
   "bin": { "agent-wrapped": "src/cli.mjs" },

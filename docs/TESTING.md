@@ -17,8 +17,9 @@ Check:
 - [ ] the story opens; total time under a minute
 
 ## Stage B · the stranger's path, after the npm release
-- [ ] fresh session → `npx skills add leonardodaviti/agent-wrapped` → the skill runs in the same session
-- [ ] terminal: `npx agent-wrapped`
+- [ ] terminal: `npx agent-wrapped` (built-in roast; with claude/codex installed it offers your agent's roast)
+- [ ] fresh agent session: paste `npx agent-wrapped` → it runs and opens the story
+- [ ] skill: `npx skills add leonardodaviti/agent-wrapped` → "make my wrapped"
 - [ ] Claude Code: `claude plugin install agent-wrapped --marketplace leonardodaviti/agent-wrapped`, then "make my wrapped"
 - [ ] Save all → 3 sizes download; caption copied
 - [ ] QR on the share slide opens the wrap on a phone (scan from the laptop screen)
