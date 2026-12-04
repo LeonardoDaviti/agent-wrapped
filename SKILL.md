@@ -23,10 +23,7 @@ If a sandbox blocks reading a folder, ask the user once for read access; otherwi
 
 ## 2 · Write the roast
 
-Read ONLY the printed `wrapped-<year>.json` (never transcripts, prompts or other files). Write one roast line:
-- at most 12 words, cites at least one real number copied exactly from the file's `awards[].value` / `totals` (re-read the file; never reuse numbers from memory or an older run);
-- roast habits, never the person; never quote prompts, never name projects; nothing about health, money troubles or identity;
-- funny, warm, a little savage. Example shape: "1,906 pleases, 13 wtfs. Your agent has seen both sides of you."
+From the printed `wrapped-<year>.json` only, write one roast line: ≤ 12 words, citing a number copied exactly from it; roast habits, never the person, no project names.
 
 ## 3 · Render and open
 

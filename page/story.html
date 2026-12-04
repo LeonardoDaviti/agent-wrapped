@@ -626,7 +626,7 @@ S.roast = {
       <div class="row in" style="align-items:center;gap:22px">${h && LOGOS[h.id] ? `<span class="mark" style="width:64px;height:64px;border-radius:14px;background:var(--ink);padding:10px">${mark(h.id)}</span>` : ''}<span class="M" style="font-size:32px">Your agent’s line</span></div>
       <div class="grow"></div>
       <div class="H" style="font-size:${fs}px;line-height:1.02">${esc('“' + r + '”').split(' ').map(w => `<span class="in" style="display:inline-block">${w}</span>`).join(' ')}</div>
-      <div class="M in" style="font-size:30px;margin-top:60px;opacity:.75">— ${esc(W.roastBy === 'built-in' ? 'Agent Wrapped' : (W.roastBy || h?.label || 'your agent'))}, from your numbers</div>
+      <div class="M in" style="font-size:30px;margin-top:60px;opacity:.75">— ${esc(W.roastBy || h?.label || 'your agent')}, from your numbers</div>
       <div class="grow"></div>${foot()}</div>`;
   },
 };

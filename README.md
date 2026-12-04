@@ -12,7 +12,7 @@ npx agent-wrapped
 
 Run it in a terminal or paste it into Claude Code, Codex, Pi or Mistral Vibe. Needs Node 18+.
 
-It writes a roast from your numbers; if Claude Code or Codex is installed it asks whether your own agent should write it instead (it sees your totals only, never your prompts).
+Paste it into your agent and it adds a one-line roast of your year.
 
 Also available as an [Agent Skill](SKILL.md) (`npx skills add leonardodaviti/agent-wrapped`) and a Claude Code plugin (`claude plugin install agent-wrapped --marketplace leonardodaviti/agent-wrapped`).
 
