@@ -88,7 +88,7 @@ test('share link: fits a version-15 QR and round-trips through #d=', () => {
   assert.ok(url.length <= QR.capacity(15), `url ${url.length} bytes`);
   assert.ok(QR.encode(url).version <= 15);
   const c = JSON.parse(B64U.dec(url.split('#d=')[1]));
-  assert.equal(c.y, 2026); assert.equal(c.h, 'leonardodaviti'); assert.equal(c.s, 'claude-code');
+  assert.equal(c.y, 2026); assert.equal(c.h, 'LeonardoDaviti'); assert.equal(c.s, 'claude-code');
   const W = SHARE.expand(c);
   assert.equal(W.totals.prompts, 9946);
   assert.equal(W.harnesses[0].label, 'Claude Code');

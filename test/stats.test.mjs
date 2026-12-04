@@ -177,7 +177,7 @@ test('golden: Agent Twin = The Marathoner, 91%', () => {
 });
 
 test('golden: full build on owner facts → 35, Marathoner 91, Top 1%', { skip: !hasGolden && 'local/golden missing' }, () => {
-  const w = buildWrapped(goldenFacts(), { year: 2026, now: NOW, handle: 'leonardodaviti' });
+  const w = buildWrapped(goldenFacts(), { year: 2026, now: NOW, handle: 'LeonardoDaviti' });
   assertWrappedShape(w);
   assert.equal(w.totals.prompts, 9946);
   assert.equal(w.totals.sessions, 1282);
