@@ -79,7 +79,9 @@ const when = v => (typeof v === 'number' ? (v > 1e12 ? v : NaN) : typeof v === '
 const firstOk = (...v) => { for (const x of v) { const t = when(x); if (Number.isFinite(t)) return t; } return NaN; };
 
 function uriPath(u) {
-  try { const x = new URL(u); return x.protocol === 'file:' ? fileURLToPath(x) : decodeURIComponent(x.pathname || ''); } catch { return null; }
+  let x; try { x = new URL(u); } catch { return null; }
+  if (x.protocol === 'file:') try { return fileURLToPath(x); } catch { /* a POSIX file URL read on Windows */ }
+  try { return decodeURIComponent(x.pathname || ''); } catch { return x.pathname || null; }
 }
 
 class Acc {
@@ -133,7 +135,7 @@ async function workspaceFolders(userDir) {
   let ids = []; try { ids = await fsp.readdir(root); } catch { return { folders, chatWs }; }
   for (const ws of ids) {
     const wj = await readJSON(path.join(root, ws, 'workspace.json'));
-    const u = wj && (wj.folder || wj.workspace); if (u) folders.set(ws, basename(uriPath(u) || '').replace(/\.code-workspace$/, '') || null);
+    const u = wj && (wj.folder || wj.workspace); if (u) folders.set(ws, (basename(uriPath(u) || '') || '').replace(/\.code-workspace$/, '') || null);
     const db = await openRO(path.join(root, ws, 'state.vscdb')); if (!db) continue;
     try {
       for (const r of rows(db, "select cast(value as text) as v from ItemTable where key = 'composer.composerData'")) {
