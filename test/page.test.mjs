@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 // page/story.html: template markers, the rendered single file, the QR encoder and the #d= share payload
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -23,7 +24,7 @@ test('template has each marker exactly once, before the app script', () => {
 });
 
 test('render: one self-contained file from the sample', async () => {
-  const { render } = await import(path.join(ROOT, 'src', 'render.mjs'));
+  const { render } = await import(pathToFileURL(path.join(ROOT, 'src', 'render.mjs')).href);
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'aw-page-'));
   const out = render(SAMPLE, { outDir: dir });
   const html = fs.readFileSync(out, 'utf8');
