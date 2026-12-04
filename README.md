@@ -9,7 +9,7 @@ It runs on your computer. **Your usage data never leaves your machine.**
 Paste this into Claude Code, Codex, Pi or Mistral Vibe:
 
 ```
-Install and run my Agent Wrapped: npx skills add leonardodaviti/agent-wrapped
+npx skills add leonardodaviti/agent-wrapped
 ```
 
 Or run it yourself in a terminal:

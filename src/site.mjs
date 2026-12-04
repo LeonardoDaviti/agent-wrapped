@@ -27,7 +27,7 @@ const page = (id, name, where, note) => `<!doctype html><html lang="en"><head><m
 <style>body{background:#141413;color:#f3f0e8;font:17px/1.5 Inter,system-ui,sans-serif;max-width:760px;margin:0 auto;padding:48px 24px}a{color:#d77757}code{background:#0b0b0b;border:1px solid #d77757;border-radius:10px;padding:12px 14px;display:block;font:15px ui-monospace,monospace;margin:14px 0;overflow-wrap:anywhere}h1{font:800 46px/1.05 Inter,system-ui,sans-serif;letter-spacing:-.03em}</style></head><body>
 <p><a href="./">■ Agent Wrapped</a></p><h1>${name} wrapped 2026</h1>
 <p>Your year with ${name}: prompts, tokens, streak, model of the year, how often you said please and how often it said “you’re right”, your agentic age, and a roast written by your own agent.</p>
-<p>Paste into ${name}:</p><code>Install and run my Agent Wrapped: npx skills add leonardodaviti/agent-wrapped</code>
+<p>Paste into ${name}:</p><code>npx skills add leonardodaviti/agent-wrapped</code>
 <p>Or in a terminal: <code>npx agent-wrapped</code></p>
 <p>It reads <b>${where}</b>, read-only. ${note} Your usage data never leaves your machine.</p>
 <p><a href="./">See a demo wrap →</a> · <a href="https://github.com/leonardodaviti/agent-wrapped">GitHub</a></p></body></html>`;

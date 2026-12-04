@@ -17,7 +17,7 @@ Check:
 - [ ] the story opens; total time under a minute
 
 ## Stage B · the stranger's path, after the npm release
-- [ ] fresh session → `Install and run my Agent Wrapped: npx skills add leonardodaviti/agent-wrapped` → the skill runs in the same session
+- [ ] fresh session → `npx skills add leonardodaviti/agent-wrapped` → the skill runs in the same session
 - [ ] terminal: `npx agent-wrapped`
 - [ ] Claude Code: `claude plugin install agent-wrapped --marketplace leonardodaviti/agent-wrapped`, then "make my wrapped"
 - [ ] Save all → 3 sizes download; caption copied

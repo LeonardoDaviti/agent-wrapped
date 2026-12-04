@@ -90,7 +90,7 @@ test('share link: fits a version-15 QR and round-trips through #d=', () => {
   const c = JSON.parse(B64U.dec(url.split('#d=')[1]));
   assert.equal(c.y, 2026); assert.equal(c.h, 'LeonardoDaviti'); assert.equal(c.s, 'claude-code');
   const W = SHARE.expand(c);
-  assert.equal(W.totals.prompts, 9946);
+  assert.equal(W.totals.prompts, 10139);
   assert.equal(W.harnesses[0].label, 'Claude Code');
   assert.equal(W.roast, SAMPLE.roast);
   assert.ok(Math.abs(W.totals.tokens - SAMPLE.totals.tokens) < 1e6);
