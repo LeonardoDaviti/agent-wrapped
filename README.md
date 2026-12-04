@@ -1,6 +1,6 @@
 # Agent Wrapped
 
-**Your year with AI coding agents, wrapped.** A Spotify-Wrapped-style story of your 2026 with Claude Code, Codex, Pi and Mistral Vibe: tokens, harness and model of the year, streaks, how often you said please, how often your agent said "you're right", your agentic age, what it would have cost at API prices, and a roast written by your own agent.
+**Your year with AI coding agents, wrapped.** A Spotify-Wrapped-style story of your 2026 with Claude Code, Codex, Cursor, Gemini CLI, Qwen Code, OpenCode, Pi and Mistral Vibe: tokens, harness and model of the year, streaks, how often you said please, how often your agent said "you're right", your agentic age, what it would have cost at API prices, and a roast written by your own agent.
 
 It runs on your computer. **Your usage data never leaves your machine.**
 
@@ -24,6 +24,10 @@ It opens a story in your browser. The last slide saves images for Instagram stor
 |---|---|
 | Claude Code | `~/.claude` (history.jsonl, stats-cache.json, projects/) |
 | Codex | `~/.codex` |
+| Cursor *(beta)* | `Cursor/User/globalStorage/state.vscdb`, `~/.cursor/chats` (needs Node 22.5+) |
+| Gemini CLI *(beta)* | `~/.gemini/tmp` |
+| Qwen Code *(beta)* | `~/.qwen/projects` |
+| OpenCode *(beta)* | `~/.local/share/opencode` |
 | Pi | `~/.pi/agent` |
 | Mistral Vibe | `~/.vibe` |
 

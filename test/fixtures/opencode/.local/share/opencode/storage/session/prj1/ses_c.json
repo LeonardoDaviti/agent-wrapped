@@ -1,0 +1,12 @@
+{
+  "id": "ses_c",
+  "projectID": "prj1",
+  "parentID": "ses_a",
+  "directory": "/home/u/proj-o",
+  "title": "sub",
+  "version": "0.15.0",
+  "time": {
+    "created": 1770717660000,
+    "updated": 1770717720000
+  }
+}

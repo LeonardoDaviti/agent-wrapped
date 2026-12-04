@@ -1,0 +1,8 @@
+{
+  "id": "prt_3",
+  "sessionID": "ses_a",
+  "messageID": "msg_1",
+  "type": "text",
+  "text": "injected instructions",
+  "synthetic": true
+}

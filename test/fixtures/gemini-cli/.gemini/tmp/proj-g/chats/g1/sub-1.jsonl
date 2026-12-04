@@ -1,0 +1,3 @@
+{"sessionId":"sub-1","projectHash":"proj-g","startTime":"2026-03-10T12:01:00.000Z","kind":"subagent"}
+{"id":"s1","timestamp":"2026-03-10T12:01:00.000Z","type":"user","content":[{"text":"investigate the codebase"}]}
+{"id":"s2","timestamp":"2026-03-10T12:01:30.000Z","type":"gemini","content":[{"text":"ok"}],"model":"gemini-test","tokens":{"input":100,"output":20,"cached":0,"total":120}}

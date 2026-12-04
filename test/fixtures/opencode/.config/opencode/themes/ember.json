@@ -1,0 +1,22 @@
+{
+  "$schema": "https://opencode.ai/theme.json",
+  "defs": {
+    "bg": "#101010",
+    "fire": "#FF5500"
+  },
+  "theme": {
+    "background": {
+      "dark": "bg",
+      "light": "#ffffff"
+    },
+    "text": {
+      "dark": "#eeeeee",
+      "light": "#111111"
+    },
+    "primary": "fire",
+    "accent": "primary",
+    "backgroundPanel": "#202020",
+    "success": "#00aa44",
+    "textMuted": "#808080"
+  }
+}

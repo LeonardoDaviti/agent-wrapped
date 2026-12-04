@@ -5,7 +5,9 @@ import { agenticAge } from './age.mjs';
 import { agentTwin } from './twin.mjs';
 import { buildAwards } from './awards.mjs';
 
-export const SKINS = ['wrapped', 'anthropic', 'claude-code', 'codex', 'opencode', 'pi', 'hermes', 'mistral-vibe'];
+export const SKINS = ['wrapped', 'anthropic', 'claude-code', 'codex', 'cursor', 'gemini-cli', 'opencode', 'pi', 'hermes', 'mistral-vibe'];
+/** harnesses that wear another harness's skin (Qwen Code forked Gemini CLI) */
+const SKIN_OF = { 'qwen-code': 'gemini-cli' };
 
 const isNum = v => typeof v === 'number' && Number.isFinite(v);
 /** sum that stays null when every input is unknown */
@@ -117,7 +119,8 @@ export function mergedMedian(facts) {
 /** default theme rule (CONTRACT §6) + "yours" token mapping (§5) */
 export function pickTheme(topFacts) {
   if (!topFacts) return { skin: 'wrapped', yours: null };
-  const skin = SKINS.includes(topFacts.harness) ? topFacts.harness : 'wrapped';
+  const h = SKIN_OF[topFacts.harness] || topFacts.harness;
+  const skin = SKINS.includes(h) ? h : 'wrapped';
   const th = topFacts.theme;
   if (!th || th.builtin !== false || !th.colors) return { skin, yours: null };
   const c = th.colors, y = {};

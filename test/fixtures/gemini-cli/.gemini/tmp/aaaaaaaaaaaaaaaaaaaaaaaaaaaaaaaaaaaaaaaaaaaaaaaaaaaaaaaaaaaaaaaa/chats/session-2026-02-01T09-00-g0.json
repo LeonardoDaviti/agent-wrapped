@@ -1,0 +1,35 @@
+{
+  "sessionId": "g0",
+  "projectHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "startTime": "2026-02-01T09:00:00.000Z",
+  "lastUpdated": "2026-02-01T09:05:00.000Z",
+  "messages": [
+    {
+      "id": "a1",
+      "timestamp": "2026-02-01T09:00:00.000Z",
+      "type": "user",
+      "content": [
+        {
+          "text": "continue"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "timestamp": "2026-02-01T09:00:30.000Z",
+      "type": "gemini",
+      "content": [
+        {
+          "text": "ok"
+        }
+      ],
+      "model": "gemini-test",
+      "tokens": {
+        "input": 300,
+        "output": 30,
+        "cached": 0,
+        "total": 330
+      }
+    }
+  ]
+}

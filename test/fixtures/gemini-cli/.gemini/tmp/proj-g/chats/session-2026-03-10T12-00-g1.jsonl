@@ -1,0 +1,11 @@
+{"sessionId":"g1","projectHash":"proj-g","startTime":"2026-03-10T12:00:00.000Z","lastUpdated":"2026-03-10T12:30:00.000Z","kind":"main"}
+{"id":"u1","timestamp":"2026-03-10T12:00:00.000Z","type":"user","content":[{"text":"please fix the parser"}]}
+{"id":"m1","timestamp":"2026-03-10T12:00:10.000Z","type":"gemini","content":[{"text":"Working"}],"model":"gemini-test","tokens":{"input":1000,"output":50,"cached":400,"thoughts":10,"tool":0,"total":1460}}
+{"id":"m1","timestamp":"2026-03-10T12:00:10.000Z","type":"gemini","content":[{"text":"You're right, done."}],"model":"gemini-test","tokens":{"input":1200,"output":60,"cached":400,"thoughts":10,"tool":0,"total":1670},"toolCalls":[{"id":"c1","name":"run_shell_command","args":{"command":"git stash"},"status":"success","timestamp":"2026-03-10T12:00:05.000Z"}]}
+{"id":"u2","timestamp":"2026-03-10T12:05:00.000Z","type":"user","content":[{"text":"my password is hunter2"},{"inlineData":{"mimeType":"image/png","data":"AAAA"}}]}
+{"id":"u3","timestamp":"2026-03-10T12:06:00.000Z","type":"user","content":[{"text":"<session_context>cwd and files</session_context>"}]}
+{"id":"u4","timestamp":"2026-03-10T12:07:00.000Z","type":"user","content":"/stats"}
+{"id":"e1","timestamp":"2026-03-10T12:08:00.000Z","type":"error","content":"[API Error: 429 Too Many Requests]"}
+{"id":"u0","timestamp":"2025-12-20T12:00:00.000Z","type":"user","content":[{"text":"old year prompt"}]}
+{"$rewindTo":"u2"}
+{"broken": 

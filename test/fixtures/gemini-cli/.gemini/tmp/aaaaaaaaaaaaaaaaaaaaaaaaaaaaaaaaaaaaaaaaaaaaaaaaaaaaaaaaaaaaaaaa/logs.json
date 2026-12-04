@@ -1,0 +1,16 @@
+[
+  {
+    "sessionId": "g0",
+    "messageId": 0,
+    "timestamp": "2026-02-01T09:00:00.000Z",
+    "type": "user",
+    "message": "continue"
+  },
+  {
+    "sessionId": "g9",
+    "messageId": 0,
+    "timestamp": "2026-02-02T10:00:00.000Z",
+    "type": "user",
+    "message": "undo that change"
+  }
+]

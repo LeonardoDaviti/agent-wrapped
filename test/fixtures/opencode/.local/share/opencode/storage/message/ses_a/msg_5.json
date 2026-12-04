@@ -1,0 +1,13 @@
+{
+  "id": "msg_5",
+  "sessionID": "ses_a",
+  "role": "user",
+  "time": {
+    "created": 1770717780000
+  },
+  "agent": "build",
+  "model": {
+    "providerID": "anthropic",
+    "modelID": "claude-test"
+  }
+}

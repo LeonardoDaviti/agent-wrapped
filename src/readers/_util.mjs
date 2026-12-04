@@ -2,6 +2,7 @@
 // Nothing here keeps prompt or response text.
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import readline from 'node:readline';
 
@@ -179,4 +180,24 @@ export function mostResumed(promptsBySession) {
   let best = null;
   for (const [, s] of promptsBySession) if (!best || s.days.size > best.days) best = { days: s.days.size, project: s.project ?? null };
   return best && best.days ? best : null;
+}
+
+/** an environment variable, only when reading the real home (tests pass a fixture home and must not see the user's env) */
+export function realEnv(env, name) {
+  return env.home === os.homedir() && process.env[name] ? process.env[name] : null;
+}
+
+/** JSON with comments / trailing commas (VS Code settings, opencode.jsonc), parsed leniently; undefined if unreadable */
+export function parseJSONC(text) {
+  if (typeof text !== 'string') return undefined;
+  let out = '', i = 0, str = false;
+  while (i < text.length) {
+    const c = text[i], n = text[i + 1];
+    if (str) { out += c; if (c === '\\') { out += n ?? ''; i += 2; continue; } if (c === '"') str = false; i++; continue; }
+    if (c === '"') { str = true; out += c; i++; continue; }
+    if (c === '/' && n === '/') { while (i < text.length && text[i] !== '\n') i++; continue; }
+    if (c === '/' && n === '*') { i += 2; while (i < text.length && !(text[i] === '*' && text[i + 1] === '/')) i++; i += 2; continue; }
+    out += c; i++;
+  }
+  try { return JSON.parse(out.replace(/,(\s*[}\]])/g, '$1')); } catch { return undefined; }
 }

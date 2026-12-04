@@ -1,0 +1,28 @@
+{
+  "id": "msg_7",
+  "sessionID": "ses_c",
+  "role": "assistant",
+  "time": {
+    "created": 1770717670000,
+    "completed": 1770717675000
+  },
+  "parentID": "msg_1",
+  "modelID": "claude-test",
+  "providerID": "anthropic",
+  "mode": "build",
+  "agent": "build",
+  "path": {
+    "cwd": "/home/u/proj-o",
+    "root": "/home/u/proj-o"
+  },
+  "cost": 0,
+  "tokens": {
+    "input": 10,
+    "output": 5,
+    "reasoning": 0,
+    "cache": {
+      "read": 0,
+      "write": 0
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "prt_6",
+  "sessionID": "ses_a",
+  "messageID": "msg_3",
+  "type": "compaction",
+  "auto": true
+}

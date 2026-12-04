@@ -1,0 +1,5 @@
+{
+  // comments are allowed (opencode.jsonc style)
+  "$schema": "https://opencode.ai/config.json",
+  "theme": "ember",
+}

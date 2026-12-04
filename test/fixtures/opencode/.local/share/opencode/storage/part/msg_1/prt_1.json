@@ -1,0 +1,7 @@
+{
+  "id": "prt_1",
+  "sessionID": "ses_a",
+  "messageID": "msg_1",
+  "type": "text",
+  "text": "please add a retry loop"
+}

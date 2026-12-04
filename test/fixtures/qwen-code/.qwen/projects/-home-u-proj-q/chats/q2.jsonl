@@ -1,0 +1,2 @@
+{"cwd":"/home/u/proj-q","version":"0.9.1","sessionId":"q2","uuid":"r1","parentUuid":null,"timestamp":"2026-04-01T10:00:00.000Z","type":"user","forkedFrom":{"sessionId":"q1","messageUuid":"r1"},"message":{"role":"user","parts":[{"text":"please refactor the cache layer"}]}}
+{"cwd":"/home/u/proj-q","version":"0.9.1","sessionId":"q2","uuid":"r9","parentUuid":"r1","timestamp":"2026-04-02T11:00:00.000Z","type":"user","message":{"role":"user","parts":[{"text":"thanks"}]}}

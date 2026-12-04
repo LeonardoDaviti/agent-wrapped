@@ -1,0 +1,23 @@
+{
+  "ui": {
+    "theme": "Wallust",
+    "customThemes": {
+      "Wallust": {
+        "name": "Wallust",
+        "type": "custom",
+        "background": {
+          "primary": "#101010"
+        },
+        "text": {
+          "primary": "#EEEEEE",
+          "secondary": "#999999",
+          "accent": "#ff5500",
+          "link": "#00aaff"
+        },
+        "status": {
+          "success": "#00aa44"
+        }
+      }
+    }
+  }
+}

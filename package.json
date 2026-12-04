@@ -1,7 +1,7 @@
 {
   "name": "wrapped-agents",
-  "version": "1.0.0",
-  "description": "Your year with AI coding agents, wrapped. Claude Code, Codex, Pi, Mistral Vibe. Runs locally; your usage data never leaves your machine.",
+  "version": "1.1.0",
+  "description": "Your year with AI coding agents, wrapped. Claude Code, Codex, Cursor, Gemini CLI, Qwen Code, OpenCode, Pi, Mistral Vibe. Runs locally; your usage data never leaves your machine.",
   "type": "module",
   "bin": {
     "wrapped-agents": "src/cli.mjs",
@@ -26,6 +26,10 @@
     "year in review",
     "claude code",
     "codex",
+    "cursor",
+    "gemini cli",
+    "qwen code",
+    "opencode",
     "pi",
     "mistral vibe",
     "ai agents",

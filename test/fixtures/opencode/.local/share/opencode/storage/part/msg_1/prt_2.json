@@ -1,0 +1,9 @@
+{
+  "id": "prt_2",
+  "sessionID": "ses_a",
+  "messageID": "msg_1",
+  "type": "file",
+  "mime": "image/png",
+  "filename": "a.png",
+  "url": "data:image/png;base64,AAAA"
+}
