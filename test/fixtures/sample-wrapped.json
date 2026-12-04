@@ -1087,9 +1087,9 @@
   },
   {
    "id": "rateLimits",
-   "label": "Rate limits",
+   "label": "Limits reached",
    "value": "80 hits",
-   "detail": "on 7+ days",
+   "detail": "on 7+ days · plan maxed",
    "source": "limit messages"
   },
   {

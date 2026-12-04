@@ -146,14 +146,16 @@ html.embed,html.embed body{overflow:hidden;height:100%}html.embed #report,html.e
 <script>
 (() => {
 'use strict';
-// <qr> · QR encoder: byte mode, ECC M, versions 1–15, all 8 masks scored (ISO 18004 penalty rules)
+// <qr> · QR encoder: byte mode, ECC M, versions 1–20, all 8 masks scored (ISO 18004 penalty rules)
 const QR = (() => {
   // [ecc codewords per block, [blocks, data codewords], [blocks, data codewords]?] for ECC level M
   const M = [null, [10, [1, 16]], [16, [1, 28]], [26, [1, 44]], [18, [2, 32]], [24, [2, 43]], [16, [4, 27]], [18, [4, 31]],
     [22, [2, 38], [2, 39]], [22, [3, 36], [2, 37]], [26, [4, 43], [1, 44]], [30, [1, 50], [4, 51]], [22, [6, 36], [2, 37]],
-    [22, [8, 37], [1, 38]], [24, [4, 40], [5, 41]], [24, [5, 41], [5, 42]]];
+    [22, [8, 37], [1, 38]], [24, [4, 40], [5, 41]], [24, [5, 41], [5, 42]],
+    [28, [7, 45], [3, 46]], [28, [10, 46], [1, 47]], [26, [9, 43], [4, 44]], [26, [3, 44], [11, 45]], [26, [3, 41], [13, 42]]];
   const ALIGN = [null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50],
-    [6, 30, 54], [6, 32, 58], [6, 34, 62], [6, 26, 46, 66], [6, 26, 48, 70]];
+    [6, 30, 54], [6, 32, 58], [6, 34, 62], [6, 26, 46, 66], [6, 26, 48, 70],
+    [6, 26, 50, 74], [6, 30, 54, 78], [6, 30, 56, 82], [6, 30, 58, 86], [6, 34, 62, 90]];
   const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
   for (let i = 0, x = 1; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 0x11d; }
   for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
@@ -187,11 +189,11 @@ const QR = (() => {
     }
     return p + Math.floor(Math.abs(dark * 20 - n * n * 10) / (n * n)) * 10; // rule 4
   }
-  /** text → { version, size, mask, modules: boolean[y][x] }; throws above version 15 */
+  /** text → { version, size, mask, modules: boolean[y][x] }; throws above version 20 */
   function encode(text, { minVersion = 1, mask: forceMask } = {}) {
     const bytes = [...new TextEncoder().encode(text)];
-    let v = minVersion; while (v <= 15 && capacity(v) < bytes.length) v++;
-    if (v > 15) throw new Error(`QR payload too big: ${bytes.length} bytes > ${capacity(15)}`);
+    let v = minVersion; while (v <= 20 && capacity(v) < bytes.length) v++;
+    if (v > 20) throw new Error(`QR payload too big: ${bytes.length} bytes > ${capacity(20)}`);
     const bits = [], put = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
     put(4, 4); put(bytes.length, v < 10 ? 8 : 16); bytes.forEach(b => put(b, 8));
     put(0, Math.min(4, dataCw(v) * 8 - bits.length)); while (bits.length % 8) bits.push(0);
@@ -265,12 +267,12 @@ if (typeof location !== 'undefined' && /[?&]embed=1/.test(location.search)) docu
 typeof addEventListener === 'function' && addEventListener('message', e => { const m = e.data; if (m && m.awSkin && window.AW && window.AW.setSkin) window.AW.setSkin(m.awSkin); });
 const SITE = 'https://leonardodaviti.github.io/agent-wrapped/', REPO = 'leonardodaviti/agent-wrapped';
 const HARNESS = { 'claude-code': 'Claude Code', codex: 'Codex', pi: 'Pi', 'mistral-vibe': 'Mistral Vibe', opencode: 'OpenCode', hermes: 'Hermes', 'gemini-cli': 'Gemini CLI', cursor: 'Cursor', copilot: 'Copilot CLI', goose: 'Goose', aider: 'Aider', cline: 'Cline' };
-const LABELS = { harness: 'Harness of the Year', model: 'Model of the Year', tokens: 'Tokens', spendings: 'Spendings', prompts: 'Prompts', sessions: 'Sessions', streak: 'Streak', marathon: 'Marathon', swarm: 'Swarm', peakHour: 'Peak hour', politeness: 'Politeness', backseat: 'Backseat driver', lines: 'Lines written', mostResumed: 'Most resumed', wordOfYear: 'Word of the Year', agentClass: 'Agent class', tier: 'Top X%', skill: 'Skill of the Year', tool: 'Tool of the Year', rateLimits: 'Rate limits', age: 'Agentic Age', twin: 'Agent Twin', youreRight: '“You’re right”', modelRace: 'Model race', caps: 'ALL CAPS', screenshots: 'Screenshots', compactions: 'Compactions', prs: 'Shipped', ctrlZ: 'Ctrl+Z Award', roast: 'Roast' };
+const LABELS = { harness: 'Harness of the Year', model: 'Model of the Year', tokens: 'Tokens', spendings: 'Spendings', prompts: 'Prompts', sessions: 'Sessions', streak: 'Streak', marathon: 'Marathon', swarm: 'Swarm', peakHour: 'Peak hour', politeness: 'Politeness', backseat: 'Backseat driver', lines: 'Lines written', mostResumed: 'Most resumed', wordOfYear: 'Word of the Year', agentClass: 'Agent class', tier: 'Top X%', skill: 'Skill of the Year', tool: 'Tool of the Year', rateLimits: 'Limits reached', age: 'Agentic Age', twin: 'Agent Twin', youreRight: '“You’re right”', modelRace: 'Model race', caps: 'ALL CAPS', screenshots: 'Screenshots', compactions: 'Compactions', prs: 'Shipped', ctrlZ: 'Ctrl+Z Award', roast: 'Roast' };
 // order in which award values ride along in the QR link (most wanted first)
-const QR_AWARDS = ['tool', 'skill', 'peakHour', 'politeness', 'backseat', 'youreRight', 'spendings', 'marathon', 'wordOfYear', 'lines', 'ctrlZ', 'prs', 'rateLimits', 'mostResumed', 'screenshots', 'caps', 'compactions', 'modelRace'];
+const QR_AWARDS = ['rateLimits', 'skill', 'peakHour', 'politeness', 'backseat', 'youreRight', 'spendings', 'marathon', 'wordOfYear', 'lines', 'ctrlZ', 'prs', 'mostResumed', 'screenshots', 'caps', 'compactions', 'modelRace', 'tool'];
 
-/** the compact subset that travels in the #d= fragment; drops optional fields until the QR fits (v15, ECC M) */
-function compact(W, maxBytes = QR.capacity(15)) {
+/** the compact subset that travels in the #d= fragment; drops optional fields until the QR fits (v20, ECC M) */
+function compact(W, maxBytes = QR.capacity(20)) {
   const t = W.totals || {}, aw = Object.fromEntries((W.awards || []).map(a => [a.id, a.value]));
   const base = { v: 1, y: W.year, h: W.handle?.github || W.handle?.display || '', s: W.theme?.skin || 'wrapped',
     t: [t.prompts || 0, t.sessions || 0, t.activeDays || 0, t.streak?.days || 0, Math.round((t.tokens || 0) / 1e6), Math.round((t.cacheShare || 0) * 100), t.subagents || 0] };
@@ -281,18 +283,18 @@ function compact(W, maxBytes = QR.capacity(15)) {
     o => W.tier && (o.T = [W.tier.label]),
     o => W.age?.years != null && (o.A = W.age.years),
     o => W.twin && (o.X = [W.twin.name, W.twin.match]),
+    o => W.models?.length > 1 && (o.M = W.models.slice(0, 3).map(m => [m.label, pc(m.share)])),
+    o => W.quiz?.choices?.includes(W.quiz.answer) && (o.q = [...W.quiz.choices.slice(0, 3), W.quiz.choices.indexOf(W.quiz.answer)]),
+    o => W.busiest?.date && (o.b = [W.busiest.date, W.busiest.prompts ?? null, W.busiest.peakHour ?? null]),
     o => W.roast && (o.r = W.roast),
     o => W.harnesses?.length > 2 && (o.H = W.harnesses.slice(0, 3).map(h => [h.id, pc(h.share)])),
     o => W.tier?.power && (o.T = [W.tier.label, W.tier.power]),
-    o => W.models?.length > 1 && (o.M = W.models.slice(0, 3).map(m => [m.label, pc(m.share)])),
-    ...QR_AWARDS.map(id => o => aw[id] && ((o.a = o.a || {})[id] = aw[id])),
-    o => W.twin?.why && (o.X = [W.twin.name, W.twin.match, W.twin.why]),
-    o => W.spendings?.usd && (o.u = [W.spendings.usd, W.spendings.perDay || 0]),
     o => W.compare?.text && (o.c = W.compare.text),
-    o => W.quiz?.choices?.includes(W.quiz.answer) && (o.q = [...W.quiz.choices.slice(0, 3), W.quiz.choices.indexOf(W.quiz.answer)]),
-    o => W.busiest?.date && (o.b = [W.busiest.date, W.busiest.prompts ?? null, W.busiest.peakHour ?? null]),
     o => W.busiest?.date && W.dayLine && (o.b = [W.busiest.date, W.busiest.prompts ?? null, W.busiest.peakHour ?? null, W.dayLine]),
     o => W.roastBy && (o.w = W.roastBy),
+    o => W.spendings?.usd && (o.u = [W.spendings.usd, W.spendings.perDay || 0]),
+    ...QR_AWARDS.map(id => o => aw[id] && ((o.a = o.a || {})[id] = aw[id])),
+    o => W.twin?.why && (o.X = [W.twin.name, W.twin.match, W.twin.why]),
   ];
   const size = o => SITE.length + 3 + B64U.enc(JSON.stringify(o)).length;
   let o = base;
@@ -401,11 +403,11 @@ const CTA = () => `wrap my ${W?.year || 'year'}`;
 // the call to action under every card, on one line: the hook, then the exact command in a code pill
 // the CTA typed into the current skin's own agent input box (one box, one line; caret blinks live, still in exports)
 const CHAT = {
-  'claude-code': { box: 'border:3px solid #8a8a8a;border-radius:18px;padding:20px 28px', p: '<b style="color:#8a8a8a">&gt;</b>', cmd: '#d77757' },
+  'claude-code': { box: 'border:3px solid color-mix(in srgb,currentColor 45%,transparent);border-radius:18px;padding:20px 28px', p: '<b style="opacity:.55">&gt;</b>', cmd: null },
   codex: { box: 'background:color-mix(in srgb,currentColor 9%,transparent);padding:22px 28px', p: '<b>›</b>', cmd: null },
   'gemini-cli': { box: 'border:3px solid transparent;border-radius:16px;padding:20px 28px;background:linear-gradient(#0b0b0b,#0b0b0b) padding-box,linear-gradient(90deg,#4796e4,#847ace,#c3677f) border-box;color:#f3f0e8', p: '<b style="color:#847ace">&gt;</b>', cmd: '#4796e4' },
   'mistral-vibe': { box: 'border:3px solid transparent;border-radius:6px;padding:20px 28px;background:linear-gradient(#000,#000) padding-box,linear-gradient(90deg,#ffd800,#ff8205,#e10500) border-box;color:#fff', p: '<b style="color:#ff8205">&gt;</b>', cmd: '#ffd800' },
-  opencode: { box: 'border-left:8px solid #fab283;background:color-mix(in srgb,currentColor 8%,transparent);padding:22px 28px', p: '', cmd: '#fab283', meta: 'Build · wrapped-agents' },
+  opencode: { box: 'border-left:8px solid currentColor;background:color-mix(in srgb,currentColor 8%,transparent);padding:22px 28px', p: '', cmd: null, meta: 'Build · wrapped-agents' },
   pi: { box: 'border-top:3px solid currentColor;border-bottom:3px solid currentColor;padding:18px 4px', p: '', cmd: null },
   cursor: { box: 'background:#1d1d1d;color:#e4e4e4;border:2px solid #343434;border-radius:22px;padding:22px 28px', p: '', cmd: '#e4e4e4', meta: 'Agent ▾ &nbsp;Auto', send: '#e4e4e4;color:#1d1d1d' },
   anthropic: { box: 'background:#fff;color:#141413;border:2px solid #e3dfd5;border-radius:28px;padding:22px 28px;box-shadow:0 6px 20px rgba(0,0,0,.08)', p: '', cmd: '#c6613f', sans: 1, send: '#c6613f;color:#fff' },
@@ -520,7 +522,7 @@ S.race = {
   ok: () => raceFrames().F.length > 1 || raceFrames().models.length > 1, dur: () => raceFrames().F.length > 1 ? 9500 : 5000,
   html: () => {
     const { models, F } = raceFrames(), fin = F.at(-1).vals, rank = order(fin), n = Math.min(models.length, 6);
-    const col = i => C(COLORS[rank.indexOf(i) % 5]), tot = F.at(-1).tot || fin.reduce((a, b) => a + b, 0) || 1, mx = Math.max(...fin) || 1;
+    const col = i => rank.indexOf(i) % 5 === 0 ? 'var(--lit,var(--li))' : C(COLORS[rank.indexOf(i) % 5]), tot = F.at(-1).tot || fin.reduce((a, b) => a + b, 0) || 1, mx = Math.max(...fin) || 1;
     const win = models[rank[0]], wm = (W.models || []).find(m => m.label === win);
     return `<div class="slide">${top()}
       <div class="M lab in">Model race · ${W.year || ''}</div><div class="H in" style="font-size:150px;margin-top:24px">Who ruled<br><span class="rm" style="color:var(--lit,var(--li))">${esc(F.at(-1).label)}</span>?</div>
@@ -599,13 +601,13 @@ S.bento = {
       ${head('My ' + (W.year || ''))}
       <div class="col grow" style="gap:26px">
       <div class="row" style="flex:1.5;min-height:0">
-        <div class="tile in" style="flex:1.35;min-width:0;background:var(--li);color:var(--ink);display:flex;flex-direction:column">${hw ? `<div class="M" style="font-size:28px">Harness of the Year</div><div class="H fit" style="font-size:150px;margin-top:40px">${esc(hw.value)}</div>${hw.detail ? `<div style="font-size:42px;font-weight:800;margin-top:16px">${esc(hw.detail)}</div>` : ''}
+        <div class="tile in" style="flex:1.35;min-width:0;background:var(--li);color:var(--ink);display:flex;flex-direction:column">${hw ? `<div class="M" style="font-size:28px;white-space:nowrap;letter-spacing:.04em">Harness of the Year</div><div class="H fit" style="font-size:150px;margin-top:40px">${esc(hw.value)}</div>${hw.detail ? `<div style="font-size:42px;font-weight:800;margin-top:16px">${esc(hw.detail)}</div>` : ''}
           ${H.length > 1 ? `<div class="mb" style="margin-top:auto;display:flex;gap:8px;align-items:flex-end;height:110px">${H.map(h => `<i class="bar" style="flex:1;height:${Math.max(8, (h.share || 0) / mx * 110)}px;border-radius:6px;background:var(--ink);opacity:${(.25 + (h.share || 0) / mx * .75).toFixed(2)};transform-origin:50% 100%"></i>`).join('')}</div>` : ''}`
           : `<div class="M" style="font-size:28px">Prompts</div><div class="H fit" style="font-size:150px;margin-top:40px">${cnt(t.prompts)}</div>`}</div>
-        ${mw ? `<div class="tile in" style="flex:1;min-width:0;background:var(--pk);color:var(--ink);display:flex;flex-direction:column"><div class="M" style="font-size:28px">Model of the Year</div><div class="H fit" style="font-size:190px;margin-top:30px">${esc(mw.value)}</div>${mw.detail ? `<div style="font-size:42px;font-weight:800;margin-top:16px">${esc(mw.detail)}</div>` : ''}
+        ${mw ? `<div class="tile in" style="flex:1;min-width:0;background:var(--pk);color:var(--ink);display:flex;flex-direction:column"><div class="M" style="font-size:28px;white-space:nowrap;letter-spacing:.04em">Model of the Year</div><div class="H fit" style="font-size:190px;margin-top:30px">${esc(mw.value)}</div>${mw.detail ? `<div style="font-size:42px;font-weight:800;margin-top:16px">${esc(mw.detail)}</div>` : ''}
           ${share > 0 ? `<div class="sq" style="margin-top:auto;display:flex;gap:10px">${Array.from({ length: 5 }, (_, i) => { const f = Math.round(Math.max(0, Math.min(1, share * 5 - i)) * 100); return `<i style="width:44px;height:44px;border-radius:12px;background:linear-gradient(90deg,var(--ink) ${f}%,color-mix(in srgb,var(--ink) 22%,transparent) ${f}%)"></i>`; }).join('')}</div>` : ''}</div>` : ''}
       </div>
-      ${small.length ? `<div class="row" style="flex:1;min-height:0">${small.map(([a, v, d, c]) => `<div class="tile in" style="flex:1 1 0;min-width:0;background:${C(c)};color:${c === 'bl' ? 'var(--obl)' : 'var(--ink)'};display:flex;flex-direction:column;justify-content:space-between"><div class="M" style="font-size:26px">${a}</div><div><div class="H fit" style="font-size:88px;line-height:.95">${v}</div>${d ? `<div class="M N" style="font-size:22px;opacity:.75;margin-top:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(d)}</div>` : ''}</div></div>`).join('')}</div>` : ''}
+      ${small.length ? `<div class="row" style="flex:1;min-height:0">${small.map(([a, v, d, c]) => `<div class="tile in" style="flex:1 1 0;min-width:0;background:${C(c)};color:${c === 'bl' ? 'var(--obl)' : 'var(--ink)'};display:flex;flex-direction:column;justify-content:space-between"><div class="M" style="font-size:22px;white-space:nowrap;letter-spacing:.04em">${a}</div><div><div class="H fit" style="font-size:88px;line-height:.95">${v}</div>${d ? `<div class="M N" style="font-size:22px;opacity:.75;margin-top:12px;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden">${esc(d).replace(' · ', '<br>')}</div>` : ''}</div></div>`).join('')}</div>` : ''}
       ${cls ? `<div class="tile in" style="flex:none;border:4px solid var(--fg);padding:28px 40px;display:flex;justify-content:space-between;align-items:center;gap:30px"><div class="col" style="flex:none;gap:10px"><span class="M" style="font-size:28px">Agent class</span>${slogan ? `<span style="font-size:26px;opacity:.7;max-width:420px">${esc(slogan)}</span>` : ''}</div><span class="H fit" style="font-size:68px;min-width:0;text-align:right">${esc(cls)}</span></div>` : ''}
       </div>
       ${heat ? `<div class="heat in" style="margin-top:30px">${heat.map(c => `<b>${c.map(s => `<i${s ? ` style="${s}"` : ''}></i>`).join('')}</b>`).join('')}</div>` : ''}
@@ -695,7 +697,7 @@ S.age = {
     return `<div class="slide" style="padding:0">
       ${A ? `<div class="col pt" style="flex:1;background:var(--pk);color:var(--ink);padding:104px 44px 50px;min-height:0">${top(1)}
         <div class="M in" style="font-size:34px">Your agentic age is</div>
-        <div class="row" style="align-items:flex-end;gap:40px;flex:1;min-height:0"><div class="H in" style="flex:none;font-size:${Math.round((X ? 460 : 640) * Math.min(1, 2 / String(Math.round(A.years)).length))}px;letter-spacing:-.07em;line-height:.8">${cnt(A.years)}</div>
+        <div class="row" style="align-items:flex-end;gap:40px;flex:1;min-height:0"><div class="H in" style="flex:none;font-size:${Math.round((X ? 460 : 640) * Math.min(1, 2 / String(Math.round(A.years)).length))}px;letter-spacing:-.07em;line-height:.8;padding-right:.1em">${cnt(A.years)}</div>
         ${line ? `<div class="in" style="min-width:0;font-size:46px;font-weight:800;line-height:1.12;padding-bottom:20px">${line}</div>` : ''}</div>
         ${why.length ? `<div class="row in" style="flex-wrap:wrap;gap:14px;margin-top:34px">${why.map(w => `<span class="pill M N" style="font-size:28px;background:var(--ink);color:var(--pk)">${esc(w)}</span>`).join('')}</div>` : ''}</div>` : ''}
       ${X ? `<div class="col${A ? '' : ' pt'}" style="flex:1;padding:${A ? 60 : 104}px 44px 44px;min-height:0">${A ? '' : top()}
@@ -785,8 +787,8 @@ S.share = {
 // wall: every award on one card (the share image)
 function miniCard() { try { return S.bento.html().replace('<div class="slide', '<div class="slide x'); } catch { return ''; } }
 function wallHTML({ mini } = {}) {
-  const first = ['harness', 'model', 'skill', 'tool'], rank = a => first.indexOf(a.id) + 1 || 9; // the four awards lead; no sessions / active days / subagents tiles
-  const aw = (W.awards || []).filter(a => a.value && !['sessions', 'activeDays', 'subagents'].includes(a.id)).sort((a, b) => rank(a) - rank(b)).map(a => [a.label || LABELS[a.id] || a.id, red(a.value)]);
+  const first = ['harness', 'model', 'skill', 'rateLimits'], rank = a => first.indexOf(a.id) + 1 || 9; // the card's four lead; no sessions / active days / subagents / tool / prompts tiles
+  const aw = (W.awards || []).filter(a => a.value && !['sessions', 'activeDays', 'subagents', 'tool', 'prompts'].includes(a.id)).sort((a, b) => rank(a) - rank(b)).map(a => [a.label || LABELS[a.id] || a.id, red(a.value)]);
   if (W.roast) aw.push(['Roast', '“' + (W.roast.split(/(?<=[.!?])\s/)[0] || W.roast).slice(0, 40) + '”']);
   const hs = (W.harnesses || []).map(h => h.label || HARNESS[h.id] || h.id).slice(0, 4).join(' · ');
   return `<div class="slide${mini ? ' x' : ''}" style="padding-top:${mini ? 60 : ''}px">${head(String(W.year || ''))}

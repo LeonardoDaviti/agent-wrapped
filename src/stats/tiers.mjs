@@ -2,7 +2,7 @@
 export const TIERS = [
   { top: 1,  min: 1_000_000, power: 'Tokenmaxxer',       line: 'Limits are a suggestion.' },
   { top: 5,  min: 300_000,   power: 'Vibe Engineer',     line: 'Vibes, but with tests.' },
-  { top: 10, min: 100_000,   power: 'Cracked Vibecoder', line: 'Ships first, reads the diff later.' },
+  { top: 10, min: 100_000,   power: 'Agentic Engineer',  line: 'Ships first, reads the diff later.' },
   { top: 25, min: 20_000,    power: 'Vibecoder',         line: 'Accept all. Pray.' },
   { top: 50, min: 3_000,     power: 'Prompt Enjoyer',    line: 'Two heads, one keyboard.' },
   { top: 80, min: 0,         power: 'Vibe Tourist',      line: 'Just here for the vibes.' },

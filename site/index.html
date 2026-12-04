@@ -182,7 +182,7 @@ footer a:first-child{margin-right:auto;color:var(--fg)}
 
 <main class="wrap">
  <section class="copy" aria-labelledby="h">
-  <h1 id="h"><span class="ln"><span>Your</span></span><span class="ln"><span class="who"><b id="who">Claude Code</b><svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path id="ink" d="M3 14C40 9 92 5 150 5.5s110 4 132 6.5c6 .7 10 1.6 13 2.6"/></svg></span></span><span class="ln"><span>year, wrapped.</span></span></h1>
+  <h1 id="h"><span class="ln"><span>Wrap 2026</span></span><span class="ln"><span>with <span class="who"><b id="who">agents.</b><svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path id="ink" d="M3 14C40 9 92 5 150 5.5s110 4 132 6.5c6 .7 10 1.6 13 2.6"/></svg></span></span></span></h1>
 
   <p class="step hud rise r1"><b>01</b>Your agent</p>
   <div class="tabs rise r1" role="group" aria-label="Your agent">
@@ -268,7 +268,6 @@ function apply(k, animate) {
  cmd.textContent = LINE[h.line];
  $('#where').textContent = h.line === 'terminal' ? 'Run in a terminal' : `Let ${h.name} roast you`;
  $('#pr').textContent = h.line === 'terminal' ? '$' : '›';
- swapWord(h.name, animate);
  clip();
  $('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
  skin();

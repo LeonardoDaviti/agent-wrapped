@@ -88,8 +88,8 @@ export function buildAwards(ctx) {
   const tl = top(tools);
   if (tl) add('tool', 'Tool of the Year', tl[0], `${num(tl[1])} calls`, 'tool calls, merged across harnesses');
 
-  if (m.rateLimits) add('rateLimits', 'Rate limits', `${num(m.rateLimits.hits)} hit${m.rateLimits.hits === 1 ? '' : 's'}`,
-    m.rateLimits.days ? `on ${m.rateLimits.days}+ days` : '', 'limit messages');
+  if (m.rateLimits) add('rateLimits', 'Limits reached', `${num(m.rateLimits.hits)} hit${m.rateLimits.hits === 1 ? '' : 's'}`,
+    m.rateLimits.days ? `on ${m.rateLimits.days}+ days · plan maxed` : 'plan maxed', 'limit messages');
 
   if (w.age) add('age', 'Agentic Age', w.age.years, w.age.why.join(' · '), 'rule table');
   if (w.twin) add('twin', 'Agent Twin', w.twin.name, `${w.twin.match}% match · ${w.twin.why}`, 'rule table');

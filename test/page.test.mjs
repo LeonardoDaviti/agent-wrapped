@@ -54,9 +54,9 @@ test('QR: format information for ECC M', () => {
 });
 
 test('QR: byte capacities at ECC M', () => {
-  assert.deepEqual([1, 2, 5, 10, 15].map(QR.capacity), [14, 26, 84, 213, 412]);
-  assert.throws(() => QR.encode('x'.repeat(413)), /too big/);
-  assert.equal(QR.encode('x'.repeat(412)).version, 15);
+  assert.deepEqual([1, 2, 5, 10, 15, 16, 18, 20].map(QR.capacity), [14, 26, 84, 213, 412, 450, 560, 666]); // ISO 18004 table 7
+  assert.throws(() => QR.encode('x'.repeat(667)), /too big/);
+  assert.equal(QR.encode('x'.repeat(666)).version, 20);
 });
 
 test('QR: matrices identical to qrencode with the same mask (v4, v11 incl. version info)', () => {
@@ -82,11 +82,11 @@ test('QR: zbarimg decodes our output at every size and mask', { skip: !hasZbar &
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
-test('share link: fits a version-15 QR and round-trips through #d=', () => {
+test('share link: fits a version-20 QR and round-trips through #d=', () => {
   const url = SHARE.shareURL(SAMPLE);
   assert.ok(url.startsWith('https://leonardodaviti.github.io/agent-wrapped/#d='));
-  assert.ok(url.length <= QR.capacity(15), `url ${url.length} bytes`);
-  assert.ok(QR.encode(url).version <= 15);
+  assert.ok(url.length <= QR.capacity(20), `url ${url.length} bytes`);
+  assert.ok(QR.encode(url).version <= 20);
   const c = JSON.parse(B64U.dec(url.split('#d=')[1]));
   assert.equal(c.y, 2026); assert.equal(c.h, 'LeonardoDaviti'); assert.equal(c.s, 'claude-code');
   const W = SHARE.expand(c);
@@ -100,7 +100,7 @@ test('share link: drops optional fields, never the core, when the data is huge',
   const big = structuredClone(SAMPLE);
   big.roast = 'x'.repeat(500); big.awards.forEach(a => a.value = a.value + ' '.repeat(40));
   const c = SHARE.compact(big);
-  assert.ok(SHARE.shareURL(big).length <= QR.capacity(15));
+  assert.ok(SHARE.shareURL(big).length <= QR.capacity(20));
   assert.ok(c.t && c.y && c.h, 'core kept'); assert.equal(c.r, undefined, 'oversized roast dropped');
 });
 
