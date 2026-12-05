@@ -104,7 +104,7 @@ html.embed,html.embed body{overflow:hidden;height:100%}html.embed #report,html.e
 .tog{display:flex;align-items:center;gap:22px;font-size:32px}
 .tog i{width:96px;height:56px;border-radius:28px;background:var(--sf);position:relative;flex:none;transition:background .2s}
 .tog i::after{content:"";position:absolute;left:6px;top:6px;width:44px;height:44px;border-radius:50%;background:var(--fg);transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
-.tog[aria-pressed=true] i{background:var(--li)}
+.tog[aria-pressed=true] i{background:var(--lit,var(--li))}
 .tog[aria-pressed=true] i::after{transform:translateX(40px);background:var(--ink)}
 .qr{background:#fff;border-radius:22px;padding:18px;flex:none}
 .qrbtn{transition:transform .16s cubic-bezier(.23,1,.32,1)}.qrbtn:active{transform:scale(.97)}
@@ -553,10 +553,20 @@ S.race = {
       if (cur !== last) { last = cur; lbl.textContent = F[cur].label; }
       const a = dt ? 1 - Math.exp(-dt / 70) : 1;
       rows.forEach((r, k) => {
-        y[k] += (rk.indexOf(k) * RACE_ROW - y[k]) * a;
+        const target = rk.indexOf(k) * RACE_ROW, dy = target - y[k];
+        y[k] += dy * a;
         r.style.transform = `translateY(${y[k].toFixed(1)}px)`;
+        // overtakes: the climbing row passes over, the sinking one fades back while it moves (labels never read on top of each other)
         $('.rt i', r).style.transform = `scaleX(${Math.max(.02, v[idx[k]] / mx).toFixed(4)})`;
         $('.rv', r).textContent = Math.round(v[idx[k]] / tot * 100) + '%';
+      });
+      // overtakes: a climbing row passes over; any row it crosses fades back, so two labels never read on top of each other
+      const climbing = rows.map((r, k) => rk.indexOf(k) * RACE_ROW - y[k] < -1);
+      rows.forEach((r, k) => {
+        const near = rows.some((_, j) => j !== k && climbing[j] && Math.abs(y[j] - y[k]) < RACE_ROW * .85);
+        r.style.zIndex = climbing[k] ? 2 : 1;
+        const d = Math.min(...rows.map((_, j) => j !== k && climbing[j] ? Math.abs(y[j] - y[k]) : RACE_ROW)) / (RACE_ROW * .85);
+        r.style.opacity = !climbing[k] && near ? (.15 + .85 * d * d).toFixed(3) : '';
       });
     };
     paint(0, 0);
@@ -701,7 +711,7 @@ S.manners = {
         <div class="H fit in" style="font-size:${String(a).length > 8 ? 240 : 330}px;margin-top:40px;line-height:.9">${esc(a)}</div>
         <div class="H in" style="font-size:110px;margin-top:34px">${cnt(b)}<span style="opacity:.55;font-size:.6em;margin-left:.3em">times</span></div>
         ${i === parts.length - 1 ? foot() : ''}</div>`).join('')}
-      ${AW('backseat') ? `<div class="pill M in" style="position:absolute;right:44px;top:50%;margin-top:-50px;font-size:40px;padding:24px 40px;transform:rotate(-6deg)">Backseat driver</div>` : ''}</div>`;
+      ${AW('backseat') ? `<div class="pill M in" style="position:absolute;right:44px;top:50%;margin-top:-50px;font-size:40px;padding:24px 40px;transform:rotate(-6deg);background:var(--ink);color:var(--paper,#fff);box-shadow:0 0 0 6px color-mix(in srgb,var(--paper,#fff) 70%,transparent)">Backseat driver</div>` : ''}</div>`;
   },
 };
 

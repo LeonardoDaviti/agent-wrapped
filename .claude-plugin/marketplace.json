@@ -9,7 +9,7 @@
       "name": "agent-wrapped",
       "source": "./",
       "description": "Your year with AI coding agents, wrapped: Claude Code, Codex, Pi, Mistral Vibe. Local only.",
-      "version": "1.2.10"
+      "version": "1.2.11"
     }
   ]
 }
