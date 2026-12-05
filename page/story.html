@@ -23,7 +23,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 #seg b{flex:1;height:3px;border-radius:2px;background:color-mix(in srgb,var(--chrome,var(--fg)) 28%,transparent);overflow:hidden}
 #seg i{display:block;height:100%;background:var(--chrome,var(--fg));transform-origin:0 0;transform:scaleX(0)}
 .chip{position:absolute;z-index:6;top:24px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--chrome,var(--fg));background:color-mix(in srgb,var(--chrome,var(--fg)) 12%,transparent);opacity:.8;transition:opacity .2s}
-.chip:hover{opacity:1}.chip svg{width:18px;height:18px}
+.chip[hidden]{display:none}.chip:hover{opacity:1}.chip svg{width:18px;height:18px}
 #b-save{right:12px}
 #toast{position:absolute;z-index:7;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--pp);color:var(--opp);font:600 14px/1 var(--fm);padding:12px 16px;border-radius:99px;white-space:nowrap;transition:opacity .25s,transform .35s cubic-bezier(.2,.9,.3,1.2)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
@@ -656,6 +656,23 @@ S.top5 = {
   },
 };
 
+// top projects: only on the owner's own screen. Never saved, never in Save all, never in the share link or the viewer.
+S.projects = {
+  ok: () => !VIEWER && Array.isArray(W.projects) && W.projects.length > 0, dur: 6500, local: true,
+  html: () => {
+    const P = W.projects.slice(0, 5).filter(r => Array.isArray(r)), mx = Math.max(...P.map(r => r[1] || 0), 1), tot = P.reduce((a, r) => a + (r[1] || 0), 0) || 1;
+    return `<div class="slide">${top()}
+      <div class="M lab in">Where it all went</div><div class="H in" style="font-size:170px;margin-top:24px">Top 5<br>projects</div>
+      <div class="col grow" style="gap:40px;margin-top:70px;justify-content:flex-start">${P.map(([n, v], i) => `<div class="in" style="display:grid;grid-template-columns:90px 1fr;gap:0 26px;align-items:baseline">
+        <span class="H" style="font-size:72px;opacity:${i ? .45 : 1}">${i + 1}</span>
+        <div style="min-width:0"><div class="H fit" style="font-size:${i ? 70 : 96}px;line-height:1.05">${esc(n)}</div>
+        <div class="pj" style="margin-top:14px;height:16px;border-radius:99px;background:${i ? 'color-mix(in srgb,currentColor 30%,transparent)' : 'var(--lit,var(--li))'};width:${Math.max(4, (v || 0) / mx * 100)}%;transform-origin:0 50%"></div></div></div>`).join('')}</div>
+      <div class="row in" style="gap:16px;align-items:center;margin-top:30px"><span class="pill M N" style="font-size:24px;padding:12px 22px">🔒 only you see this</span><span class="M N" style="font-size:22px;opacity:.6">never saved or shared</span></div>
+      ${foot()}</div>`;
+  },
+  run: el => { $$('.pj', el).forEach((b, i) => grow(b, 'scaleX', 500 + i * 110)); },
+};
+
 // manners: please vs Esc
 const please = () => num(AW('politeness')?.value), escs = () => num(AW('backseat')?.value);
 S.manners = {
@@ -866,7 +883,7 @@ let list = [], cur = 0, prog = null, LW = 1080, LH = 1920;
 const why = new Set();
 const paused = () => why.size > 0;
 const durOf = d => typeof d.dur === 'function' ? d.dur() : d.dur;
-const ORDER = ['tokens', 'quiz', 'race', 'harness', 'day', 'top5', 'manners', 'right', 'age', 'spend', 'roast', 'bento', 'share'];
+const ORDER = ['tokens', 'quiz', 'race', 'harness', 'day', 'top5', 'projects', 'manners', 'right', 'age', 'spend', 'roast', 'bento', 'share'];
 function build() {
   list = ORDER.filter(key => { try { return S[key].ok(); } catch (e) { return false; } }).map(key => ({ key, ...S[key] }));
   segEl.innerHTML = list.map(() => '<b><i></i></b>').join('');
@@ -898,7 +915,7 @@ function go(i, dir = 1, animate = !STATIC) {
   if (animate && !reduced()) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
   progress();
   $('#b-prev').hidden = cur === 0; $('#b-next').hidden = cur === list.length - 1;
-  $('#b-save').hidden = false;
+  $('#b-save').hidden = !!list[cur].local;
   if (paused()) pauseSlide();
 }
 const next = () => cur < list.length - 1 && go(cur + 1, 1);
@@ -1048,6 +1065,7 @@ function buildSVG(key, sz = size) {
   return { svg, w, h };
 }
 async function exportPNG(key, sz = size) {
+  if (S[key]?.local) throw new Error('local-only slide: never exported');
   const { svg, w, h } = buildSVG(key, sz);
   const img = new Image();
   img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
@@ -1074,9 +1092,9 @@ async function save(key, i) {
   try { const b = await exportPNG(key); download(b, fname(key, i)); const c = await copyCaption(); toast(c ? '✓ Saved · caption copied' : '✓ Saved'); return b; }
   catch (e) { console.error(e); toast('✕ ' + (e.message || 'export failed')); }
 }
-const saveCurrent = () => list[cur].share ? save('bento') : save(list[cur].key, cur);
+const saveCurrent = () => list[cur].local ? toast('🔒 Only you see this one') : list[cur].share ? save('bento') : save(list[cur].key, cur);
 async function saveAll() {
-  const keys = list.filter(d => !d.share).map(d => d.key);
+  const keys = list.filter(d => !d.share && !d.local).map(d => d.key);
   setPause('saving', true);
   for (let i = 0; i < keys.length; i++) { toast(`↓ ${i + 1}/${keys.length}`); const b = await exportPNG(keys[i]).catch(e => (console.error(e), null)); b && download(b, fname(keys[i], i)); await new Promise(r => setTimeout(r, 250)); }
   const c = await copyCaption(); toast(c ? `✓ ${keys.length} saved · caption copied` : `✓ ${keys.length} saved`);

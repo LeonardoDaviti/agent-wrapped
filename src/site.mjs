@@ -9,6 +9,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = path.join(ROOT, 'site');
 const BASE = 'https://leonardodaviti.github.io/agent-wrapped/';
 const demo = JSON.parse(fs.readFileSync(process.argv[2] || path.join(ROOT, 'test', 'fixtures', 'sample-wrapped.json'), 'utf8'));
+delete demo.projects; // project names never go on the public site
 
 render(demo, { outDir: SITE, file: 'demo.html' });            // the hero story on the landing page
 render(null, { outDir: SITE, file: 'w.html' });                // viewer for shared #d= links

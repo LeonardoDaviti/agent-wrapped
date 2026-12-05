@@ -1,3 +1,5 @@
+import os from 'node:os';
+import path from 'node:path';
 import { tokenComparison } from './compare.mjs';
 import { mergeTools } from './awards.mjs';
 // Stats engine: HarnessFacts[] (+ optional Extras) → Wrapped (CONTRACT §4). Pure: no I/O, no network.
@@ -88,6 +90,7 @@ export function mergeFacts(facts, year) {
     tools: addMaps(facts.map(f => f.tools)),
     skills: bareSkills(addMaps(facts.map(f => f.skills))),
     mcp: addMaps(facts.map(f => f.mcp)),
+    projects: addMaps(facts.map(f => f.projects)),
     slash: addMaps(facts.map(f => f.slash)),
     subagents: nsum(facts.map(f => f.subagents)),
     interrupts: nsum(facts.map(f => f.interrupts)),
@@ -190,6 +193,9 @@ export function buildWrapped(facts, { year, extras = null, handle = null, now = 
   const busiest = dayList.length ? { date: dayList[0][0], prompts: dayList[0][1],
     peakHour: (m.hours || []).indexOf(Math.max(...(m.hours || [0]))) } : null;
   const topN = (o, n = 5) => Object.entries(o || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, n);
+  // top projects: local-only slide (never exported, never in share links); the home folder and user/host names are not projects
+  const NOT_PROJECTS = new Set([os.userInfo().username, os.hostname(), path.basename(os.homedir()), '~', 'tmp', 'Desktop', 'Documents', 'Projects', 'home'].filter(Boolean).map(x => x.toLowerCase()));
+  const projects = topN(Object.fromEntries(Object.entries(m.projects || {}).filter(([k]) => !NOT_PROJECTS.has(k.toLowerCase()))));
   const top5 = { tools: topN(mergeTools(m.tools)), skills: topN(m.skills), models: models.slice(0, 5).map(x => [x.label, x.share]) };
   const DECOYS = ['Opus 5.5', 'Sonnet 5.5', 'GPT-6 Astra', 'Gemini 3 Pro', 'Opus 5', 'Devstral 2', 'Qwen3 Coder', 'Haiku 5.5'];
   let quiz = null;
@@ -228,7 +234,7 @@ export function buildWrapped(facts, { year, extras = null, handle = null, now = 
   const w = {
     schema: 1, year, generatedAt: now.toISOString(),
     compare: tokenComparison(totals.ioTokens),
-    busiest, top5, quiz, dayLine: null,
+    busiest, top5, quiz, dayLine: null, projects: projects.length ? projects : null,
     handle: h,
     coverage: facts.map(f => ({ harness: f.harness, label: f.label, from: f.coverage?.from ?? null, to: f.coverage?.to ?? null, notes: f.coverage?.notes || [] })),
     theme: pickTheme(top),
