@@ -131,7 +131,6 @@ h1 .ln>span{display:inline-block}
 .facts span{display:inline-flex;gap:8px;align-items:center}
 .facts span::before{content:'';width:6px;height:6px;background:var(--acc);display:block}
 .facts em{font-style:normal;color:var(--fg);text-transform:none;letter-spacing:.02em}
-.phone{display:none}
 
 /* the demo, in a HUD frame */
 .stage{position:relative;perspective:1400px;margin:0}
@@ -188,7 +187,6 @@ footer a:first-child{margin-right:auto;color:var(--fg)}
  .cn{width:16px;height:16px}.cn.a,.cn.b{top:-10px}.cn.c,.cn.d{bottom:-10px}.cn.a,.cn.c{left:-10px}.cn.b,.cn.d{right:-10px}
  .cap.top{top:-26px}.cap.bot{bottom:-26px}
  h1{font-size:clamp(40px,12vw,64px);margin-bottom:28px}
- .phone{display:flex;margin-bottom:12px}.phone .btn{width:100%;padding:17px 18px;font-size:16px}
  .tabs{margin-right:calc(-1 * clamp(20px,4vw,48px));scroll-padding-inline:20px}.track{margin-right:20px}
  .desk{display:none}
  .year{font-size:52vw;bottom:-4vw}
@@ -226,7 +224,6 @@ footer a:first-child{margin-right:auto;color:var(--fg)}
   </div>
 
   <p class="step hud rise r2"><b>02</b><span id="where">Let Claude Code roast you</span></p>
-  <div class="phone rise r2"><button class="btn" id="send"><span class="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Send it to my computer</span></button></div>
   <div class="line rise r2" id="line"><div class="in"><span class="p" id="pr" aria-hidden="true">›</span><code id="cmd">wrap my 2026 with npx wrapped-agents</code><button class="btn" id="copy" aria-label="Copy command"><span class="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="txt">Copy</span></span></button></div><div class="meta hud" id="meta" aria-hidden="true"></div></div>
   <p class="sr" aria-live="polite" id="live"></p>
  </section>
@@ -347,11 +344,6 @@ copy.addEventListener('click', async () => {
  $('#live').textContent = 'Copied to clipboard';
  const line = $('#line'); line.classList.remove('ok'); void line.offsetWidth; line.classList.add('ok');
  set(true); clearTimeout(ct); ct = setTimeout(() => set(false), 1800);
-});
-
-$('#send').addEventListener('click', () => {
- const text = `Agent Wrapped — run on my computer (terminal or any coding agent):\n${LINE.agent}`;
- navigator.share ? navigator.share({ title: 'Agent Wrapped', text, url: location.href }).catch(() => { }) : location.href = 'mailto:?subject=Agent%20Wrapped&body=' + encodeURIComponent(text + '\n' + location.href);
 });
 
 // the demo leans toward the pointer; rAF runs only while it is catching up (no idle loop)
