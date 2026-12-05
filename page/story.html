@@ -788,6 +788,13 @@ S.roast = {
 
 // share
 const SIZES = { story: [1080, 1920, 'Story'], x: [1200, 1600, 'X'], reddit: [1080, 1350, 'Reddit'] };
+// the card preview on the share slide takes the picked size's shape (exports lay out at 1920 tall, width from the ratio)
+const miniLW = () => { const [w, h] = SIZES[size]; return Math.round(1920 * w / h); };
+const miniW = () => Math.round(miniLW() * .3204);
+function sizeMini() {
+  const b = $('.slide.live .minib', view), m = b && $('.mini', b); if (!m) return;
+  b.style.width = miniW() + 'px'; m.style.width = miniLW() + 'px'; fit(m);
+}
 let size = 'story';
 const swatch = k => { const s = SK[k], bg = s.bg && !/gradient/.test(s.bg) ? s.bg : s.ink || '#0b0b0b'; return `conic-gradient(${s.li || '#d6ff3d'} 0 33%,${s.pk || '#ff4fb4'} 0 66%,${bg} 0)`; };
 const DL = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg>`;
@@ -801,7 +808,7 @@ S.share = {
   html: () => `<div class="slide">${top()}
     <div class="M lab in">That’s a wrap</div><div class="H in" style="font-size:170px;margin-top:24px">Now show<br>them.</div>
     <div class="row grow" style="margin-top:56px;gap:40px;align-items:center;min-height:620px">
-      <button class="in ctl" data-act="wall" aria-label="Wall" style="flex:none;width:346px;height:615px;position:relative;border-radius:calc(var(--r) * .6 + 8px);overflow:hidden;transform:rotate(-3deg);box-shadow:0 40px 120px #0009"><div class="mini" style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform:scale(.3204);transform-origin:0 0;pointer-events:none">${miniCard() || wallHTML({ mini: 1 })}</div></button>
+      <button class="in ctl minib" data-act="wall" aria-label="Wall" style="flex:none;width:${miniW()}px;height:615px;transition:width .32s cubic-bezier(.23,1,.32,1);position:relative;border-radius:calc(var(--r) * .6 + 8px);overflow:hidden;transform:rotate(-3deg);box-shadow:0 40px 120px #0009"><div class="mini" style="position:absolute;left:0;top:0;width:${miniLW()}px;height:1920px;transform:scale(.3204);transform-origin:0 0;pointer-events:none">${miniCard() || wallHTML({ mini: 1 })}</div></button>
       <div class="col in" style="flex:1;min-width:0;gap:26px;align-items:flex-start">
         ${VIEWER ? `<div class="H" style="font-size:72px">${CTA()}</div><div class="M N" style="font-size:30px;line-height:1.5;overflow-wrap:anywhere;opacity:.8">${INSTALL}</div>`
         : `<div class="qr" style="width:100%;max-width:420px;aspect-ratio:1">${qrSVG(shareURL(W))}</div><div class="M N" style="font-size:30px;display:flex;gap:14px;align-items:center"><svg viewBox="0 0 24 24" style="width:38px;height:38px" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>→ phone</div>`}
@@ -1013,7 +1020,7 @@ $('#b-save').onclick = () => saveCurrent();
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act],[data-size],[data-skin],[data-quiz]'); if (!b) return;
   if (b.dataset.quiz) return quizReveal(W.quiz.choices[+b.dataset.quiz]);
-  if (b.dataset.size) { size = b.dataset.size; $$('[data-size]').forEach(x => x.setAttribute('aria-pressed', x.dataset.size === size)); return; }
+  if (b.dataset.size) { size = b.dataset.size; $$('[data-size]').forEach(x => x.setAttribute('aria-pressed', x.dataset.size === size)); sizeMini(); return; }
   if (b.dataset.skin) { setSkin(b.dataset.skin); return; }
   const a = b.dataset.act;
   if (a === 'wall') openWall();
