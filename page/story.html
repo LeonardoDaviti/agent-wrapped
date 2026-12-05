@@ -107,6 +107,7 @@ html.embed,html.embed body{overflow:hidden;height:100%}html.embed #report,html.e
 .tog[aria-pressed=true] i{background:var(--li)}
 .tog[aria-pressed=true] i::after{transform:translateX(40px);background:var(--ink)}
 .qr{background:#fff;border-radius:22px;padding:18px;flex:none}
+.qrbtn{transition:transform .16s cubic-bezier(.23,1,.32,1)}.qrbtn:active{transform:scale(.97)}
 .qr svg{display:block;width:100%;height:100%}
 /* ---------- wall overlay ---------- */
 #wall{position:fixed;inset:0;z-index:20;background:#000d;display:grid;place-items:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
@@ -803,6 +804,20 @@ function qrSVG(text) {
   q.modules.forEach((r, y) => r.forEach((on, x) => on && p.push(`M${x + 4} ${y + 4}h1v1h-1z`)));
   return `<svg viewBox="0 0 ${n + 8} ${n + 8}" shape-rendering="crispEdges" aria-label="QR code"><rect width="${n + 8}" height="${n + 8}" fill="#fff"/><path d="${p.join('')}" fill="#0b0b0b"/></svg>`;
 }
+// the QR page (Telegram-style share card): opened from the share slide, saved at story size for Instagram
+const QR_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>`;
+function qrHTML() {
+  return `<div class="slide" style="padding:104px 44px 44px;background:radial-gradient(70% 45% at 15% 10%,${C('pk')},transparent 70%),radial-gradient(70% 50% at 90% 45%,${C('lv')},transparent 70%),radial-gradient(80% 50% at 20% 95%,${C('li')},transparent 70%),var(--bg);color:var(--fg)">
+    <div class="col grow" style="align-items:center;justify-content:center">
+      <div style="position:relative;width:780px;background:#fff;color:#0b0b0b;border-radius:72px;padding:150px 70px 64px;box-shadow:0 60px 160px #0006;display:flex;flex-direction:column;align-items:center;gap:40px">
+        <div style="position:absolute;top:-110px;left:50%;transform:translateX(-50%);border-radius:48px;box-shadow:0 0 0 14px #fff">${logoTile(220)}</div>
+        <div style="width:640px;aspect-ratio:1">${qrSVG(shareURL(W))}</div>
+        <div class="H" style="font-size:72px;display:flex;align-items:center;gap:18px;max-width:100%;overflow:hidden">${GH(60)}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(handle())}</span></div>
+      </div>
+      <div class="M N" style="font-size:34px;margin-top:64px;text-align:center;line-height:1.5;opacity:.85">my ${esc(String(W.year || ''))} with AI agents<br>scan to see it</div>
+    </div>
+    ${foot()}</div>`;
+}
 S.share = {
   ok: () => true, dur: 0, share: 1,
   html: () => `<div class="slide">${top()}
@@ -811,7 +826,7 @@ S.share = {
       <button class="in ctl minib" data-act="wall" aria-label="Wall" style="flex:none;width:${miniW()}px;height:615px;transition:width .32s cubic-bezier(.23,1,.32,1);position:relative;border-radius:calc(var(--r) * .6 + 8px);overflow:hidden;transform:rotate(-3deg);box-shadow:0 40px 120px #0009"><div class="mini" style="position:absolute;left:0;top:0;width:${miniLW()}px;height:1920px;transform:scale(.3204);transform-origin:0 0;pointer-events:none">${miniCard() || wallHTML({ mini: 1 })}</div></button>
       <div class="col in" style="flex:1;min-width:0;gap:26px;align-items:flex-start">
         ${VIEWER ? `<div class="H" style="font-size:72px">${CTA()}</div><div class="M N" style="font-size:30px;line-height:1.5;overflow-wrap:anywhere;opacity:.8">${INSTALL}</div>`
-        : `<div class="qr" style="width:100%;max-width:420px;aspect-ratio:1">${qrSVG(shareURL(W))}</div><div class="M N" style="font-size:30px;display:flex;gap:14px;align-items:center"><svg viewBox="0 0 24 24" style="width:38px;height:38px" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>→ phone</div>`}
+        : `<button class="ctl qrbtn" data-act="qr" aria-label="QR code" style="width:100%;max-width:420px;aspect-ratio:1;border:0;border-radius:44px;background:#fff;color:#0b0b0b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;cursor:pointer;box-shadow:0 30px 90px #0005"><span style="width:180px;height:180px;display:block">${QR_ICON}</span><span class="H" style="font-size:56px">QR code</span></button><div class="M N" style="font-size:28px;opacity:.7">for your story</div>`}
       </div></div>
     <div class="seg3 in ctl" role="group" aria-label="Size" style="margin-top:46px">${Object.entries(SIZES).map(([k, [w, h, l]]) => `<button data-size="${k}" aria-pressed="${k === size}">${l} <span style="opacity:.55">${w}×${h}</span></button>`).join('')}</div>
     <div class="row in" style="margin-top:22px;gap:22px">
@@ -911,7 +926,7 @@ function build() {
   list = ORDER.filter(key => { try { return S[key].ok(); } catch (e) { return false; } }).map(key => ({ key, ...S[key] }));
   segEl.innerHTML = list.map(() => '<b><i></i></b>').join('');
 }
-function slideHTML(key) { return key === 'wall' ? wallHTML() : S[key].html(); }
+function slideHTML(key) { return key === 'wall' ? wallHTML() : key === 'qr' ? qrHTML() : S[key].html(); }
 function mount(i, animate) {
   const d = list[i];
   const wrap = document.createElement('div'); wrap.innerHTML = slideHTML(d.key);
@@ -971,7 +986,7 @@ function setSkin(k) {
   const refocus = document.activeElement?.dataset?.skin != null;
   const swap = () => {
     applySkin(k); remountCurrent(); renderReport();
-    if (!$('#wall').hidden) openWall();
+    if (!$('#wall').hidden) openWall(overlay);
     if (refocus) $(`[data-skin="${k}"]`)?.focus({ preventScroll: true });
   };
   if (document.startViewTransition && !reduced() && !document.hidden) document.startViewTransition(swap); else swap();
@@ -1024,8 +1039,9 @@ document.addEventListener('click', e => {
   if (b.dataset.skin) { setSkin(b.dataset.skin); return; }
   const a = b.dataset.act;
   if (a === 'wall') openWall();
+  else if (a === 'qr') openWall('qr');
   else if (a === 'close-wall') closeWall();
-  else if (a === 'save-wall') save('wall');
+  else if (a === 'save-wall') save(overlay, null, overlay === 'qr' ? 'story' : size);
   else if (a === 'save-card') save('bento');
   else if (a === 'save-all') saveAll();
   else if (a === 'report') $('#report').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
@@ -1038,7 +1054,7 @@ addEventListener('keydown', e => {
   if (k === 'Escape' && !$('#wall').hidden) return closeWall();
   if (k === 't' || k === 'T') { const i = SKINS.indexOf(skin); setSkin(SKINS[(i + (k === 'T' ? -1 : 1) + SKINS.length) % SKINS.length]); return; }
   if (k === 'w') return $('#wall').hidden ? openWall() : closeWall();
-  if (k === 's') return $('#wall').hidden ? saveCurrent() : save('wall');
+  if (k === 's') return $('#wall').hidden ? saveCurrent() : save(overlay, null, overlay === 'qr' ? 'story' : size);
   if (k === 'r') return $('#report').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
   if (!inStory || !$('#wall').hidden) return;
   if (list[cur]?.key === 'quiz' && W.quiz.choices[+k - 1] != null && +k <= 3) return quizReveal(W.quiz.choices[+k - 1]);
@@ -1056,8 +1072,10 @@ function sizeWall() {
   const h = Math.min(innerHeight * .9, (innerWidth - 32) * 16 / 9), s = h / 1920;
   c.style.width = 1080 * s + 'px'; c.style.height = h + 'px'; c.firstElementChild.style.transform = `scale(${s})`;
 }
-function openWall() {
-  const c = $('#wall-card'); c.innerHTML = `<div>${wallHTML()}</div>`;
+let overlay = 'wall'; // what the overlay shows: the wall of awards or the QR page
+function openWall(kind = 'wall') {
+  overlay = kind;
+  const c = $('#wall-card'); c.innerHTML = `<div>${kind === 'qr' ? qrHTML() : wallHTML()}</div>`;
   $('#wall').hidden = false; sizeWall(); fit(c);
   setPause('wall', true);
   if (!STATIC && !reduced()) {
@@ -1117,8 +1135,8 @@ async function copyCaption() {
 let toastT = 0;
 function toast(s) { const t = $('#toast'); t.textContent = s; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2200); }
 const fname = (key, i) => `agent-wrapped-${W.year || ''}-${i != null ? String(i + 1).padStart(2, '0') + '-' : ''}${key}-${size}.png`;
-async function save(key, i) {
-  try { const b = await exportPNG(key); download(b, fname(key, i)); const c = await copyCaption(); toast(c ? '✓ Saved · caption copied' : '✓ Saved'); return b; }
+async function save(key, i, sz = size) {
+  try { const b = await exportPNG(key, sz); download(b, fname(key, i).replace(`-${size}.png`, `-${sz}.png`)); const c = await copyCaption(); toast(c ? '✓ Saved · caption copied' : '✓ Saved'); return b; }
   catch (e) { console.error(e); toast('✕ ' + (e.message || 'export failed')); }
 }
 const saveCurrent = () => list[cur].local ? toast('🔒 Only you see this one') : list[cur].share ? save('bento') : save(list[cur].key, cur);
@@ -1126,6 +1144,7 @@ async function saveAll() {
   const keys = list.filter(d => !d.share && !d.local).map(d => d.key);
   setPause('saving', true);
   for (let i = 0; i < keys.length; i++) { toast(`↓ ${i + 1}/${keys.length}`); const b = await exportPNG(keys[i]).catch(e => (console.error(e), null)); b && download(b, fname(keys[i], i)); await new Promise(r => setTimeout(r, 250)); }
+  if (!VIEWER) { const b = await exportPNG('qr', 'story').catch(e => (console.error(e), null)); b && download(b, `agent-wrapped-${W.year || ''}-qr-story.png`); }
   const c = await copyCaption(); toast(c ? `✓ ${keys.length} saved · caption copied` : `✓ ${keys.length} saved`);
   setPause('saving', false);
 }
