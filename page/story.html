@@ -1111,19 +1111,26 @@ function buildSVG(key, sz = size) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${lw} ${lh}"><foreignObject x="0" y="0" width="${lw}" height="${lh}"><div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:${lw}px;height:${lh}px;${esc(v)}"><style><![CDATA[${fonts}\n${css}]]></style>${xhtml}</div></foreignObject></svg>`;
   return { svg, w, h };
 }
-async function exportPNG(key, sz = size) {
+// exports render at 2× the platform size: cards are vector until here, and phones (3× screens) and the platforms'
+// own recompression keep small text sharp only with headroom. X takes up to 4096 px, LinkedIn and Instagram downscale cleanly.
+const EXPORT_SCALE = 2;
+async function exportPNG(key, sz = size, scale = EXPORT_SCALE) {
   if (S[key]?.local) throw new Error('local-only slide: never exported');
-  const { svg, w, h } = buildSVG(key, sz);
+  const { svg: raw, w: w0, h: h0 } = buildSVG(key, sz), w = Math.round(w0 * scale), h = Math.round(h0 * scale);
+  const svg = raw.replace(`width="${w0}" height="${h0}"`, `width="${w}" height="${h}"`); // rasterise the vector at full size
   const img = new Image();
   img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   await img.decode();
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-  const ctx = cv.getContext('2d');
+  const ctx = cv.getContext('2d'); ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(img, 0, 0, w, h);
   await new Promise(r => setTimeout(r, 60)); ctx.clearRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h); // second pass: late-decoding fonts
-  return new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error('toBlob failed')), 'image/png'));
+  const blob = (type, q) => new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error('toBlob failed')), type, q));
+  const png = await blob('image/png');
+  return png.size <= 4.5e6 ? png : blob('image/jpeg', .95); // X rejects images over 5 MB; big soft gradients go JPEG
 }
 function download(blob, name) {
+  if (blob.type === 'image/jpeg') name = name.replace(/\.png$/, '.jpg');
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
