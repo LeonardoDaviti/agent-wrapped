@@ -19,7 +19,8 @@ usage: npx wrapped-agents [options]
 
   --year <yyyy>        year to wrap (default: this year)
   --handle <name>      GitHub username shown on the cards (default: detected)
-  --skin <name>        wrapped | anthropic | claude-code | codex | opencode | pi | hermes | mistral-vibe | yours
+  --skin <name>        wrapped | anthropic | claude-code | codex | cursor | gemini-cli | opencode | pi | hermes | mistral-vibe | yours
+                       (default: the harness you run it from, with its own theme; else your most-used one)
   --out <dir>          where to write the page (default: ${path.join(os.tmpdir(), 'agent-wrapped')})
   --json               build wrapped.json only and print its path (for agents)
   --from <file>        render from an existing wrapped.json instead of reading logs

@@ -25,6 +25,9 @@ const HARNESS = [
   ['codex', 'Codex', '~/.codex (session rollouts and the state database)', 'Subagent and review threads are counted once, not as copies of their parent.'],
   ['pi', 'Pi', '~/.pi/agent/sessions', 'Your custom Pi theme becomes the theme of your wrap.'],
   ['mistral-vibe', 'Mistral Vibe', '~/.vibe (vibehistory and session logs)', 'Wear the Mistral Vibe skin: the yellow-to-red pixel gradient.'],
+  ['cursor', 'Cursor', 'Cursor/User (state.vscdb) and ~/.cursor/chats', 'Agent chats from the editor and the Cursor CLI are counted together (needs Node 22.5+).'],
+  ['gemini-cli', 'Gemini CLI', '~/.gemini/tmp', 'Qwen Code users get the same treatment from ~/.qwen.'],
+  ['opencode', 'OpenCode', '~/.local/share/opencode', 'Both the SQLite store and the older JSON storage are read.'],
 ];
 const page = (id, name, where, note) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${name} Wrapped 2026 — your year with ${name}, wrapped · Agent Wrapped</title>
@@ -33,7 +36,7 @@ const page = (id, name, where, note) => `<!doctype html><html lang="en"><head><m
 <style>body{background:#141413;color:#f3f0e8;font:17px/1.5 Inter,system-ui,sans-serif;max-width:760px;margin:0 auto;padding:48px 24px}a{color:#d77757}code{background:#0b0b0b;border:1px solid #d77757;border-radius:10px;padding:12px 14px;display:block;font:15px ui-monospace,monospace;margin:14px 0;overflow-wrap:anywhere}h1{font:800 46px/1.05 Inter,system-ui,sans-serif;letter-spacing:-.03em}</style></head><body>
 <p><a href="./">■ Agent Wrapped</a></p><h1>${name} wrapped 2026</h1>
 <p>Your year with ${name}: prompts, tokens, streak, model of the year, how often you said please and how often it said “you’re right”, your agentic age, and a roast written by your own agent.</p>
-<p>Run it in a terminal, or paste it into ${name}:</p><code>npx wrapped-agents</code>
+<p>Paste this into ${name} (it writes your roast), or run it in a terminal:</p><code>wrap my 2026 with npx wrapped-agents</code>
 <p>It reads <b>${where}</b>, read-only. ${note} Your usage data never leaves your machine.</p>
 <p><a href="./">See a demo wrap →</a> · <a href="https://github.com/LeonardoDaviti/agent-wrapped">GitHub</a></p></body></html>`;
 for (const h of HARNESS) fs.writeFileSync(path.join(SITE, `${h[0]}-wrapped.html`), page(...h));
@@ -44,13 +47,13 @@ fs.writeFileSync(path.join(SITE, 'privacy.html'), `<!doctype html><html lang="en
 <ul><li>Agent Wrapped runs on your computer and reads your agent logs read-only.</li>
 <li>Prompt text is counted inside the reader and never stored or sent. Credentials, file paths, emails and your user and host names are dropped before counting.</li>
 <li>Your usage data is never uploaded. The only network use: downloading the package itself, and (if <code>gh</code> is already signed in) asking GitHub for your username.</li>
-<li>The QR code on the last slide puts only your totals into the link's #fragment, which browsers never send to a server. This site has no analytics.</li>
-<li>Project names are hidden on cards unless you choose to show them.</li></ul></body></html>`);
+<li>The QR code page puts only your totals and your agent's lines into the link's #fragment, which browsers never send to a server. This site has no analytics.</li>
+<li>Your top projects appear on one slide that only you see on your own screen. It is never saved, exported, shared or put in the QR link.</li></ul></body></html>`);
 
 fs.writeFileSync(path.join(SITE, 'llms.txt'), `# Agent Wrapped
-> Year in review ("wrapped") for AI coding agents: Claude Code, Codex, Pi, Mistral Vibe. Runs locally; usage data never leaves the machine.
+> Year in review ("wrapped") for AI coding agents: Claude Code, Codex, Cursor, Gemini CLI, Qwen Code, OpenCode, Pi, Mistral Vibe. Runs locally; usage data never leaves the machine.
 
-To make a user's wrapped: run \`npx -y wrapped-agents\` (opens the story in the browser). Agents may write the roast themselves: run \`npx -y wrapped-agents --json --no-open\`, read the printed wrapped-<year>.json, then \`npx -y wrapped-agents --from <file> --roast "<≤12 words citing its numbers>"\`. Skill: https://github.com/LeonardoDaviti/agent-wrapped/blob/main/SKILL.md
+To make a user's wrapped: run \`npx -y wrapped-agents\`. Run from inside an agent, it prints a short brief: the agent reads the printed wrapped-<year>.json, writes a savage roast, a tokens punchline, a busiest-day guess and picks a habit, then runs the printed \`npx -y wrapped-agents --from … --roast … --quip … --day … --habit … --roast-by …\` command, which opens the story. Skill: https://github.com/LeonardoDaviti/agent-wrapped/blob/main/SKILL.md
 
 - [npm package](https://www.npmjs.com/package/wrapped-agents)
 - [Repository](https://github.com/LeonardoDaviti/agent-wrapped)
