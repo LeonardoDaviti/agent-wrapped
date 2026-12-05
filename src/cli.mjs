@@ -96,7 +96,7 @@ async function main() {
       try { facts.push(await r.read(env, { year: a.year, onProgress: m => log(`    ${m}`) })); }
       catch (e) { log(`  ${r.label}: could not read (${e.message})`); }
     }
-    if (!facts.length) { log('No agent history found for', a.year, '(looked for Claude Code, Codex, Pi, Mistral Vibe).'); process.exit(1); }
+    if (!facts.length) { log('No agent history found for', a.year, '(looked for Claude Code, Codex, Cursor, Gemini CLI, Qwen Code, OpenCode, Pi and Mistral Vibe). If your agent keeps its logs somewhere else, open an issue: https://github.com/LeonardoDaviti/agent-wrapped/issues'); process.exit(1); }
     let extras = null;
     if (a.git) { try { const { collectExtras } = await import('./stats/git.mjs'); extras = await collectExtras({ home: env.home, year: a.year }); } catch (e) { log(`  git: skipped (${e.message})`); } }
     const handle = a.handle || await detectHandle();
