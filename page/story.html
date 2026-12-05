@@ -644,13 +644,13 @@ S.day = {
 
 // top 5 skills and models, Spotify-style
 S.top5 = {
-  ok: () => ['skills', 'models'].some(k => Array.isArray(W.top5?.[k]) && W.top5[k].length > 0), dur: 7500,
+  ok: () => Array.isArray(W.top5?.skills) && W.top5.skills.length > 0, dur: 6500, // models already had their own slides (quiz, race)
   html: () => {
     const t = W.top5, L = (k, title, f) => Array.isArray(t[k]) && t[k].length ? { title, rows: t[k].slice(0, 5).filter(r => Array.isArray(r)).map(([n, v]) => [n, f(v)]) } : null;
-    const cols = [L('skills', 'Skills', v => N(v) + ' runs'), L('models', 'Models', v => pct(v) + ' of tokens')].filter(Boolean), wide = cols.length < 2, fs = wide ? 110 : 76;
-    const col = c => `<div class="col" style="flex:1 1 0;min-width:0;justify-content:space-between;gap:30px"><div class="in"><span class="pill M">${c.title}</span></div>${c.rows.map(([n, v], i) => `<div class="row in" style="gap:20px;align-items:baseline"><span class="H" style="font-size:${fs}px;line-height:1;opacity:.35;flex:none;width:${wide ? 96 : 62}px">${i + 1}</span><div style="min-width:0;flex:1"><div class="H fit" style="font-size:${fs}px;line-height:1.05${i ? '' : ';color:var(--lit,var(--li))'}">${esc(n)}</div><div class="M N" style="font-size:${wide ? 30 : 26}px;opacity:.6;margin-top:10px">${v}</div></div></div>`).join('')}</div>`;
+    const cols = [L('skills', 'Skills', v => N(v) + ' runs')].filter(Boolean), wide = cols.length < 2, fs = wide ? 110 : 76;
+    const col = c => `<div class="col" style="flex:1 1 0;min-width:0;justify-content:space-between;gap:30px">${wide ? '' : `<div class="in"><span class="pill M">${c.title}</span></div>`}${c.rows.map(([n, v], i) => `<div class="row in" style="gap:20px;align-items:baseline"><span class="H" style="font-size:${fs}px;line-height:1;opacity:.35;flex:none;width:${wide ? 96 : 62}px">${i + 1}</span><div style="min-width:0;flex:1"><div class="H fit" style="font-size:${fs}px;line-height:1.05${i ? '' : ';color:var(--lit,var(--li))'}">${esc(n)}</div><div class="M N" style="font-size:${wide ? 30 : 26}px;opacity:.6;margin-top:10px">${v}</div></div></div>`).join('')}</div>`;
     return `<div class="slide">${top()}
-      <div class="M lab in">On repeat</div><div class="H in" style="font-size:170px;margin-top:24px">Top 5</div>
+      <div class="M lab in">On repeat</div><div class="H in" style="font-size:170px;margin-top:24px">Top 5<br>skills</div>
       <div class="row grow" style="gap:44px;margin-top:64px;max-height:1150px">${cols.map(col).join('')}</div>
       ${foot()}</div>`;
   },
