@@ -351,3 +351,11 @@ test('running harness: env markers and process ancestry; it wears the wrap', asy
   assert.equal(buildWrapped(fx, { year: 2026, now: new Date('2026-12-05'), current: 'codex' }).theme.skin, 'codex');
   assert.equal(buildWrapped(fx, { year: 2026, now: new Date('2026-12-05'), current: 'pi' }).theme.skin, 'claude-code'); // no Pi data → most used
 });
+
+test('habits: please leads by default, every habit has a word and a count', () => {
+  const f = facts({ days: { '2026-11-02': day(100) }, prompts: { ...facts().prompts, count: 100, please: 0, caps: 7, oneWord: { continue: 12 } } });
+  const w = buildWrapped([f], { year: 2026, now: new Date('2026-12-05') });
+  assert.ok(w.habits.every(h => h.word && h.count > 0));
+  assert.equal(w.habit, 'oneWord'); // no please → the biggest count leads
+  assert.equal(w.habits.find(h => h.id === 'oneWord').word, '“continue”');
+});

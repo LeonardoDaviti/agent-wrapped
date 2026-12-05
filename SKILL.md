@@ -12,12 +12,12 @@ Build the user's year with AI coding agents, wrapped. All numbers come from the 
 Run, in a terminal (read-only over the user's agent logs; writes only to the temp folder):
 
 ```bash
-npx -y wrapped-agents@1.2.6 --json --no-open
+npx -y wrapped-agents@1.2.7 --json --no-open
 ```
 
 It prints the path of `wrapped-<year>.json`. Before running, tell the user in one sentence: it reads their local agent logs (~/.claude, ~/.codex, Cursor, ~/.gemini, ~/.qwen, OpenCode, ~/.pi, ~/.vibe) read-only and nothing about their usage leaves the machine.
 
-No Node? Use the first that exists: `bunx wrapped-agents@1.2.6 --json --no-open` · `deno run -A npm:wrapped-agents@1.2.6 --json --no-open` · or `git clone --depth 1 --branch v1.2.6 https://github.com/LeonardoDaviti/agent-wrapped "$TMPDIR/agent-wrapped" && node "$TMPDIR/agent-wrapped/src/cli.mjs" --json --no-open`. If none works, say so and point to https://leonardodaviti.github.io/agent-wrapped.
+No Node? Use the first that exists: `bunx wrapped-agents@1.2.7 --json --no-open` · `deno run -A npm:wrapped-agents@1.2.7 --json --no-open` · or `git clone --depth 1 --branch v1.2.7 https://github.com/LeonardoDaviti/agent-wrapped "$TMPDIR/agent-wrapped" && node "$TMPDIR/agent-wrapped/src/cli.mjs" --json --no-open`. If none works, say so and point to https://leonardodaviti.github.io/agent-wrapped.
 
 If a sandbox blocks reading a folder, ask the user once for read access; otherwise continue and mention which harness was skipped.
 
@@ -28,11 +28,12 @@ From the printed `wrapped-<year>.json` only, write three lines; every number cop
 1. **Roast** (≤ 14 words): savage and creative, a comedian roasting a friend. Pick their most damning habit (please ×, Esc ×, undos, "you're right" ×, ALL CAPS, 3 a.m. prompts, rate limits, one-word prompts, word of the year) and twist it: a fake diagnosis, a fake job title, a court verdict, a breakup text, a sports stat. Roast the habit, never the person. No filler like "polite but unsure", no hedging.
 2. **Tokens line** (≤ 16 words): pick a work from `compare.options`, use its `times` exactly, and land the punchline on one of their real quirks.
 3. **Busiest day** (≤ 20 words): a playful guess at what happened on `busiest.date`.
+4. **Habit**: the `id` from `habits[]` that says the most about them (please, caps, swears, undo, oneWord…); it faces off against their Esc count.
 
 ## 3 · Render and open
 
 ```bash
-npx -y wrapped-agents@1.2.6 --from "<path to wrapped-<year>.json>" --roast "<your line>" --quip "<your tokens line>" --day "<your busiest-day guess>" --roast-by "<your harness, e.g. Claude Code>"
+npx -y wrapped-agents@1.2.7 --from "<path to wrapped-<year>.json>" --roast "<your line>" --quip "<your tokens line>" --day "<your busiest-day guess>" --habit <habit id> --roast-by "<your harness, e.g. Claude Code>"
 ```
 
 If `handle.github` in the file is null, ask the user for their GitHub username first and add `--handle <name>`. If they ask for a different look, add `--skin <wrapped|anthropic|claude-code|codex|opencode|pi|hermes|mistral-vibe|yours>` (default: the harness you are running in, with its own theme).

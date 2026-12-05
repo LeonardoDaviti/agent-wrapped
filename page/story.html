@@ -683,15 +683,22 @@ S.projects = {
 };
 
 // manners: please vs Esc
-const please = () => num(AW('politeness')?.value), escs = () => num(AW('backseat')?.value);
+// manners: the habit the user's agent picked (default please) vs Esc. The word is the hero, the count backs it up.
+const escs = () => num(AW('backseat')?.value);
+const habitOf = () => {
+  const h = (W.habits || []).find(x => x.id === W.habit) || (W.habits || [])[0];
+  if (h) return h;
+  const p = num(AW('politeness')?.value); return p != null ? { id: 'please', word: 'Please', count: p, line: 'You were polite' } : null;
+};
 S.manners = {
-  ok: () => please() != null || escs() != null, dur: 5000, chrome: 'ink',
+  ok: () => habitOf() != null || escs() != null, dur: 5000, chrome: 'ink',
   html: () => {
-    const parts = [['lv', 'Please', please(), 'You were polite'], ['or', 'Esc', escs(), please() != null ? 'and impatient' : 'You were impatient']].filter(p => p[2] != null);
+    const h = habitOf(), parts = [h && ['lv', h.word, h.count, h.line], escs() != null && ['or', 'Esc', escs(), h ? 'and impatient' : 'You were impatient']].filter(Boolean);
     return `<div class="slide" style="padding:0;color:var(--ink)">
       ${parts.map(([c, a, b, l], i) => `<div class="col${i ? '' : ' pt'}" style="flex:1;background:${C(c)};padding:${i ? 90 : 104}px 44px ${i === parts.length - 1 ? 44 : 60}px;min-height:0">
-        ${i ? '' : top(1)}<div class="M in" style="font-size:34px">${l}</div>
-        <div class="H fit in" style="font-size:330px;margin-top:40px">${cnt(b)}</div><div class="H in" style="font-size:96px;margin-top:56px">× ${a}</div>
+        ${i ? '' : top(1)}<div class="M in" style="font-size:34px">${esc(l)}</div>
+        <div class="H fit in" style="font-size:${String(a).length > 8 ? 240 : 330}px;margin-top:40px;line-height:.9">${esc(a)}</div>
+        <div class="H in" style="font-size:110px;margin-top:34px">${cnt(b)}<span style="opacity:.55;font-size:.6em;margin-left:.3em">times</span></div>
         ${i === parts.length - 1 ? foot() : ''}</div>`).join('')}
       ${AW('backseat') ? `<div class="pill M in" style="position:absolute;right:44px;top:50%;margin-top:-50px;font-size:40px;padding:24px 40px;transform:rotate(-6deg)">Backseat driver</div>` : ''}</div>`;
   },

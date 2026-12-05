@@ -196,6 +196,15 @@ export function buildWrapped(facts, { year, extras = null, handle = null, now = 
   // top projects: local-only slide (never exported, never in share links); the home folder and user/host names are not projects
   const NOT_PROJECTS = new Set([os.userInfo().username, os.hostname(), path.basename(os.homedir()), '~', 'tmp', 'Desktop', 'Documents', 'Projects', 'home'].filter(Boolean).map(x => x.toLowerCase()));
   const projects = topN(Object.fromEntries(Object.entries(m.projects || {}).filter(([k]) => !NOT_PROJECTS.has(k.toLowerCase()))));
+  // habits for the manners slide: the user's agent picks the most roastable one (--habit); default please
+  const ow = Object.entries(m.oneWord || {}).sort((x, y) => y[1] - x[1])[0];
+  const habits = [
+    ['please', 'Please', m.please, 'You were polite'], ['thanks', 'Thanks', m.thanks, 'You were grateful'],
+    ['caps', 'ALL CAPS', m.caps, 'You yelled'], ['swears', 'Swears', m.swears?.total, 'You swore'],
+    ['undo', 'Undo', m.undoAsks, 'You regretted'], ['screenshots', 'Screenshots', m.images, 'You showed, not told'],
+    ['oneWord', ow ? '“' + ow[0] + '”' : null, ow ? ow[1] : null, 'Your favourite reply'],
+  ].filter(([, w, n]) => w && n > 0).map(([id, word, count, line]) => ({ id, word, count, line }));
+  const habit = habits.find(h => h.id === 'please')?.id || [...habits].sort((x, y) => y.count - x.count)[0]?.id || null;
   const top5 = { tools: topN(mergeTools(m.tools)), skills: topN(m.skills), models: models.slice(0, 5).map(x => [x.label, x.share]) };
   const DECOYS = ['Opus 5.5', 'Sonnet 5.5', 'GPT-6 Astra', 'Gemini 3 Pro', 'Opus 5', 'Devstral 2', 'Qwen3 Coder', 'Haiku 5.5'];
   let quiz = null;
@@ -234,7 +243,7 @@ export function buildWrapped(facts, { year, extras = null, handle = null, now = 
   const w = {
     schema: 1, year, generatedAt: now.toISOString(),
     compare: tokenComparison(totals.ioTokens),
-    busiest, top5, quiz, dayLine: null, projects: projects.length ? projects : null,
+    busiest, top5, quiz, dayLine: null, habits, habit, projects: projects.length ? projects : null,
     handle: h,
     coverage: facts.map(f => ({ harness: f.harness, label: f.label, from: f.coverage?.from ?? null, to: f.coverage?.to ?? null, notes: f.coverage?.notes || [] })),
     // the harness the user ran us from wears the wrap (with its custom theme); else the most-used one

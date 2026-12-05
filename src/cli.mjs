@@ -26,6 +26,7 @@ usage: npx wrapped-agents [options]
   --roast "<line>"     your agent's roast (≤ 12 words, numbers from this wrap)
   --quip "<line>"     your agent's funny line for the tokens slide (numbers from compare.options)
   --day "<line>"       your agent's guess at what happened on your busiest day
+  --habit <id>         which habit leads the manners slide (one of habits[].id in the json)
   --roast-by <name>    who wrote it, e.g. "Claude Code" (shown under the roast)
   --no-roast           no roast slide
   --show-projects      show project names (hidden by default)
@@ -47,6 +48,7 @@ function args(argv) {
     else if (k === '--roast') a.roast = v();
     else if (k === '--no-roast') a.roast = '';
     else if (k === '--roast-by') a.roastBy = v();
+    else if (k === '--habit') a.habit = v();
     else if (k === '--quip') a.quip = v();
     else if (k === '--day') a.day = v();
     else if (k === '--show-projects') a.showProjects = true;
@@ -124,6 +126,10 @@ async function main() {
     wrapped[key] = t ? (words.length > max ? words.slice(0, max).join(' ') + '…' : t) : null;
     if (wrapped[key] && !roastNumbersOk(wrapped, wrapped[key])) log(`warning: --${key === 'dayLine' ? 'day' : key} cites numbers that aren't in this wrap; please re-write it`);
   }
+  if (a.habit !== undefined) {
+    if ((wrapped.habits || []).some(h => h.id === a.habit)) wrapped.habit = a.habit;
+    else log(`warning: --habit ${a.habit} is not one of: ${(wrapped.habits || []).map(h => h.id).join(', ')}`);
+  }
   if (a.showProjects) wrapped.privacy = { ...(wrapped.privacy || {}), projectsHidden: false };
 
   fs.mkdirSync(a.out, { recursive: true });
@@ -150,8 +156,9 @@ Read ${json}. Write three lines from its numbers only, every number copied exact
      No "polite but unsure" filler, no project names, no hedging.
   2. TOKENS (≤ 16 words): take a work + "times" from compare.options and land the punchline on one of their real quirks.
   3. BUSIEST DAY (≤ 20 words): a playful guess at what happened on busiest.date.
+  4. HABIT: the id from habits[] that says the most about them (please, caps, swears, undo, oneWord…), to face off against their Esc count.
 Then run (it opens the browser):
-  npx -y wrapped-agents --from "${json}" --roast "<1>" --quip "<2>" --day "<3>" --roast-by "${who}"
+  npx -y wrapped-agents --from "${json}" --roast "<1>" --quip "<2>" --day "<3>" --habit <4> --roast-by "${who}"
 Then tell the user, in one line, to tap through; the last slide saves images and has a QR for their phone.`;
 
 main().catch(e => { log('agent-wrapped failed:', e.stack || e.message); process.exit(1); });
