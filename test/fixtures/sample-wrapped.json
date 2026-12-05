@@ -935,7 +935,7 @@
   "score": 2239820,
   "top": 1,
   "label": "Top 1%",
-  "power": "Swarm Commander"
+  "power": "Tokenmaxxer"
  },
  "age": {
   "years": 34,
@@ -1060,8 +1060,8 @@
   {
    "id": "agentClass",
    "label": "Agent class",
-   "value": "Swarm Commander",
-   "detail": "You don’t code. You conduct.",
+   "value": "Tokenmaxxer",
+   "detail": "Limits are a suggestion.",
    "source": "tier"
   },
   {
