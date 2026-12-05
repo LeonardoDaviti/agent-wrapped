@@ -133,7 +133,25 @@ async function main() {
 
   const page = render(wrapped, { outDir: a.out });
   console.log(page);
+  // pasted into an agent ("wrap my 2026 with npx wrapped-agents") and no lines yet: the agent writes them, then opens the wrap
+  const running = !a.from && a.roast === undefined && a.quip === undefined && currentHarness();
+  if (running) { console.log(agentNote(json, NAMES[running] || running)); return; }
   if (a.open && !openFile(page)) log('Open this file in your browser:', page);
 }
+
+const NAMES = { 'claude-code': 'Claude Code', codex: 'Codex', cursor: 'Cursor', 'gemini-cli': 'Gemini CLI', 'qwen-code': 'Qwen Code', opencode: 'OpenCode', pi: 'Pi', 'mistral-vibe': 'Mistral Vibe' };
+// the brief the user's own agent gets: it writes the funny lines from the user's real numbers (we ship no jokes)
+const agentNote = (json, who) => `
+NOTE FOR THE AGENT RUNNING THIS: the wrap is built but has no lines yet. You write them, then open it.
+Read ${json}. Write three lines from its numbers only, every number copied exactly:
+  1. ROAST (≤ 14 words): be savage and creative, a comedian roasting a friend. Pick their most damning habit
+     (please ×, Esc ×, undos, "you're right" ×, ALL CAPS, 3 a.m. prompts, rate limits, one-word prompts, word of the year)
+     and twist it: a fake diagnosis, a fake job title, a court verdict, a breakup text, a sports stat. Roast the habit, never the person.
+     No "polite but unsure" filler, no project names, no hedging.
+  2. TOKENS (≤ 16 words): take a work + "times" from compare.options and land the punchline on one of their real quirks.
+  3. BUSIEST DAY (≤ 20 words): a playful guess at what happened on busiest.date.
+Then run (it opens the browser):
+  npx -y wrapped-agents --from "${json}" --roast "<1>" --quip "<2>" --day "<3>" --roast-by "${who}"
+Then tell the user, in one line, to tap through; the last slide saves images and has a QR for their phone.`;
 
 main().catch(e => { log('agent-wrapped failed:', e.stack || e.message); process.exit(1); });

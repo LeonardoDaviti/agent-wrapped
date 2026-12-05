@@ -94,7 +94,13 @@ html.embed,html.embed body{overflow:hidden;height:100%}html.embed #report,html.e
 .seg3 button:hover{opacity:1}
 .seg3 button[aria-pressed=true]{background:var(--pp);color:var(--opp);opacity:1}
 .sw{width:64px;height:64px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 3px #ffffff30}
-.sw[aria-pressed=true]{outline:5px solid var(--fg);outline-offset:6px}
+.sw{position:relative}
+.sw .ring{position:absolute;inset:-11px;border-radius:50%;border:5px solid var(--fg);pointer-events:none;view-transition-name:skin-ring}
+/* skin change = one crossfade of the whole page (no slide replay), the ring glides to the new swatch (Emil: ease-out, under 300ms) */
+::view-transition-old(root){animation:vt-out .22s cubic-bezier(.4,0,1,1) both}::view-transition-new(root){animation:vt-in .3s cubic-bezier(.23,1,.32,1) both}
+@keyframes vt-out{to{opacity:0;filter:blur(6px)}}@keyframes vt-in{from{opacity:0;filter:blur(6px)}}
+::view-transition-group(skin-ring){animation-duration:.34s;animation-timing-function:cubic-bezier(.23,1,.32,1)}
+.ghl,.star{transition:opacity .15s ease}@media (hover:hover) and (pointer:fine){.ghl:hover,.star:hover{opacity:.7}}
 .tog{display:flex;align-items:center;gap:22px;font-size:32px}
 .tog i{width:96px;height:56px;border-radius:28px;background:var(--sf);position:relative;flex:none;transition:background .2s}
 .tog i::after{content:"";position:absolute;left:6px;top:6px;width:44px;height:44px;border-radius:50%;background:var(--fg);transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
@@ -397,8 +403,11 @@ const logoTile = (px = 264) => {
   const m = '0101011111011101101110001', g = px / 264;
   return `<div class="logo in" style="width:${px}px;height:${px}px;padding:${30 * g}px;gap:${9 * g}px">${[...m].map((b, i) => `<i style="border-radius:${7 * g}px;background:${b == '1' ? C(['li', 'li', 'pk', 'li', 'bl'][i % 5]) : 'transparent'}"></i>`).join('')}</div>`;
 };
-const top = (dark) => `<div class="top M N in"${dark ? ' style="color:var(--ink)"' : ''}><span class="gh">${GH(32)}${esc(handle())}${W.year ? `<span style="opacity:.55">· ${W.year}</span>` : ''}</span></div>`;
+const top = (dark) => `<div class="top M N in"${dark ? ' style="color:var(--ink)"' : ''}><span class="gh">${ghLink(`${GH(32)}${esc(handle())}`, 'display:inline-flex;align-items:center;gap:inherit')}${W.year ? `<span style="opacity:.55">· ${W.year}</span>` : ''}</span></div>`;
 const INSTALL = 'npx wrapped-agents';
+const GITHUB = ['https:', '', 'github.com', ''].join('/'), REPO_URL = GITHUB + 'LeonardoDaviti/agent-wrapped'; // built, not literal: the page loads nothing from the network
+// the handle links to its GitHub profile (opens in a new tab; taps on links never flip slides)
+const ghLink = (inner, style = '') => W?.handle?.github ? `<a class="ghl" href="${GITHUB}${encodeURIComponent(W.handle.github)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;${style}">${inner}</a>` : inner;
 const CTA = () => `wrap my ${W?.year || 'year'}`;
 // the call to action under every card, on one line: the hook, then the exact command in a code pill
 // the CTA typed into the current skin's own agent input box (one box, one line; caret blinks live, still in exports)
@@ -574,7 +583,7 @@ function heatCells() {
 }
 const head = (w, px = 236) => `<div class="row" style="align-items:center;gap:40px;margin-bottom:30px;flex:none">${logoTile(px)}<div style="min-width:0;flex:1">
   <div class="H fit in" style="font-size:150px">${w}</div><div class="row in" style="gap:24px;align-items:center;margin-top:22px;flex-wrap:wrap">
-  <span class="M N gh" style="font-size:36px;max-width:100%;min-width:0">${GH(40)}<span style="overflow:hidden;text-overflow:ellipsis">${esc(handle())}</span></span>${W.tier?.label ? `<span class="pill M">${esc(W.tier.label)}</span>` : ''}</div></div></div>`;
+  ${ghLink(`<span class="M N gh" style="font-size:36px;max-width:100%;min-width:0">${GH(40)}<span style="overflow:hidden;text-overflow:ellipsis">${esc(handle())}</span></span>`, 'min-width:0')}${W.tier?.label ? `<span class="pill M">${esc(W.tier.label)}</span>` : ''}</div></div></div>`;
 const pct = x => { const p = Math.round((x || 0) * 100); return p < 1 && x > 0 ? '<1%' : p + '%'; };
 function ballot() {
   const h = W.harnesses?.[0], m = W.models?.[0], pick = (id, fb) => { const a = AW(id); return a?.value ? a : fb || null; };
@@ -796,8 +805,8 @@ S.share = {
       <button class="btn ctl" data-act="save-card" style="flex:1;background:var(--sf)">${DL}<span class="H" style="font-size:48px">Save card</span></button></div>
     <div class="row in" style="margin-top:34px;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
       <button class="tog ctl M N" data-act="hide" aria-pressed="${hideProjects}"><i></i>Hide projects</button>
-      <div class="row ctl" style="gap:22px">${['report', 'wall'].map(k => `<button class="M N ctl" data-act="${k}" style="font-size:32px;padding:14px 4px;border-bottom:3px solid currentColor">${k === 'wall' ? 'Wall' : 'Report'}</button>`).join('')}</div></div>
-    <div class="row in ctl" role="group" aria-label="Skin" style="margin-top:34px;gap:26px;flex-wrap:wrap;padding:6px 10px">${SKINS.map(k => `<button class="sw" data-skin="${k}" aria-pressed="${k === skin}" title="${k}" aria-label="${k}" style="background:${swatch(k)}"></button>`).join('')}</div>
+      <div class="row ctl" style="gap:22px"><a class="M N ctl star" href="${REPO_URL}" target="_blank" rel="noopener" style="font-size:32px;padding:14px 4px;border-bottom:3px solid currentColor;color:inherit;text-decoration:none">★ Star</a><button class="M N ctl" data-act="wall" style="font-size:32px;padding:14px 4px;border-bottom:3px solid currentColor">Wall</button></div></div>
+    <div class="row in ctl" role="group" aria-label="Skin" style="margin-top:34px;gap:26px;flex-wrap:wrap;padding:6px 10px">${SKINS.map(k => `<button class="sw" data-skin="${k}" aria-pressed="${k === skin}" title="${k}" aria-label="${k}" style="background:${swatch(k)}">${k === skin ? '<i class="ring"></i>' : ''}</button>`).join('')}</div>
     ${foot()}</div>`,
 };
 
@@ -944,8 +953,14 @@ function setPause(reason, on) {
 }
 function remountCurrent() { if (!list[cur]) return; const el = $('.slide.live', view); el && el.remove(); mount(cur, false); }
 function setSkin(k) {
-  applySkin(k); remountCurrent(); renderReport();
-  if (!$('#wall').hidden) openWall();
+  if (!SK[k] || k === skin) return;
+  const refocus = document.activeElement?.dataset?.skin != null;
+  const swap = () => {
+    applySkin(k); remountCurrent(); renderReport();
+    if (!$('#wall').hidden) openWall();
+    if (refocus) $(`[data-skin="${k}"]`)?.focus({ preventScroll: true });
+  };
+  if (document.startViewTransition && !reduced() && !document.hidden) document.startViewTransition(swap); else swap();
 }
 
 /* ================= layout ================= */
