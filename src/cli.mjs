@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // agent-wrapped: detect harnesses → read logs locally → build wrapped.json → render one HTML file → open it.
 // Nothing about your usage leaves this machine.
+import { currentHarness } from './whoami.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -99,7 +100,7 @@ async function main() {
     let extras = null;
     if (a.git) { try { const { collectExtras } = await import('./stats/git.mjs'); extras = await collectExtras({ home: env.home, year: a.year }); } catch (e) { log(`  git: skipped (${e.message})`); } }
     const handle = a.handle || await detectHandle();
-    wrapped = buildWrapped(facts, { year: a.year, extras, handle, now: env.now });
+    wrapped = buildWrapped(facts, { year: a.year, extras, handle, now: env.now, current: currentHarness() });
     log(`  done in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   }
 

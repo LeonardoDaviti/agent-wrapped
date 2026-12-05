@@ -148,7 +148,7 @@ function daysSoFar(year, now) {
  * facts: HarnessFacts[] · opts: { year, extras?, handle? (string | { github, display, avatar }), now? (Date), roast? }
  * → Wrapped (CONTRACT §4)
  */
-export function buildWrapped(facts, { year, extras = null, handle = null, now = new Date(), roast = null } = {}) {
+export function buildWrapped(facts, { year, extras = null, handle = null, now = new Date(), roast = null, current = null } = {}) {
   facts = (facts || []).filter(Boolean);
   year = year || now.getFullYear();
   const m = mergeFacts(facts, year);
@@ -237,7 +237,8 @@ export function buildWrapped(facts, { year, extras = null, handle = null, now = 
     busiest, top5, quiz, dayLine: null, projects: projects.length ? projects : null,
     handle: h,
     coverage: facts.map(f => ({ harness: f.harness, label: f.label, from: f.coverage?.from ?? null, to: f.coverage?.to ?? null, notes: f.coverage?.notes || [] })),
-    theme: pickTheme(top),
+    // the harness the user ran us from wears the wrap (with its custom theme); else the most-used one
+    theme: pickTheme(facts.find(f => current && f.harness === current && (f.prompts?.count > 0 || f.sessions?.count > 0)) || top),
     totals, harnesses, models, series,
     spendings: { usd: sp.usd, perDay: sp.perDay, priceDate: sp.priceDate, unpriced: sp.unpriced, local: sp.local, byModel: sp.byModel },
     tier: { score: tier.score, top: tier.top, label: tier.label, power: tier.power },

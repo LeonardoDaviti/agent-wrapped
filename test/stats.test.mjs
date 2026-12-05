@@ -336,3 +336,18 @@ test('token comparison: facts only (input+output), random options, plain default
   assert.ok(seen.size > 3, 'varies between runs');
   assert.equal(tokenComparison(0), null);
 });
+
+test('running harness: env markers and process ancestry; it wears the wrap', async () => {
+  const { currentHarness } = await import('../src/whoami.mjs');
+  assert.equal(currentHarness({ CLAUDECODE: '1' }, []), 'claude-code');
+  assert.equal(currentHarness({ GEMINI_CLI: '1' }, []), 'gemini-cli');
+  assert.equal(currentHarness({}, [['bash'], ['codex'], ['zsh']]), 'codex');
+  assert.equal(currentHarness({}, [['node', 'pi'], ['kitty']]), 'pi');
+  assert.equal(currentHarness({}, [['python3', 'vibe']]), 'mistral-vibe');
+  assert.equal(currentHarness({}, [['bash'], ['node', 'npx-cli.js'], ['kitty']]), null);
+  const f = (harness, n) => facts({ harness, label: harness, days: { '2026-11-02': day(n) }, prompts: { ...facts().prompts, count: n }, sessions: { ...facts().sessions, count: 1 } });
+  const fx = [f('claude-code', 900), f('codex', 100)];
+  assert.equal(buildWrapped(fx, { year: 2026, now: new Date('2026-12-05') }).theme.skin, 'claude-code');
+  assert.equal(buildWrapped(fx, { year: 2026, now: new Date('2026-12-05'), current: 'codex' }).theme.skin, 'codex');
+  assert.equal(buildWrapped(fx, { year: 2026, now: new Date('2026-12-05'), current: 'pi' }).theme.skin, 'claude-code'); // no Pi data → most used
+});
