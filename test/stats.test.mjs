@@ -393,7 +393,7 @@ test('--play names land on the right sides, whatever order the axes are stored i
   const w = JSON.parse(fs2.readFileSync(new URL('./fixtures/sample-wrapped.json', import.meta.url)));
   w.playstyle = { top: 'run', title: 'x', axes: ['life', 'delegate', 'research', 'build', 'explore', 'run'].map(id => ({ id, label: id, count: 1, share: .1 })) };
   fs2.writeFileSync(p2.join(dir, 'w.json'), JSON.stringify(w));
-  execFileSync(process.execPath, [new URL('../src/cli.mjs', import.meta.url).pathname, '--from', p2.join(dir, 'w.json'), '--json', '--no-open', '--out', dir, '--play', 'T | B | E | R | W | D | L'], { stdio: 'ignore' });
+  execFileSync(process.execPath, [(await import('node:url')).fileURLToPath(new URL('../src/cli.mjs', import.meta.url)), '--from', p2.join(dir, 'w.json'), '--json', '--no-open', '--out', dir, '--play', 'T | B | E | R | W | D | L'], { stdio: 'ignore' });
   const out = JSON.parse(fs2.readFileSync(p2.join(dir, `wrapped-${w.year}.json`)));
   assert.deepEqual(Object.fromEntries(out.playstyle.axes.map(a => [a.id, a.label])), { life: 'L', delegate: 'D', research: 'W', build: 'B', explore: 'E', run: 'R' });
   assert.equal(out.playstyle.title, 'T');
