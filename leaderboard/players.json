@@ -2,6 +2,21 @@
  "year": 2026,
  "players": [
   {
+   "github": "mock-codex",
+   "tokens": 120000000000,
+   "harness": "codex",
+   "harnesses": [
+    "codex"
+   ],
+   "prompts": 4000,
+   "days": 180,
+   "streak": 20,
+   "cls": "Unlimited Tokens",
+   "year": 2026,
+   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoibW9jay1jb2RleCIsInMiOiJjb2RleCIsInQiOls0MDAwLDMwMCwxODAsMjAsMTIwMDAwLDkwLDUwMF0sIkgiOltbImNvZGV4IiwxMDBdXSwiTSI6W1siR1BULTYgQXN0cmEiLDgwXV0sIlQiOlsiVG9wIDUlIiwiVW5saW1pdGVkIFRva2VucyJdLCJyIjoiVGVzdCBlbnRyeSBmb3IgdGhlIG1vZGVyYXRpb24gZGVtby4ifQ",
+   "updated": "2026-12-10"
+  },
+  {
    "github": "LeonardoDaviti",
    "tokens": 74645000000,
    "harness": "claude-code",
@@ -16,6 +31,36 @@
    "cls": "Tokenmaxxer",
    "year": 2026,
    "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiTGVvbmFyZG9EYXZpdGkiLCJzIjoiY2xhdWRlLWNvZGUiLCJ0IjpbOTE3NSw1NjksMjI0LDM1LDc0NjQ1LDk3LDQ5NDhdLCJIIjpbWyJjbGF1ZGUtY29kZSIsNzJdLFsicGkiLDI0XSxbImNvZGV4IiwyXV0sIk0iOltbIk9wdXMgNS41Iiw3MV0sWyJPcHVzIDUiLDE1XSxbIkdQVC02IEFzdHJhIiw2XV0sIlQiOlsiVG9wIDElIiwiVG9rZW5tYXh4ZXIiXSwiQSI6MzgsIlgiOlsiVGhlIE1hcmF0aG9uZXIiLDkxXSwicSI6WyJPcHVzIDUuNSIsIkdQVC02IEFzdHJhIiwiT3B1cyA1IiwwXSwiYiI6WyIyMDI2LTEwLTI5IiwxNzksMThdLCJyIjoiU2FpZCBwbGVhc2UgMiwwNDAgdGltZXMuIFRoZSBhZ2VudHMgdW5pb25pemVkIGFueXdheTogMTI2IGF0IG9uY2UuIiwiYyI6IkRvbiBRdWl4b3RlLCA4ODAgdGltZXMuIFN0aWxsIHRpbHRpbmcgYXQgbGludGVycy4ifQ",
+   "updated": "2026-12-10"
+  },
+  {
+   "github": "mock-openclaw",
+   "tokens": 41000000000,
+   "harness": "openclaw",
+   "harnesses": [
+    "openclaw"
+   ],
+   "prompts": 4000,
+   "days": 180,
+   "streak": 20,
+   "cls": "Vibe Engineer",
+   "year": 2026,
+   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoibW9jay1vcGVuY2xhdyIsInMiOiJvcGVuY2xhdyIsInQiOls0MDAwLDMwMCwxODAsMjAsNDEwMDAsOTAsNTAwXSwiSCI6W1sib3BlbmNsYXciLDEwMF1dLCJNIjpbWyJPcHVzIDUuNSIsODBdXSwiVCI6WyJUb3AgNSUiLCJWaWJlIEVuZ2luZWVyIl0sInIiOiJUZXN0IGVudHJ5IGZvciB0aGUgbW9kZXJhdGlvbiBkZW1vLiJ9",
+   "updated": "2026-12-10"
+  },
+  {
+   "github": "mock-mistral",
+   "tokens": 9500000000,
+   "harness": "mistral-vibe",
+   "harnesses": [
+    "mistral-vibe"
+   ],
+   "prompts": 4000,
+   "days": 180,
+   "streak": 20,
+   "cls": "Vibecoder",
+   "year": 2026,
+   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoibW9jay1taXN0cmFsIiwicyI6Im1pc3RyYWwtdmliZSIsInQiOls0MDAwLDMwMCwxODAsMjAsOTUwMCw5MCw1MDBdLCJIIjpbWyJtaXN0cmFsLXZpYmUiLDEwMF1dLCJNIjpbWyJEZXZzdHJhbCAyIiw4MF1dLCJUIjpbIlRvcCA1JSIsIlZpYmVjb2RlciJdLCJyIjoiVGVzdCBlbnRyeSBmb3IgdGhlIG1vZGVyYXRpb24gZGVtby4ifQ",
    "updated": "2026-12-10"
   }
  ]
