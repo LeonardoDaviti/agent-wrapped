@@ -17,6 +17,21 @@
    "year": 2026,
    "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiTGVvbmFyZG9EYXZpdGkiLCJzIjoiY2xhdWRlLWNvZGUiLCJ0IjpbOTE3NSw1NjksMjI0LDM1LDc0NjQ1LDk3LDQ5NDhdLCJIIjpbWyJjbGF1ZGUtY29kZSIsNzJdLFsicGkiLDI0XSxbImNvZGV4IiwyXV0sIk0iOltbIk9wdXMgNS41Iiw3MV0sWyJPcHVzIDUiLDE1XSxbIkdQVC02IEFzdHJhIiw2XV0sIlQiOlsiVG9wIDElIiwiVG9rZW5tYXh4ZXIiXSwiQSI6MzgsIlgiOlsiVGhlIE1hcmF0aG9uZXIiLDkxXSwicSI6WyJPcHVzIDUuNSIsIkdQVC02IEFzdHJhIiwiT3B1cyA1IiwwXSwiYiI6WyIyMDI2LTEwLTI5IiwxNzksMThdLCJyIjoiU2FpZCBwbGVhc2UgMiwwNDAgdGltZXMuIFRoZSBhZ2VudHMgdW5pb25pemVkIGFueXdheTogMTI2IGF0IG9uY2UuIiwiYyI6IkRvbiBRdWl4b3RlLCA4ODAgdGltZXMuIFN0aWxsIHRpbHRpbmcgYXQgbGludGVycy4ifQ",
    "updated": "2026-12-10"
+  },
+  {
+   "github": "LargeManager",
+   "tokens": 3972000000,
+   "harness": "opencode",
+   "harnesses": [
+    "opencode"
+   ],
+   "prompts": 672,
+   "days": 16,
+   "streak": 11,
+   "cls": "Prompt Enjoyer",
+   "year": 2026,
+   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiIiwicyI6Im9wZW5jb2RlIiwidCI6WzY3Miw1OSwxNiwxMSwzOTcyLDk5LDMxXSwiSCI6W1sib3BlbmNvZGUiLDEwMF1dLCJNIjpbWyJEZWVwU2VlayBWNC4xIEZsYXNoIiw5MV0sWyJHTE01LjMiLDhdLFsiR0xNNS4zIEZsYXNoIiwxXV0sIlQiOlsiVG9wIDUwJSIsIlByb21wdCBFbmpveWVyIl0sIkEiOjI1LCJYIjpbIlRoZSBOaWdodCBBcmNoaXRlY3QiLDY3XSwicSI6WyJHTE01LjMgRmxhc2giLCJHTE01LjMiLCJEZWVwU2VlayBWNC4xIEZsYXNoIiwyXSwiYiI6WyIyMDI2LTExLTI2Iiw5MSw0LCJOb3YgMjY6IDkxIHByb21wdHMgYmVmb3JlIGRhd24sIGJlY2F1c2UgdGhlIGJ1ZyB3YXMgYWxzbyBhd2FrZSBhdCA0IGEubS4iXSwiciI6IjEyNSBFc2MgcHJlc3NlczogeW91IGRvbid0IGRlYnVnIGNvZGUsIHlvdSBuZWdvdGlhdGUgd2l0aCBpdCBhbmQgaGFuZyB1cC4ifQ",
+   "updated": "2026-12-10"
   }
  ]
 }
