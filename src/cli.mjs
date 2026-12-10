@@ -27,6 +27,7 @@ usage: npx wrapped-agents [options]
   --roast "<line>"     your agent's roast (≤ 12 words, numbers from this wrap)
   --quip "<line>"     your agent's funny line for the tokens slide (numbers from compare.options)
   --day "<line>"       your agent's guess at what happened on your busiest day
+  --join               put this wrap on the public leaderboard (gh if signed in, else opens the pre-filled page)
   --play "title | build | explore | run | research | delegate | life"  your agent's names for the playstyle radar
   --skill-lines "a | b | …"  one short line per top skill, in order (written by your agent; else "N runs")
   --offline            don't download the public leaderboard (the private "where you'd land" card shows only you)
@@ -56,6 +57,7 @@ function args(argv) {
     else if (k === '--offline') a.offline = true;
     else if (k === '--skill-lines') a.skillLines = v();
     else if (k === '--play') a.play = v();
+    else if (k === '--join') a.join = true;
     else if (k === '--quip') a.quip = v();
     else if (k === '--day') a.day = v();
     else if (k === '--show-projects') a.showProjects = true;
@@ -157,6 +159,13 @@ async function main() {
 
   // the public leaderboard, downloaded once (nothing about you is sent) → the private "where you'd land" card
   if (!a.json && !a.offline && !process.env.AW_OFFLINE) wrapped.board = await fetchBoard(wrapped);
+  if (a.join) {
+    const { join } = await import('./join.mjs');
+    const r = await join(wrapped, { open: a.open ? openFile : null });
+    if (r.via === 'gh') console.log(`Joined: ${r.url}\nThe leaderboard bot adds you within a minute: https://leonardodaviti.github.io/agent-wrapped/leaderboard.html`);
+    else console.log(`Opened the pre-filled join page${a.open ? '' : ' (open it yourself)'}: press "Create" and the bot adds you within a minute.\n${r.url}`);
+    return;
+  }
   const page = render(wrapped, { outDir: a.out });
   console.log(page);
   // pasted into an agent ("wrap my 2026 with npx wrapped-agents") and no lines yet: the agent writes them, then opens the wrap
@@ -198,6 +207,7 @@ Read ${json}. Write three lines from its numbers only, every number copied exact
      says about them (e.g. tdd → "41 runs. Tests first, panic second."). Use each skill's own count if you cite one.
 Then run (it opens the browser):
   npx -y wrapped-agents --from "${json}" --roast "<1>" --quip "<2>" --day "<3>" --habit <4> --skill-lines "<5a> | <5b> | <5c> | <5d> | <5e>" --play "<6 title> | <build> | <explore> | <run> | <research> | <delegate> | <life>" --roast-by "${who}"
-Then tell the user, in one line, to tap through; the last slide saves images and has a QR for their phone.`;
+Then tell the user, in one line, to tap through; the last slide saves images and has a QR for their phone.
+Offer the public leaderboard: if they say yes, run  npx -y wrapped-agents --from "${json}" --join  (it files the entry with gh, or opens a pre-filled page they confirm with one click).`;
 
 main().catch(e => { log('agent-wrapped failed:', e.stack || e.message); process.exit(1); });

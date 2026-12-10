@@ -398,3 +398,15 @@ test('--play names land on the right sides, whatever order the axes are stored i
   assert.deepEqual(Object.fromEntries(out.playstyle.axes.map(a => [a.id, a.label])), { life: 'L', delegate: 'D', research: 'W', build: 'B', explore: 'E', run: 'R' });
   assert.equal(out.playstyle.title, 'T');
 });
+
+test('--join payload = the page share payload; issue body parses back in the leaderboard bot', async () => {
+  const { payloadOf, issueBody, issueURL } = await import('../src/join.mjs');
+  const { parseBody, toEntry } = await import('../scripts/leaderboard.mjs');
+  const fs2 = await import('node:fs');
+  const w = JSON.parse(fs2.readFileSync(new URL('./fixtures/sample-wrapped.json', import.meta.url)));
+  const p = payloadOf(w);
+  assert.equal(parseBody(issueBody(p)).wrap, p);
+  const e = toEntry('LeonardoDaviti', p, new Date(`${w.year}-12-10T12:00:00Z`));
+  assert.ok(e.tokens > 0); assert.equal(e.github, 'LeonardoDaviti');
+  assert.ok(issueURL(w, p).includes('&wrap=' + p));
+});
