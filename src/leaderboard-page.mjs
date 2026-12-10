@@ -24,7 +24,7 @@ export function leaderboardHTML(board, { base = '' } = {}) {
     const h = NAMES[p.harness] ? p.harness : 'claude-code', logo = L[h] || '';
     return `<a class="r ${h}${i < 3 ? ' top' : ''}" id="${esc(p.github.toLowerCase())}" href="w.html#d=${esc(p.wrap)}" style="--i:${Math.min(i, 20)}">
   <span class="n">${i + 1}</span>
-  <img class="av" src="https://github.com/${encodeURIComponent(p.github)}.png?size=96" alt="" loading="lazy" width="48" height="48">
+  <span class="av"><img src="https://github.com/${encodeURIComponent(p.github)}.png?size=96" alt="" loading="lazy" width="48" height="48" onerror="this.remove()"><i>${esc(p.github[0].toUpperCase())}</i></span>
   <span class="who"><b>@${esc(p.github)}</b><small>${esc(p.cls || '')}${p.cls ? ' · ' : ''}${esc(NAMES[h])}</small></span>
   <span class="lg" title="${esc(NAMES[h])}">${logo}</span>
   <span class="tr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3h3a1 1 0 0 1 1 1v1a5 5 0 0 1-4.3 4.95A5 5 0 0 1 13 16.9V19h3v2H8v-2h3v-2.1a5 5 0 0 1-3.7-3.95A5 5 0 0 1 3 8V7a1 1 0 0 1 1-1h3zM5 8a3 3 0 0 0 2 2.83V8zm14 0h-2v2.83A3 3 0 0 0 19 8"/></svg>${big(p.tokens)}</span>
@@ -60,7 +60,7 @@ ${THEME}
 .r:active{transform:scale(.99)}
 .n{font:var(--fwt) 30px/1 var(--fd);font-style:var(--fs);letter-spacing:var(--fl);color:var(--dim);text-align:center;font-variant-numeric:tabular-nums}
 .top .n{color:var(--acc);font-size:38px}
-.av{width:48px;height:48px;border-radius:14px;background:var(--sf);object-fit:cover}
+.av{position:relative;width:48px;height:48px;border-radius:14px;background:var(--sf);overflow:hidden;display:grid;place-items:center}.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.av i{font:var(--fwt) 22px/1 var(--fd);font-style:normal;color:var(--acc)}
 .top .av{box-shadow:0 0 0 2px var(--acc)}
 .who{min-width:0;display:flex;flex-direction:column;gap:4px}
 .who b{font:var(--fwt) 21px/1.1 var(--fd);font-style:var(--fs);letter-spacing:var(--fl);text-transform:var(--tt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
