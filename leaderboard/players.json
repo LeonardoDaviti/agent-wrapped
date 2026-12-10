@@ -1,1 +1,22 @@
-{ "year": 2026, "players": [] }
+{
+ "year": 2026,
+ "players": [
+  {
+   "github": "LeonardoDaviti",
+   "tokens": 74645000000,
+   "harness": "claude-code",
+   "harnesses": [
+    "claude-code",
+    "pi",
+    "codex"
+   ],
+   "prompts": 9175,
+   "days": 224,
+   "streak": 35,
+   "cls": "Tokenmaxxer",
+   "year": 2026,
+   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiTGVvbmFyZG9EYXZpdGkiLCJzIjoiY2xhdWRlLWNvZGUiLCJ0IjpbOTE3NSw1NjksMjI0LDM1LDc0NjQ1LDk3LDQ5NDhdLCJIIjpbWyJjbGF1ZGUtY29kZSIsNzJdLFsicGkiLDI0XSxbImNvZGV4IiwyXV0sIk0iOltbIk9wdXMgNS41Iiw3MV0sWyJPcHVzIDUiLDE1XSxbIkdQVC02IEFzdHJhIiw2XV0sIlQiOlsiVG9wIDElIiwiVG9rZW5tYXh4ZXIiXSwiQSI6MzgsIlgiOlsiVGhlIE1hcmF0aG9uZXIiLDkxXSwicSI6WyJPcHVzIDUuNSIsIkdQVC02IEFzdHJhIiwiT3B1cyA1IiwwXSwiYiI6WyIyMDI2LTEwLTI5IiwxNzksMThdLCJyIjoiU2FpZCBwbGVhc2UgMiwwNDAgdGltZXMuIFRoZSBhZ2VudHMgdW5pb25pemVkIGFueXdheTogMTI2IGF0IG9uY2UuIiwiYyI6IkRvbiBRdWl4b3RlLCA4ODAgdGltZXMuIFN0aWxsIHRpbHRpbmcgYXQgbGludGVycy4ifQ",
+   "updated": "2026-12-10"
+  }
+ ]
+}
