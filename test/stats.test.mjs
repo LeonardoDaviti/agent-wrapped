@@ -377,3 +377,12 @@ test('leaderboard bot: issue form → entry; identity = issue author; sanity che
   r = apply(r.board, { user: { login: 'LeonardoDaviti' }, body: body('', true) }, now);
   assert.equal(r.verdict.action, 'removed'); assert.equal(r.board.players.length, 0);
 });
+
+test('peakThreads: overlapping threads count, idle gaps end a stretch', async () => {
+  const { peakThreads } = await import('../src/readers/_util.mjs');
+  const m = 60e3;
+  assert.equal(peakThreads([[0, 2 * m, 4 * m], [1 * m, 3 * m], [2.5 * m]]), 3);
+  assert.equal(peakThreads([[0, 1 * m], [30 * m, 31 * m]]), 1);           // one after the other
+  assert.equal(peakThreads([[0, 60 * m], [30 * m]]), 1);                  // a 60-min silence is not "working"
+  assert.equal(peakThreads([]), null);
+});

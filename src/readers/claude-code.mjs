@@ -3,7 +3,7 @@
 import path from 'node:path';
 import {
   eachLine, parse, readJSON, isDir, exists, walk, localDate, localMonth, utcDate, toMs, windowOf, inWin, basename,
-  maxConcurrent, gitUndoKinds, emptyUndos, phraseCounts, emptyAssistant, addPhrases, hash, inc, tokBucket,
+  maxConcurrent, peakThreads, gitUndoKinds, emptyUndos, phraseCounts, emptyAssistant, addPhrases, hash, inc, tokBucket,
   emptyFacts, day, countPromptTime, finishCoverage, longestSession, mostResumed,
 } from './_util.mjs';
 import { PromptStats } from './_prompts.mjs';
@@ -30,11 +30,30 @@ export async function detect(env) {
 const RE_TS = /"timestamp":"([^"]+)"/;
 const RE_SID = /"sessionId":"([^"]+)"/;
 
+// names of skills installed for Claude Code: ~/.claude/skills/NAME and any plugins/.../skills/NAME
+async function installedSkills(base) {
+  const out = new Set(), fsp = (await import('node:fs/promises')).default;
+  const add = async (dir, depth = 0) => {
+    let ents; try { ents = await fsp.readdir(dir, { withFileTypes: true }); } catch { return; }
+    for (const e of ents) if (e.isDirectory() || e.isSymbolicLink()) {
+      const p = path.join(dir, e.name); out.add(e.name);
+      if (depth < 2) { try { await fsp.access(path.join(p, 'SKILL.md')); } catch { await add(p, depth + 1); } } // category folder
+    }
+  };
+  await add(path.join(base, 'skills'));
+  const walkSkills = async (dir, depth) => {
+    if (depth > 6) return; let ents; try { ents = await fsp.readdir(dir, { withFileTypes: true }); } catch { return; }
+    for (const e of ents) if (e.isDirectory()) { const p = path.join(dir, e.name); if (e.name === 'skills') await add(p); else await walkSkills(p, depth + 1); }
+  };
+  await walkSkills(path.join(base, 'plugins'), 0);
+  return out;
+}
+
 export async function scanFile(file, ctx) {
   const side = /[\\/]subagents[\\/]/.test(file);
   const r = {
     side, bad: 0, msgs: {}, rawUtc: {}, rawToolsUtc: {}, tools: {}, prompts: [], sess: {}, phr: [], patches: [],
-    intr: [], compact: [], apimsg: [], kids: [], version: null, versionTs: 0, minTs: Infinity,
+    intr: [], compact: [], apimsg: [], kids: [], version: null, versionTs: 0, minTs: Infinity, th: [],
   };
   const win = ms => ms >= ctx.start && ms < ctx.end;
   const sessT = (sid, ms, cwd) => { if (!sid) return; const s = r.sess[sid] ||= { t: [], cwd: null }; s.t.push(ms); if (cwd && !s.cwd) s.cwd = cwd; };
@@ -46,6 +65,7 @@ export async function scanFile(file, ctx) {
       if (o.type !== 'assistant') return;
       const ms = toMs(o.timestamp); if (!win(ms)) return;
       if (ms < r.minTs) r.minTs = ms;
+      r.th.push(ms); // this file = one agent thread (a session, or one subagent under subagents/): for "agents at once"
       if (!side && !o.isSidechain) sessT(o.sessionId, ms, o.cwd);
       if (o.version && ms >= r.versionTs) { r.version = o.version; r.versionTs = ms; }
       const m = o.message || {};
@@ -128,7 +148,7 @@ export async function read(env, opts = {}) {
 
   // ---- history.jsonl: every prompt typed in the REPL
   const histFile = path.join(base, 'history.jsonl');
-  const hist = { n: 0, days: new Set() }; const bySession = new Map(); const concEv = [];
+  const hist = { n: 0, days: new Set() }; const bySession = new Map(); const concEv = []; const threads = [];
   if (await exists(histFile)) {
     f.coverage.sources.push('history.jsonl');
     await eachLine(histFile, line => {
@@ -182,6 +202,7 @@ export async function read(env, opts = {}) {
       for (const [u, ms, err] of r.apimsg) { if (seenApi.has(u)) continue; seenApi.add(u); if (err === 'rate_limit') { rlHits++; rlDays.add(localDate(ms)); } }
       for (const [u, ms] of r.prompts) { if (txPromptIds.has(u)) continue; txPromptIds.add(u); txPromptDays.add(localDate(ms)); }
       for (const [p, u] of r.kids) { const s = kids.get(p) || new Set(); s.add(u); kids.set(p, s); }
+      if (r.th.length) threads.push(r.th);
       for (const sid in r.sess) {
         const s = sessions.get(sid) || { t: [], project: null }; const x = r.sess[sid];
         for (const t of x.t) s.t.push(t); if (!s.project && x.cwd) s.project = basename(x.cwd); sessions.set(sid, s);
@@ -296,10 +317,17 @@ export async function read(env, opts = {}) {
   f.sessions.count = preSessions + postSessions;
   f.sessions.longest = longestSession(sessions);
   f.sessions.mostResumed = mostResumed(bySession);
-  f.sessions.maxConcurrent = maxConcurrent(concEv);
+  f.sessions.maxConcurrent = Math.max(maxConcurrent(concEv) || 0, peakThreads(threads) || 0) || null;
 
   // ---- the rest
   const pj = ps.toJSON(); f.slash = ps.slash; f.prompts = pj;
+  // skills you start yourself (/mattpocock-skills:grilling, /grilling) are slash commands, not Skill tool calls: count them too.
+  // A slash command is a skill if it is plugin-namespaced, an installed skill, or a skill the agent also loaded by itself.
+  const installed = await installedSkills(base);
+  for (const [cmd, n] of Object.entries(f.slash || {})) {
+    const name = cmd.replace(/^\//, ''), bare = name.split(':').pop();
+    if (name.includes(':') || installed.has(bare) || Object.keys(f.skills).some(k => k.split(':').pop() === bare)) inc(f.skills, name, n);
+  }
   for (const t of toolTimes) if (utcDate(t) >= cut) f.toolCalls++; // tool names exist only in transcripts; totals before cut from stats-cache
   f.subagents = files.length ? subagents : null;
   f.interrupts = files.length ? interrupts : null;

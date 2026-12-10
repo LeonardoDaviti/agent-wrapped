@@ -45,7 +45,7 @@ export function buildAwards(ctx) {
 
   if (w.totals.prompts) add('prompts', 'Prompts', num(w.totals.prompts), `across ${w.harnesses.filter(h => h.prompts > 0).length} harness${w.harnesses.filter(h => h.prompts > 0).length === 1 ? '' : 'es'}`, 'typed prompts');
 
-  if (m.maxConcurrent > 1) add('atOnce', 'Agents at once', `${num(m.maxConcurrent)}`, 'running in the same 10 minutes', 'session timestamps');
+  if (m.maxConcurrent > 1) add('atOnce', 'Agents at once', `${num(m.maxConcurrent)}`, 'sessions + subagents working together', 'thread timestamps');
   if (w.totals.sessions) add('sessions', 'Sessions', num(w.totals.sessions), m.maxConcurrent ? `up to ${m.maxConcurrent} at once` : '', 'session files');
 
   const st = w.totals.streak;

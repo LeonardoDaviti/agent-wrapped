@@ -4,7 +4,7 @@ import path from 'node:path';
 import {
   eachLine, parse, readText, isDir, walk, localDate, localMonth, toMs, windowOf, basename, maxConcurrent,
   gitUndoKinds, emptyUndos, phraseCounts, emptyAssistant, addPhrases, hash, inc, tokBucket, emptyFacts, day,
-  countPromptTime, finishCoverage, longestSession, mostResumed, ZSTD,
+  countPromptTime, finishCoverage, longestSession, mostResumed, ZSTD, peakThreads,
 } from './_util.mjs';
 import { PromptStats } from './_prompts.mjs';
 import { mapFiles } from './_pool.mjs';
@@ -21,9 +21,11 @@ export async function detect(env) {
 
 const PATCH = /\*\*\* Begin Patch([\s\S]*?)\*\*\* End Patch/g;
 
+const RE_SKILL_READ = /(?:cat|sed -n \S+|head(?: -n ?\d+)?|nl -ba|less|bat)\s+["']?[^"'\s]*?skills\/([A-Za-z0-9_.:\/-]+?)\/SKILL\.md/g;
+
 export async function scanFile(file, ctx) {
   const r = {
-    meta: null, ts: [], prompts: [], tools: [], tok: {}, days: {}, final: 0, aborted: [], patches: [], undo: [],
+    meta: null, ts: [], skills: [], prompts: [], tools: [], tok: {}, days: {}, final: 0, aborted: [], patches: [], undo: [],
     phr: [], compacted: [], rl: [], version: null, models: {},
   };
   const win = ms => ms >= ctx.start && ms < ctx.end;
@@ -32,7 +34,7 @@ export async function scanFile(file, ctx) {
     const o = parse(line); if (!o) return;
     const t = o.type; const p = o.payload || {};
     if (t === 'session_meta') { // forked/subagent rollouts embed copies of the parent's meta: the first one is authoritative
-      if (!r.meta) r.meta = { id: p.id, cwd: p.cwd || null, sub: !!(p.source && typeof p.source === 'object' && 'subagent' in p.source), version: p.cli_version || null, provider: p.model_provider || null };
+      if (!r.meta) r.meta = { id: p.id, start: toMs(p.timestamp || o.timestamp), cwd: p.cwd || null, sub: !!(p.source && typeof p.source === 'object' && 'subagent' in p.source), version: p.cli_version || null, provider: p.model_provider || null };
       return;
     }
     const ms = toMs(o.timestamp); if (!win(ms)) return;
@@ -45,6 +47,8 @@ export async function scanFile(file, ctx) {
         const cid = p.call_id || p.id || hash(line);
         let inp = p.input ?? p.arguments ?? ''; if (typeof inp !== 'string') inp = JSON.stringify(inp);
         r.tools.push([cid, p.name || pt]);
+        // Codex uses a skill by reading its SKILL.md (cat / sed / head …), often from inside an exec code block
+        if (inp.includes('SKILL.md')) { const sk = new Set(); for (const m of inp.matchAll(RE_SKILL_READ)) sk.add(m[1].split('/').pop()); if (sk.size) r.skills.push([cid, [...sk]]); }
         const u = gitUndoKinds(inp.includes('\\"') ? inp.replace(/\\"/g, '"') : inp); if (u) r.undo.push([cid, u]);
         if (inp.includes('Begin Patch')) {
           let add = 0, rem = 0;
@@ -96,7 +100,7 @@ export async function read(env, opts = {}) {
   const f = emptyFacts(id, label); const ps = new PromptStats();
   let files = [];
   for (const d of dirs(env)) if (await isDir(d)) { files = files.concat(await walk(d, n => n.endsWith('.jsonl') || n.endsWith('.jsonl.zst'))); f.coverage.sources.push(path.relative(path.join(env.home, '.codex'), d) + '/'); }
-  const seen = new Set(); const sessions = new Map(); const bySession = new Map(); const concEv = [];
+  const seen = new Set(); const sessions = new Map(); const bySession = new Map(); const concEv = []; const threads = new Map();
   const undos = emptyUndos(); const assistant = emptyAssistant(); const lines = { added: 0, removed: 0 };
   const rlKeys = new Set(); const rlDays = new Set();
   let top = 0, sub = 0, interrupts = 0, compactions = 0, subagents = 0, version = null, noMeta = 0;
@@ -108,6 +112,7 @@ export async function read(env, opts = {}) {
     if (m.version && (!version || cmpVer(m.version, version) > 0)) version = m.version;
     const isTop = !m.sub; if (isTop) top++; else sub++;
     for (const [cid, name] of r.tools) { if (seen.has('u' + cid)) continue; seen.add('u' + cid); inc(f.tools, name); if (name === 'spawn_agent') subagents++; }
+    for (const [cid, names] of r.skills) { if (seen.has('s' + cid)) continue; seen.add('s' + cid); for (const n of names) inc(f.skills, n); }
     for (const [cid, u] of r.undo) { if (seen.has('g' + cid)) continue; seen.add('g' + cid); for (const k of u) undos[k]++; }
     for (const [cid, a, b] of r.patches) { if (seen.has('p' + cid)) continue; seen.add('p' + cid); lines.added += a; lines.removed += b; }
     for (const [k, c] of r.phr) { if (seen.has('t' + k)) continue; seen.add('t' + k); addPhrases(assistant, c); }
@@ -118,6 +123,8 @@ export async function read(env, opts = {}) {
       for (const mon in s.byMonth) inc(b.byMonth, mon, s.byMonth[mon]);
     }
     for (const ds in r.days) day(f, ds).tokens += r.days[ds];
+    // every thread (top + subagent) counts toward "agents at once"; forks carry copies of older events, so only from its own start
+    if (r.ts.length) { const th = threads.get(m.id) || []; for (const t of r.ts) if (!(m.start > t + 1000)) th.push(t); threads.set(m.id, th); }
     if (!isTop) return;
     for (const t of r.aborted) { if (seen.has('a' + t)) continue; seen.add('a' + t); interrupts++; }
     for (const t of r.compacted) { if (seen.has('c' + t)) continue; seen.add('c' + t); compactions++; }
@@ -137,7 +144,7 @@ export async function read(env, opts = {}) {
   }
   f.sessions.longest = longestSession(sessions);
   f.sessions.mostResumed = mostResumed(bySession);
-  f.sessions.maxConcurrent = maxConcurrent(concEv);
+  f.sessions.maxConcurrent = Math.max(maxConcurrent(concEv) || 0, peakThreads(threads.values()) || 0) || null;
   f.prompts = ps.toJSON(); f.slash = ps.slash;
   f.version = version;
   f.subagents = subagents; f.interrupts = interrupts; f.compactions = compactions;

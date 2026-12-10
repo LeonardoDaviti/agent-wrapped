@@ -94,6 +94,23 @@ export function maxConcurrent(events, winMs = 10 * 60e3) {
   return ev.length ? best : null;
 }
 
+/** most threads (sessions + subagents) working at the same moment. A thread works from one event to the next while the
+ *  gaps stay under `gap`; a longer silence ends that stretch. threads: iterable of timestamp arrays (ms). */
+export function peakThreads(threads, gap = 10 * 60e3) {
+  const ev = [];
+  for (const ts of threads) {
+    if (!ts || !ts.length) continue;
+    const t = [...ts].sort((a, b) => a - b); let a = t[0], b = t[0];
+    for (let i = 1; i <= t.length; i++) {
+      if (i < t.length && t[i] - b <= gap) { b = t[i]; continue; }
+      ev.push([a, 1], [Math.max(b, a + 1000), -1]); if (i < t.length) a = b = t[i];
+    }
+  }
+  ev.sort((x, y) => x[0] - y[0] || x[1] - y[1]); // ends before starts at the same instant
+  let n = 0, best = 0; for (const [, d] of ev) { n += d; if (n > best) best = n; }
+  return ev.length ? best : null;
+}
+
 /** git commands that undo work, from a shell command string */
 const UNDO = {
   revert: /\bgit\s+(?:-C\s+\S+\s+)?revert\b/,
