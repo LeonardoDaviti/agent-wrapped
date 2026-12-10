@@ -4,7 +4,7 @@ import path from 'node:path';
 import {
   eachLine, parse, readText, isDir, walk, localDate, localMonth, toMs, windowOf, basename, maxConcurrent,
   gitUndoKinds, emptyUndos, phraseCounts, emptyAssistant, addPhrases, hash, inc, tokBucket, emptyFacts, day,
-  countPromptTime, finishCoverage, longestSession, mostResumed,
+  countPromptTime, finishCoverage, longestSession, mostResumed, ZSTD,
 } from './_util.mjs';
 import { PromptStats } from './_prompts.mjs';
 import { mapFiles } from './_pool.mjs';
@@ -95,11 +95,13 @@ export async function read(env, opts = {}) {
   const w = windowOf(env, opts); const progress = opts.onProgress || (() => {});
   const f = emptyFacts(id, label); const ps = new PromptStats();
   let files = [];
-  for (const d of dirs(env)) if (await isDir(d)) { files = files.concat(await walk(d, n => n.endsWith('.jsonl'))); f.coverage.sources.push(path.relative(path.join(env.home, '.codex'), d) + '/'); }
+  for (const d of dirs(env)) if (await isDir(d)) { files = files.concat(await walk(d, n => n.endsWith('.jsonl') || n.endsWith('.jsonl.zst'))); f.coverage.sources.push(path.relative(path.join(env.home, '.codex'), d) + '/'); }
   const seen = new Set(); const sessions = new Map(); const bySession = new Map(); const concEv = [];
   const undos = emptyUndos(); const assistant = emptyAssistant(); const lines = { added: 0, removed: 0 };
   const rlKeys = new Set(); const rlDays = new Set();
   let top = 0, sub = 0, interrupts = 0, compactions = 0, subagents = 0, version = null, noMeta = 0;
+  const zst = files.filter(x => x.path.endsWith('.zst')).length;
+  if (zst && !ZSTD) { files = files.filter(x => !x.path.endsWith('.zst')); f.coverage.notes.push(`${zst} compressed sessions skipped (need Node 22.15+)`); }
   progress(`Codex: ${files.length} rollout files`);
   await mapFiles(import.meta.url, 'scanFile', files, { start: w.start, end: w.end }, r => {
     const m = r.meta; if (!m) { noMeta++; return; }

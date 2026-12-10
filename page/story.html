@@ -101,6 +101,7 @@ html.embed,html.embed body{overflow:hidden;height:100%}html.embed #report,html.e
 @keyframes vt-out{to{opacity:0;filter:blur(6px)}}@keyframes vt-in{from{opacity:0;filter:blur(6px)}}
 ::view-transition-group(skin-ring){animation-duration:.34s;animation-timing-function:cubic-bezier(.23,1,.32,1)}
 .ghl,.star{transition:opacity .15s ease}@media (hover:hover) and (pointer:fine){.ghl:hover,.star:hover{opacity:.7}}
+.ag b{display:block;width:44%;height:16%;background:radial-gradient(circle at 18% 50%,currentColor 0 30%,transparent 32%),radial-gradient(circle at 82% 50%,currentColor 0 30%,transparent 32%)}
 .tog{display:flex;align-items:center;gap:22px;font-size:32px}
 .tog i{width:96px;height:56px;border-radius:28px;background:var(--sf);position:relative;flex:none;transition:background .2s}
 .tog i::after{content:"";position:absolute;left:6px;top:6px;width:44px;height:44px;border-radius:50%;background:var(--fg);transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
@@ -274,9 +275,9 @@ if (typeof location !== 'undefined' && /[?&]embed=1/.test(location.search)) docu
 typeof addEventListener === 'function' && addEventListener('message', e => { const m = e.data; if (m && m.awSkin && window.AW && window.AW.setSkin) window.AW.setSkin(m.awSkin); });
 const SITE = 'https://leonardodaviti.github.io/agent-wrapped/', REPO = 'leonardodaviti/agent-wrapped';
 const HARNESS = { 'claude-code': 'Claude Code', codex: 'Codex', pi: 'Pi', 'mistral-vibe': 'Mistral Vibe', opencode: 'OpenCode', hermes: 'Hermes', 'gemini-cli': 'Gemini CLI', cursor: 'Cursor', copilot: 'Copilot CLI', goose: 'Goose', aider: 'Aider', cline: 'Cline' };
-const LABELS = { harness: 'Harness of the Year', model: 'Model of the Year', tokens: 'Tokens', spendings: 'Spendings', prompts: 'Prompts', sessions: 'Sessions', streak: 'Streak', marathon: 'Marathon', swarm: 'Swarm', peakHour: 'Peak hour', politeness: 'Politeness', backseat: 'Backseat driver', lines: 'Lines written', mostResumed: 'Most resumed', wordOfYear: 'Word of the Year', agentClass: 'Agent class', tier: 'Top X%', skill: 'Skill of the Year', tool: 'Tool of the Year', rateLimits: 'Limits reached', age: 'Agentic Age', twin: 'Agent Twin', youreRight: '“You’re right”', modelRace: 'Model race', caps: 'ALL CAPS', screenshots: 'Screenshots', compactions: 'Compactions', prs: 'Shipped', ctrlZ: 'Ctrl+Z Award', roast: 'Roast' };
+const LABELS = { harness: 'Harness of the Year', model: 'Model of the Year', tokens: 'Tokens', spendings: 'Spendings', prompts: 'Prompts', sessions: 'Sessions', streak: 'Streak', marathon: 'Marathon', swarm: 'Swarm', peakHour: 'Peak hour', politeness: 'Politeness', backseat: 'Backseat driver', lines: 'Lines written', mostResumed: 'Most resumed', wordOfYear: 'Word of the Year', agentClass: 'Agent class', tier: 'Top X%', skill: 'Skill of the Year', tool: 'Tool of the Year', rateLimits: 'Limits reached', atOnce: 'Agents at once', age: 'Agentic Age', twin: 'Agent Twin', youreRight: '“You’re right”', modelRace: 'Model race', caps: 'ALL CAPS', screenshots: 'Screenshots', compactions: 'Compactions', prs: 'Shipped', ctrlZ: 'Ctrl+Z Award', roast: 'Roast' };
 // order in which award values ride along in the QR link (most wanted first)
-const QR_AWARDS = ['rateLimits', 'skill', 'peakHour', 'politeness', 'backseat', 'youreRight', 'spendings', 'marathon', 'wordOfYear', 'lines', 'ctrlZ', 'prs', 'mostResumed', 'screenshots', 'caps', 'compactions', 'modelRace', 'tool'];
+const QR_AWARDS = ['rateLimits', 'atOnce', 'skill', 'peakHour', 'politeness', 'backseat', 'youreRight', 'spendings', 'marathon', 'wordOfYear', 'lines', 'ctrlZ', 'prs', 'mostResumed', 'screenshots', 'caps', 'compactions', 'modelRace', 'tool'];
 
 /** the compact subset that travels in the #d= fragment; drops optional fields until the QR fits (v20, ECC M) */
 function compact(W, maxBytes = QR.capacity(20)) {
@@ -694,6 +695,22 @@ S.projects = {
 };
 
 // manners: please vs Esc
+// agents at once: the peak number of sessions running together, drawn as that many agents popping in
+S.atonce = {
+  ok: () => num(AW('atOnce')?.value) > 1, dur: 5000,
+  html: () => {
+    const n = num(AW('atOnce').value), shown = Math.min(n, 64), cols = shown > 36 ? 8 : shown > 16 ? 6 : shown > 9 ? 4 : 3;
+    return `<div class="slide">${top()}
+      <div class="M lab in">At your busiest</div>
+      <div class="row" style="align-items:baseline;gap:30px;margin-top:24px"><div class="H fit in" style="font-size:330px;line-height:.85">${cnt(n)}</div></div>
+      <div class="H in" style="font-size:110px;margin-top:20px">agents at once.</div>
+      <div class="ag grow" style="display:grid;grid-template-columns:repeat(${cols},1fr);gap:18px;margin-top:60px;align-content:start">${Array.from({ length: shown }, (_, i) => `<i style="aspect-ratio:1;border-radius:22%;display:grid;place-items:center;background:${C(COLORS[i % 5])};color:${COLORS[i % 5] === 'bl' ? 'var(--obl)' : 'var(--ink)'}"><b></b></i>`).join('')}</div>
+      ${n > shown ? `<div class="M N in" style="font-size:28px;opacity:.6;margin-top:16px">+${N(n - shown)} more</div>` : ''}
+      ${foot()}</div>`;
+  },
+  run: el => { $$('.ag i', el).forEach((b, i) => anim(b, [{ transform: 'scale(0) rotate(-20deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], 350 + i * 28, SP.pop)); },
+};
+
 // manners: the habit the user's agent picked (default please) vs Esc. The word is the hero, the count backs it up.
 const escs = () => num(AW('backseat')?.value);
 const habitOf = () => {
@@ -798,7 +815,7 @@ S.roast = {
 };
 
 // share
-const SIZES = { story: [1080, 1920, 'Story'], x: [1200, 1600, 'X'], reddit: [1080, 1350, 'Reddit'] };
+const SIZES = { story: [1080, 1920, 'Story'], x: [1200, 1600, 'X'], reddit: [1080, 1350, 'Reddit'], square: [1080, 1080, 'Square'] };
 // the card preview on the share slide takes the picked size's shape (exports lay out at 1920 tall, width from the ratio)
 const miniLW = () => { const [w, h] = SIZES[size]; return Math.round(1920 * w / h); };
 const miniW = () => Math.round(miniLW() * .3204);
@@ -808,6 +825,25 @@ function sizeMini() {
 }
 let size = 'story';
 const swatch = k => { const s = SK[k], bg = s.bg && !/gradient/.test(s.bg) ? s.bg : s.ink || '#0b0b0b'; return `conic-gradient(${s.li || '#d6ff3d'} 0 33%,${s.pk || '#ff4fb4'} 0 66%,${bg} 0)`; };
+// Copy image (clipboard) and the system share sheet (phones, Safari, Chrome on Windows/ChromeOS): shown only where they work
+const CAN_COPY = typeof ClipboardItem === 'function' && !!navigator.clipboard?.write;
+const CAN_SHARE = typeof navigator !== 'undefined' && typeof navigator.canShare === 'function' && (() => { try { return navigator.canShare({ files: [new File([''], 'x.png', { type: 'image/png' })] }); } catch { return false; } })();
+const COPY_I = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width:52px;height:52px"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>`;
+const SHARE_I = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width:52px;height:52px"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>`;
+async function copyImage(key) {
+  try {
+    // hand the clipboard a promise so the click's user activation still covers the (async) render
+    const png = exportPNG(key).then(b => b.type === 'image/png' ? b : new Promise(r => { const i = new Image(); i.onload = () => { const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; c.getContext('2d').drawImage(i, 0, 0); c.toBlob(r, 'image/png'); }; i.src = URL.createObjectURL(b); }));
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]);
+    toast('✓ Image copied');
+  } catch (e) { console.error(e); toast('✕ Copy blocked here: use Save card'); }
+}
+async function shareImage(key) {
+  try {
+    const b = await exportPNG(key), ext = b.type === 'image/jpeg' ? 'jpg' : 'png';
+    await navigator.share({ files: [new File([b], `agent-wrapped-${W.year || ''}-${key}-${size}.${ext}`, { type: b.type })], text: CAPTION() });
+  } catch (e) { if (e?.name !== 'AbortError') { console.error(e); toast('✕ Share failed: use Save card'); } }
+}
 const DL = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg>`;
 function qrSVG(text) {
   const q = QR.encode(text), n = q.size, p = [];
@@ -838,10 +874,10 @@ S.share = {
         ${VIEWER ? `<div class="H" style="font-size:72px">${CTA()}</div><div class="M N" style="font-size:30px;line-height:1.5;overflow-wrap:anywhere;opacity:.8">${INSTALL}</div>`
         : `<button class="ctl qrbtn" data-act="qr" aria-label="QR code" style="width:100%;max-width:420px;aspect-ratio:1;border:0;border-radius:44px;background:#fff;color:#0b0b0b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;cursor:pointer;box-shadow:0 30px 90px #0005"><span style="width:180px;height:180px;display:block">${QR_ICON}</span><span class="H" style="font-size:56px">QR code</span></button><div class="M N" style="font-size:28px;opacity:.7">for your story</div>`}
       </div></div>
-    <div class="seg3 in ctl" role="group" aria-label="Size" style="margin-top:46px">${Object.entries(SIZES).map(([k, [w, h, l]]) => `<button data-size="${k}" aria-pressed="${k === size}">${l} <span style="opacity:.55">${w}×${h}</span></button>`).join('')}</div>
+    <div class="seg3 in ctl" role="group" aria-label="Size" style="margin-top:46px">${Object.entries(SIZES).map(([k, [w, h, l]]) => `<button data-size="${k}" aria-pressed="${k === size}" title="${w}×${h}">${l}</button>`).join('')}</div>
     <div class="row in" style="margin-top:22px;gap:22px">
       <button class="btn ctl" data-act="save-all" style="flex:1;background:var(--li);color:var(--ink)">${DL}<span class="H" style="font-size:48px">Save all</span></button>
-      <button class="btn ctl" data-act="save-card" style="flex:1;background:var(--sf)">${DL}<span class="H" style="font-size:48px">Save card</span></button></div>
+      <button class="btn ctl" data-act="save-card" style="flex:1;background:var(--sf)">${DL}<span class="H" style="font-size:48px">Save card</span></button>${CAN_COPY ? `<button class="btn ctl" data-act="copy-card" aria-label="Copy image" title="Copy image" style="flex:none;width:120px;background:var(--sf)">${COPY_I}</button>` : ''}${CAN_SHARE ? `<button class="btn ctl" data-act="share-card" aria-label="Share" title="Share" style="flex:none;width:120px;background:var(--sf)">${SHARE_I}</button>` : ''}</div>
     <div class="row in" style="margin-top:34px;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
       <button class="tog ctl M N" data-act="hide" aria-pressed="${hideProjects}"><i></i>Hide projects</button>
       <div class="row ctl" style="gap:22px"><a class="M N ctl star" href="${REPO_URL}" target="_blank" rel="noopener" style="font-size:32px;padding:14px 4px;border-bottom:3px solid currentColor;color:inherit;text-decoration:none">★ Star</a><button class="M N ctl" data-act="wall" style="font-size:32px;padding:14px 4px;border-bottom:3px solid currentColor">Wall</button></div></div>
@@ -931,7 +967,7 @@ let list = [], cur = 0, prog = null, LW = 1080, LH = 1920;
 const why = new Set();
 const paused = () => why.size > 0;
 const durOf = d => typeof d.dur === 'function' ? d.dur() : d.dur;
-const ORDER = ['tokens', 'quiz', 'race', 'harness', 'day', 'top5', 'projects', 'manners', 'right', 'age', 'spend', 'roast', 'bento', 'share'];
+const ORDER = ['tokens', 'quiz', 'race', 'harness', 'atonce', 'day', 'top5', 'projects', 'manners', 'right', 'age', 'spend', 'roast', 'bento', 'share'];
 function build() {
   list = ORDER.filter(key => { try { return S[key].ok(); } catch (e) { return false; } }).map(key => ({ key, ...S[key] }));
   segEl.innerHTML = list.map(() => '<b><i></i></b>').join('');
@@ -1053,6 +1089,8 @@ document.addEventListener('click', e => {
   else if (a === 'close-wall') closeWall();
   else if (a === 'save-wall') save(overlay, null, overlay === 'qr' ? 'story' : size);
   else if (a === 'save-card') save('bento');
+  else if (a === 'copy-card') copyImage('bento');
+  else if (a === 'share-card') shareImage('bento');
   else if (a === 'save-all') saveAll();
   else if (a === 'report') $('#report').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
   else if (a === 'hide') { hideProjects = !hideProjects; $$('[data-act=hide]').forEach(x => x.setAttribute('aria-pressed', hideProjects)); renderReport(); const m = $('.slide.live .mini', view); if (m) { m.innerHTML = miniCard() || wallHTML({ mini: 1 }); fit(m); } }

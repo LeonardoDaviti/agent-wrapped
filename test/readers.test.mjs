@@ -162,3 +162,16 @@ test('golden: readers on the real home match local/golden/owner-2026.json within
   assert.deepEqual(fails, []);
   assert.ok(secs < 60, `readers took ${secs} s (budget 60 s)`);
 });
+
+test('codex: zstd-compressed rollouts (.jsonl.zst) read the same as plain ones', { skip: typeof (await import('node:zlib')).default.zstdCompressSync !== 'function' && 'needs Node 22.15+' }, async () => {
+  const zlib = (await import('node:zlib')).default;
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'aw-zst-'));
+  fs.cpSync(fx('codex'), home, { recursive: true });
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+  let n = 0;
+  for (const p of walk(path.join(home, '.codex'))) if (/rollout-.*\.jsonl$/.test(p)) { fs.writeFileSync(p + '.zst', zlib.zstdCompressSync(fs.readFileSync(p))); fs.rmSync(p); n++; }
+  assert.ok(n > 0);
+  const plain = await read(codex, 'codex'), zst = await codex.read(env(home), { year: 2026 });
+  assert.equal(zst.prompts.count, plain.prompts.count); assert.equal(tokens(zst), tokens(plain)); assert.deepEqual(zst.tools, plain.tools);
+  fs.rmSync(home, { recursive: true, force: true });
+});

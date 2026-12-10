@@ -5,11 +5,20 @@ import fsp from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import readline from 'node:readline';
+import zlib from 'node:zlib';
+
+/** can this Node read .zst files? */
+export const ZSTD = typeof zlib.createZstdDecompress === 'function';
 
 /** call fn(line) for every line of a file, streamed (never loads the whole file) */
 export async function eachLine(file, fn) {
   let stream;
-  try { stream = fs.createReadStream(file, { encoding: 'utf8', highWaterMark: 1 << 20 }); } catch { return false; }
+  try {
+    stream = fs.createReadStream(file, { highWaterMark: 1 << 20 });
+    // Codex can store old rollouts zstd-compressed (rollout-*.jsonl.zst); Node ≥ 22.15 decompresses them natively
+    if (file.endsWith('.zst')) { if (!ZSTD) return false; stream = stream.pipe(zlib.createZstdDecompress()); }
+    stream.setEncoding('utf8');
+  } catch { return false; }
   const rl = readline.createInterface({ input: stream, crlfDelay: Infinity });
   try {
     for await (const line of rl) if (line) fn(line);
