@@ -734,7 +734,7 @@ S.board = {
         <span class="lbu">@${esc(p.github)}${p.you ? '<em>you</em>' : ''}</span><span class="lbt">🏆 ${BIG(p.tokens)}</span></div>`;
     };
     return `<div class="slide">${top()}
-      <div class="M lab in">${b ? `${N(b.total)} players · trophies = tokens` : 'Trophies = tokens'}</div>
+      <div class="M lab in">${b ? `${N(b.total)} player${b.total === 1 ? "" : "s"} · trophies = tokens` : 'Trophies = tokens'}</div>
       <div class="H in" style="font-size:150px;margin-top:24px">${b ? `You'd be<br><span style="color:var(--lit,var(--li))">#${N(at + 1)}</span>` : 'The<br>leaderboard'}</div>
       <div class="col grow" style="gap:16px;margin-top:56px;justify-content:center">${rows.map(i => i === null ? '<div class="lbgap in">⋯</div>' : row(i)).join('')}</div>
       <a class="btn ctl in" href="${joinURL()}" target="_blank" rel="noopener" style="margin-top:36px;background:var(--li);color:var(--ink);text-decoration:none;justify-content:center">${b?.joined ? 'Update your entry' : 'Join the leaderboard'} →</a>
