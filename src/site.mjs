@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { render } from './render.mjs';
+import { leaderboardHTML } from './leaderboard-page.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = path.join(ROOT, 'site');
@@ -61,7 +62,11 @@ To make a user's wrapped: run \`npx -y wrapped-agents\`. Run from inside an agen
 - [Privacy](${BASE}privacy.html)
 `);
 fs.writeFileSync(path.join(SITE, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
-const urls = ['', ...HARNESS.map(h => `${h[0]}-wrapped.html`), 'privacy.html'];
+const urls = ['', 'leaderboard.html', ...HARNESS.map(h => `${h[0]}-wrapped.html`), 'privacy.html'];
 fs.writeFileSync(path.join(SITE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${BASE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+// leaderboard: the page (static HTML) + the board as JSON for the CLI's private "where you'd land" card
+const board = JSON.parse(fs.readFileSync(process.env.AW_BOARD || path.join(ROOT, 'leaderboard', 'players.json'), 'utf8'));
+fs.writeFileSync(path.join(SITE, 'leaderboard.html'), leaderboardHTML(board, { base: BASE }));
+fs.writeFileSync(path.join(SITE, 'leaderboard.json'), JSON.stringify({ year: board.year, players: board.players.map(({ wrap, ...p }) => p) }));
 fs.writeFileSync(path.join(SITE, '.nojekyll'), '');
 console.log('site built:', fs.readdirSync(SITE).join(' '));

@@ -1,0 +1,24 @@
+name: Join the leaderboard
+description: Put your Agent Wrapped on the public leaderboard (or update / remove it)
+title: "Leaderboard: join"
+labels: [leaderboard]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Press **Submit new issue** and a bot adds you within a minute. Your GitHub username is your name on the board.
+        **What goes public:** your username, totals (tokens, prompts, days, streak), top harnesses and models, and your agent's lines. Never prompts, code or project names.
+        To update, open this again with your new wrap. To leave, tick "Remove me".
+  - type: textarea
+    id: wrap
+    attributes:
+      label: Your wrap
+      description: Filled in by the Join button on your wrap. Don't edit it.
+    validations:
+      required: false
+  - type: checkboxes
+    id: remove
+    attributes:
+      label: Leave
+      options:
+        - label: Remove me from the leaderboard

@@ -13,3 +13,5 @@ site/llms.txt
 site/robots.txt
 site/sitemap.xml
 site/.nojekyll
+site/leaderboard.html
+site/leaderboard.json

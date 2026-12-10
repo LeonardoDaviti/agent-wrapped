@@ -1,0 +1,86 @@
+// The public leaderboard page (site/leaderboard.html), built from leaderboard/players.json at deploy time: static HTML, no fetch.
+// Our look (the landing's faces and HUD), one scrolling list; every row wears its player's main harness theme. Trophies = tokens.
+import fs from 'node:fs';
+import path from 'node:path';
+import { logos } from './render.mjs';
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const big = n => n >= 1e12 ? (n / 1e12).toFixed(2) + 'T' : n >= 1e9 ? (n / 1e9).toFixed(1) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : Math.round(n).toLocaleString('en-US');
+const NAMES = { 'claude-code': 'Claude Code', codex: 'Codex', cursor: 'Cursor', 'gemini-cli': 'Gemini CLI', 'qwen-code': 'Qwen Code', opencode: 'OpenCode', pi: 'Pi', 'mistral-vibe': 'Mistral Vibe' };
+// row themes = the landing's harness palettes (site/index.html), so a row reads as "that harness" at a glance
+const THEME = `
+.r{--bg:#141413;--fg:#f3f0e8;--dim:#8f8c84;--acc:#d77757;--sf:#232220;--line:#f3f0e81f;--fd:'Commit Mono',ui-monospace,monospace;--fwt:700;--fs:normal;--fl:-.04em;--tt:none}
+.r.codex{--bg:radial-gradient(80% 140% at 10% 0%,#dbdffe,transparent),radial-gradient(70% 160% at 95% 80%,#a4cdfb,transparent),#eef0ff;--fg:#0b0b0b;--dim:#474b66;--acc:#3b5bfd;--sf:#ffffffb3;--line:#0b0b0b1f;--fd:'Mona Sans',system-ui,sans-serif;--fl:-.04em}
+.r.pi{--bg:linear-gradient(#ffffff08 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/22px 22px,#0d1116;--fg:#ebe7e4;--dim:#9fa4ab;--acc:#6a9fcc;--sf:#18202b;--fd:'Source Serif 4',Georgia,serif;--fwt:600;--fs:italic;--fl:-.02em}
+.r.mistral-vibe{--bg:linear-gradient(90deg,#ffaf01 0 20%,#ff8204 0 40%,#fa500f 0 60%,#e51300 0 80%,#c4001d 0) top/100% 5px no-repeat,#1d1d2a;--fg:#f5f4ef;--dim:#a9a8b8;--acc:#ff8204;--sf:#2c2c3c;--fd:'Mona Sans',system-ui,sans-serif;--fwt:900;--tt:uppercase;--fl:-.03em}
+.r.opencode{--bg:#0a0a0a;--fg:#eee;--dim:#8a8a8a;--acc:#fab283;--sf:#1e1e1e}
+.r.cursor{--bg:radial-gradient(70% 120% at 85% 20%,#ffffff12,transparent),#0a0a0a;--fg:#ededed;--dim:#8f8f8f;--acc:#ededed;--sf:#1c1c1c;--fd:'Mona Sans',system-ui,sans-serif}
+.r.gemini-cli,.r.qwen-code{--bg:radial-gradient(60% 140% at 8% 0%,#4285f43a,transparent),radial-gradient(50% 140% at 96% 40%,#9b72cb36,transparent),#131314;--fg:#e3e3e3;--dim:#9aa0a6;--acc:#8ab4f8;--sf:#1e1f20;--fd:'Mona Sans',system-ui,sans-serif}`;
+
+export function leaderboardHTML(board, { base = '' } = {}) {
+  const L = logos(), players = board.players || [];
+  const row = (p, i) => {
+    const h = NAMES[p.harness] ? p.harness : 'claude-code', logo = L[h] || '';
+    return `<a class="r ${h}${i < 3 ? ' top' : ''}" id="${esc(p.github.toLowerCase())}" href="w.html#d=${esc(p.wrap)}" style="--i:${Math.min(i, 20)}">
+  <span class="n">${i + 1}</span>
+  <img class="av" src="https://github.com/${encodeURIComponent(p.github)}.png?size=96" alt="" loading="lazy" width="48" height="48">
+  <span class="who"><b>@${esc(p.github)}</b><small>${esc(p.cls || '')}${p.cls ? ' · ' : ''}${esc(NAMES[h])}</small></span>
+  <span class="lg" title="${esc(NAMES[h])}">${logo}</span>
+  <span class="tr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3h3a1 1 0 0 1 1 1v1a5 5 0 0 1-4.3 4.95A5 5 0 0 1 13 16.9V19h3v2H8v-2h3v-2.1a5 5 0 0 1-3.7-3.95A5 5 0 0 1 3 8V7a1 1 0 0 1 1-1h3zM5 8a3 3 0 0 0 2 2.83V8zm14 0h-2v2.83A3 3 0 0 0 19 8"/></svg>${big(p.tokens)}</span>
+</a>`;
+  };
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leaderboard ${board.year} · Agent Wrapped</title>
+<meta name="description" content="The Agent Wrapped leaderboard: who burned the most tokens with AI coding agents in ${board.year}. Trophies = tokens.">
+<link rel="canonical" href="${base}leaderboard.html"><meta property="og:image" content="${base}og.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#141413"><link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:'Mona Sans';src:url(fonts/mona-sans-900-normal.woff2) format('woff2');font-weight:900;font-display:swap}
+@font-face{font-family:'Mona Sans';src:url(fonts/mona-sans-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Commit Mono';src:url(fonts/commit-mono-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Commit Mono';src:url(fonts/commit-mono-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Source Serif 4';src:url(fonts/source-serif-4-600-italic.woff2) format('woff2');font-weight:600;font-style:italic;font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:#141413;color:#f3f0e8;font:16px/1.4 'Mona Sans',Inter,system-ui,sans-serif;display:flex;flex-direction:column}
+.hud{font:700 12px/1 'Commit Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+header{flex:none;width:100%;max-width:760px;margin:0 auto;padding:28px 20px 18px}
+header nav{display:flex;justify-content:space-between;align-items:center}header a{color:inherit;text-decoration:none}
+header nav a.hud{display:inline-flex;gap:10px;align-items:center}header nav a.hud:first-child::before{content:'';width:12px;height:12px;background:#d77757}
+h1{font:900 clamp(44px,9vw,84px)/.9 'Mona Sans',sans-serif;letter-spacing:-.05em;margin:34px 0 10px}
+.sub{display:flex;gap:16px;flex-wrap:wrap;align-items:center;color:#8f8c84}
+.join{margin-left:auto;display:inline-flex;align-items:center;gap:10px;background:#d77757;color:#141413;border:0;border-radius:11px;padding:11px 14px;font:700 14px/1 'Mona Sans',sans-serif;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.join:active{transform:scale(.97)}
+main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-padding-top:12px;-webkit-mask:linear-gradient(transparent,#000 14px,#000 calc(100% - 24px),transparent)}
+.list{max-width:760px;margin:0 auto;padding:12px 20px 40px;display:flex;flex-direction:column;gap:10px}
+${THEME}
+.r{position:relative;display:grid;grid-template-columns:52px 48px 1fr auto auto;gap:14px;align-items:center;padding:14px 18px;border-radius:18px;background:var(--bg);color:var(--fg);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line);
+  animation:in .5s cubic-bezier(.23,1,.32,1) both;animation-delay:calc(var(--i) * 30ms);transition:transform .2s cubic-bezier(.23,1,.32,1)}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+@media (hover:hover) and (pointer:fine){.r:hover{transform:translateY(-2px)}}
+.r:active{transform:scale(.99)}
+.n{font:var(--fwt) 30px/1 var(--fd);font-style:var(--fs);letter-spacing:var(--fl);color:var(--dim);text-align:center;font-variant-numeric:tabular-nums}
+.top .n{color:var(--acc);font-size:38px}
+.av{width:48px;height:48px;border-radius:14px;background:var(--sf);object-fit:cover}
+.top .av{box-shadow:0 0 0 2px var(--acc)}
+.who{min-width:0;display:flex;flex-direction:column;gap:4px}
+.who b{font:var(--fwt) 21px/1.1 var(--fd);font-style:var(--fs);letter-spacing:var(--fl);text-transform:var(--tt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who small{font:400 12px/1.2 'Commit Mono',monospace;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg{width:34px;height:34px;border-radius:10px;background:var(--sf);display:grid;place-items:center}.lg svg{width:22px;height:22px}
+.tr{display:inline-flex;align-items:center;gap:8px;font:var(--fwt) 24px/1 var(--fd);font-style:var(--fs);letter-spacing:var(--fl);font-variant-numeric:tabular-nums;min-width:110px;justify-content:flex-end}
+.tr svg{width:20px;height:20px;fill:var(--acc);flex:none}
+.r:target{box-shadow:inset 0 0 0 2px var(--acc),0 0 0 4px #f3f0e822}
+.empty{text-align:center;color:#8f8c84;padding:60px 0}
+footer{flex:none;text-align:center;padding:14px;color:#8f8c84}footer a{color:inherit}
+@media (max-width:560px){.r{grid-template-columns:30px 40px 1fr auto auto;gap:10px;padding:12px 12px}.lg{width:28px;height:28px;border-radius:8px}.lg svg{width:18px;height:18px}.who small{display:none}.sub .join{margin-left:0}.av{width:40px;height:40px}.n{font-size:22px}.top .n{font-size:28px}.who b{font-size:17px}.tr{font-size:19px;min-width:0}}
+@media (prefers-reduced-motion:reduce){.r{animation:none;transition:none}}
+</style></head><body>
+<header><nav><a class="hud" href="./">Agent Wrapped</a><a class="hud" href="https://github.com/LeonardoDaviti/agent-wrapped">GitHub</a></nav>
+<h1>Leaderboard ${board.year}</h1>
+<div class="sub hud"><span>${players.length} player${players.length === 1 ? '' : 's'}</span><span>trophies = tokens</span><button class="join" id="join">Get on the board</button></div></header>
+<main><div class="list">${players.length ? players.map(row).join('') : '<div class="empty hud">No one yet. Be the first.</div>'}</div></main>
+<footer class="hud">Open your wrap · last slide · Join the leaderboard</footer>
+<script>
+const j=document.getElementById('join'),t='wrap my ${board.year} with npx wrapped-agents';
+j.onclick=async()=>{try{await navigator.clipboard.writeText(t);j.textContent='Copied: paste it into your agent'}catch{j.textContent=t}};
+const h=location.hash.slice(1).toLowerCase(),el=h&&document.getElementById(h);if(el)el.scrollIntoView({block:'center'});
+</script></body></html>`;
+}

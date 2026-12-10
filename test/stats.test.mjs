@@ -359,3 +359,21 @@ test('habits: please leads by default, every habit has a word and a count', () =
   assert.equal(w.habit, 'oneWord'); // no please → the biggest count leads
   assert.equal(w.habits.find(h => h.id === 'oneWord').word, '“continue”');
 });
+
+test('leaderboard bot: issue form → entry; identity = issue author; sanity checks; update and leave', async () => {
+  const { apply, parseBody } = await import('../scripts/leaderboard.mjs');
+  const now = new Date('2026-12-10T12:00:00Z');
+  const pay = o => Buffer.from(JSON.stringify({ v: 1, y: 2026, h: 'someone-else', s: 'codex', t: [5000, 300, 200, 30, 74433, 97, 4000], H: [['claude-code', 76], ['pi', 20]], T: ['Top 1%', 'Tokenmaxxer'], ...o })).toString('base64url');
+  const body = (w, rm = false) => `### Your wrap\n\n${w}\n\n### Leave\n\n- [${rm ? 'x' : ' '}] Remove me from the leaderboard`;
+  assert.equal(parseBody(body(pay())).wrap, pay());
+  let b = { year: 2026, players: [] };
+  let r = apply(b, { user: { login: 'LeonardoDaviti' }, body: body(pay()) }, now);
+  assert.equal(r.verdict.action, 'joined'); assert.equal(r.board.players[0].github, 'LeonardoDaviti'); // author, not the payload's handle
+  assert.equal(r.board.players[0].tokens, 74433e6); assert.equal(r.board.players[0].harness, 'claude-code');
+  r = apply(r.board, { user: { login: 'leonardodaviti' }, body: body(pay({ t: [1, 1, 200, 1, 80000, 0, 0] })) }, now);
+  assert.equal(r.verdict.action, 'updated'); assert.equal(r.board.players.length, 1);
+  assert.throws(() => apply(r.board, { user: { login: 'x' }, body: body(pay({ t: [1, 1, 1, 1, 6e6, 0, 0] })) }, now), /not believable/);
+  assert.throws(() => apply(r.board, { user: { login: 'x' }, body: body('') }, now), /No wrap/);
+  r = apply(r.board, { user: { login: 'LeonardoDaviti' }, body: body('', true) }, now);
+  assert.equal(r.verdict.action, 'removed'); assert.equal(r.board.players.length, 0);
+});

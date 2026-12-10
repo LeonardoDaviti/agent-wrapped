@@ -27,6 +27,7 @@ usage: npx wrapped-agents [options]
   --roast "<line>"     your agent's roast (≤ 12 words, numbers from this wrap)
   --quip "<line>"     your agent's funny line for the tokens slide (numbers from compare.options)
   --day "<line>"       your agent's guess at what happened on your busiest day
+  --offline            don't download the public leaderboard (the private "where you'd land" card shows only you)
   --habit <id>         which habit leads the manners slide (one of habits[].id in the json)
   --roast-by <name>    who wrote it, e.g. "Claude Code" (shown under the roast)
   --no-roast           no roast slide
@@ -50,6 +51,7 @@ function args(argv) {
     else if (k === '--no-roast') a.roast = '';
     else if (k === '--roast-by') a.roastBy = v();
     else if (k === '--habit') a.habit = v();
+    else if (k === '--offline') a.offline = true;
     else if (k === '--quip') a.quip = v();
     else if (k === '--day') a.day = v();
     else if (k === '--show-projects') a.showProjects = true;
@@ -138,6 +140,8 @@ async function main() {
   fs.writeFileSync(json, JSON.stringify(wrapped, null, 1));
   if (a.json) { console.log(json); return; }
 
+  // the public leaderboard, downloaded once (nothing about you is sent) → the private "where you'd land" card
+  if (!a.json && !a.offline && !process.env.AW_OFFLINE) wrapped.board = await fetchBoard(wrapped);
   const page = render(wrapped, { outDir: a.out });
   console.log(page);
   // pasted into an agent ("wrap my 2026 with npx wrapped-agents") and no lines yet: the agent writes them, then opens the wrap
@@ -146,6 +150,16 @@ async function main() {
   if (a.open && !openFile(page)) log('Open this file in your browser:', page);
 }
 
+async function fetchBoard(w) {
+  try {
+    const r = await fetch('https://leonardodaviti.github.io/agent-wrapped/leaderboard.json', { signal: AbortSignal.timeout(3000) });
+    if (!r.ok) return null;
+    const b = await r.json(), me = String(w.handle?.github || '').toLowerCase();
+    const players = (b.players || []).filter(p => p && p.github && p.tokens > 0).map(p => ({ github: p.github, tokens: p.tokens, harness: p.harness || null }));
+    const others = players.filter(p => p.github.toLowerCase() !== me), you = w.totals?.tokens || 0;
+    return { year: b.year, joined: players.length !== others.length, rank: others.filter(p => p.tokens > you).length + 1, total: others.length + 1, players: others.slice(0, 200) };
+  } catch { return null; }
+}
 const NAMES = { 'claude-code': 'Claude Code', codex: 'Codex', cursor: 'Cursor', 'gemini-cli': 'Gemini CLI', 'qwen-code': 'Qwen Code', opencode: 'OpenCode', pi: 'Pi', 'mistral-vibe': 'Mistral Vibe' };
 // the brief the user's own agent gets: it writes the funny lines from the user's real numbers (we ship no jokes)
 const agentNote = (json, who) => `
