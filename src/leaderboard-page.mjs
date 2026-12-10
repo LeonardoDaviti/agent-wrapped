@@ -45,11 +45,11 @@ body{background:#141413;color:#f3f0e8;font:16px/1.4 'Mona Sans',Inter,system-ui,
 .hud{font:700 12px/1 'Commit Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
 header{flex:none;width:100%;max-width:760px;margin:0 auto;padding:28px 20px 18px}
 header nav{display:flex;justify-content:space-between;align-items:center}header a{color:inherit;text-decoration:none}
-header nav a.hud{display:inline-flex;gap:10px;align-items:center}header nav a.hud:first-child::before{content:'';width:12px;height:12px;background:#d77757}
+header nav a.hud{display:inline-flex;gap:10px;align-items:center}header nav svg{width:16px;height:16px}header nav .brand img{border-radius:6px;display:block}
 h1{font:900 clamp(44px,9vw,84px)/.9 'Mona Sans',sans-serif;letter-spacing:-.05em;margin:34px 0 10px}
 .sub{display:flex;gap:16px;flex-wrap:wrap;align-items:center;color:#8f8c84}
 .join{margin-left:auto;display:inline-flex;align-items:center;gap:10px;background:#d77757;color:#141413;border:0;border-radius:11px;padding:11px 14px;font:700 14px/1 'Mona Sans',sans-serif;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}
-.join:active{transform:scale(.97)}
+.join:active{transform:scale(.97)}.join svg{width:15px;height:15px}.join.alt{background:#232220;color:#f3f0e8;box-shadow:inset 0 0 0 1px #f3f0e81f}.acts{margin-left:auto;display:inline-flex;gap:8px}.acts .join{margin-left:0}
 main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-padding-top:12px;-webkit-mask:linear-gradient(transparent,#000 14px,#000 calc(100% - 24px),transparent)}
 .list{max-width:760px;margin:0 auto;padding:12px 20px 40px;display:flex;flex-direction:column;gap:10px}
 ${THEME}
@@ -71,17 +71,22 @@ ${THEME}
 .r:target{box-shadow:inset 0 0 0 2px var(--acc),0 0 0 4px #f3f0e822}
 .empty{text-align:center;color:#8f8c84;padding:60px 0}
 footer{flex:none;text-align:center;padding:14px;color:#8f8c84}footer a{color:inherit}
-@media (max-width:560px){.r{grid-template-columns:30px 40px 1fr auto auto;gap:10px;padding:12px 12px}.lg{width:28px;height:28px;border-radius:8px}.lg svg{width:18px;height:18px}.who small{display:none}.sub .join{margin-left:0}.av{width:40px;height:40px}.n{font-size:22px}.top .n{font-size:28px}.who b{font-size:17px}.tr{font-size:19px;min-width:0}}
+@media (max-width:560px){.sub .acts{margin-left:0;width:100%}.acts .join{flex:1;justify-content:center}.r{grid-template-columns:30px 40px 1fr auto auto;gap:10px;padding:12px 12px}.lg{width:28px;height:28px;border-radius:8px}.lg svg{width:18px;height:18px}.who small{display:none}.sub .join{margin-left:0}.av{width:40px;height:40px}.n{font-size:22px}.top .n{font-size:28px}.who b{font-size:17px}.tr{font-size:19px;min-width:0}}
 @media (prefers-reduced-motion:reduce){.r{animation:none;transition:none}}
 </style></head><body>
-<header><nav><a class="hud" href="./">Agent Wrapped</a><a class="hud" href="https://github.com/LeonardoDaviti/agent-wrapped">GitHub</a></nav>
+<header><nav><a class="hud brand" href="./"><img src="icon.png" alt="" width="22" height="22">Agent Wrapped</a><a class="hud" href="https://github.com/LeonardoDaviti/agent-wrapped"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>GitHub</a></nav>
 <h1>Leaderboard ${board.year}</h1>
-<div class="sub hud"><span>${players.length} player${players.length === 1 ? '' : 's'}</span><span>trophies = tokens</span><button class="join" id="join">Get on the board</button></div></header>
+<div class="sub hud"><span>${players.length} player${players.length === 1 ? '' : 's'}</span><span>trophies = tokens</span><span class="acts"><button class="join alt" id="share"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share</button><button class="join" id="join">Get on the board</button></span></div></header>
 <main><div class="list">${players.length ? players.map(row).join('') : '<div class="empty hud">No one yet. Be the first.</div>'}</div></main>
 <footer class="hud">Open your wrap · last slide · Join the leaderboard</footer>
 <script>
-const j=document.getElementById('join'),t='wrap my ${board.year} with npx wrapped-agents';
+const j=document.getElementById('join'),t='wrap my ${board.year} with npx wrapped-agents and add me on the leaderboard';
 j.onclick=async()=>{try{await navigator.clipboard.writeText(t);j.textContent='Copied: paste it into your agent'}catch{j.textContent=t}};
 const h=location.hash.slice(1).toLowerCase(),el=h&&document.getElementById(h);if(el)el.scrollIntoView({block:'center'});
+const sb=document.getElementById('share');
+sb.onclick=async()=>{const me=el&&el.querySelector('.who b'),rank=el&&el.querySelector('.n'),url=location.href.split('?')[0];
+ const text=me?me.textContent+' is #'+rank.textContent+' on the Agent Wrapped leaderboard 🏆 Trophies = tokens.':'Who burned the most tokens with AI agents this year? 🏆 The Agent Wrapped leaderboard.';
+ try{if(navigator.share){await navigator.share({title:'Agent Wrapped leaderboard',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(text+' '+url);sb.lastChild.textContent='Link copied'}catch{sb.lastChild.textContent=url}};
 </script></body></html>`;
 }

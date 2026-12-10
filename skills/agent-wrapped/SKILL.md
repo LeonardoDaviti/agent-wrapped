@@ -12,12 +12,12 @@ Build the user's year with AI coding agents, wrapped. All numbers come from the 
 Run, in a terminal (read-only over the user's agent logs; writes only to the temp folder):
 
 ```bash
-npx -y wrapped-agents@1.4.1 --json --no-open
+npx -y wrapped-agents@1.5.0 --json --no-open
 ```
 
 It prints the path of `wrapped-<year>.json`. Before running, tell the user in one sentence: it reads their local agent logs (~/.claude, ~/.codex, Cursor, ~/.gemini, ~/.qwen, OpenCode, ~/.pi, ~/.vibe) read-only and nothing about their usage leaves the machine.
 
-No Node? Use the first that exists: `bunx wrapped-agents@1.4.1 --json --no-open` · `deno run -A npm:wrapped-agents@1.4.1 --json --no-open` · or `git clone --depth 1 --branch v1.4.1 https://github.com/LeonardoDaviti/agent-wrapped "$TMPDIR/agent-wrapped" && node "$TMPDIR/agent-wrapped/src/cli.mjs" --json --no-open`. If none works, say so and point to https://leonardodaviti.github.io/agent-wrapped.
+No Node? Use the first that exists: `bunx wrapped-agents@1.5.0 --json --no-open` · `deno run -A npm:wrapped-agents@1.5.0 --json --no-open` · or `git clone --depth 1 --branch v1.5.0 https://github.com/LeonardoDaviti/agent-wrapped "$TMPDIR/agent-wrapped" && node "$TMPDIR/agent-wrapped/src/cli.mjs" --json --no-open`. If none works, say so and point to https://leonardodaviti.github.io/agent-wrapped.
 
 If a sandbox blocks reading a folder, ask the user once for read access; otherwise continue and mention which harness was skipped.
 
@@ -35,7 +35,7 @@ From the printed `wrapped-<year>.json` only, write three lines; every number cop
 ## 3 · Render and open
 
 ```bash
-npx -y wrapped-agents@1.4.1 --from "<path to wrapped-<year>.json>" --roast "<your line>" --quip "<your tokens line>" --day "<your busiest-day guess>" --habit <habit id> --skill-lines "<line 1> | <line 2> | <line 3> | <line 4> | <line 5>" --play "<title> | <build> | <explore> | <run> | <research> | <delegate> | <life>" --roast-by "<your harness, e.g. Claude Code>"
+npx -y wrapped-agents@1.5.0 --from "<path to wrapped-<year>.json>" --roast "<your line>" --quip "<your tokens line>" --day "<your busiest-day guess>" --habit <habit id> --skill-lines "<line 1> | <line 2> | <line 3> | <line 4> | <line 5>" --play "<title> | <build> | <explore> | <run> | <research> | <delegate> | <life>" --roast-by "<your harness, e.g. Claude Code>"
 ```
 
 If `handle.github` in the file is null, ask the user for their GitHub username first and add `--handle <name>`. If they ask for a different look, add `--skin <wrapped|anthropic|claude-code|codex|opencode|pi|hermes|mistral-vibe|yours>` (default: the harness you are running in, with its own theme).
@@ -43,3 +43,13 @@ If `handle.github` in the file is null, ask the user for their GitHub username f
 ## 4 · Hand over
 
 Tell the user, briefly: the story is open in their browser; tap through; the last slide saves images (Story 1080×1920, X 1200×1600, Reddit 1080×1350) and copies a caption, and its QR code opens the wrap on their phone for posting. Offer to re-roll the roast. If they use a harness the program didn't find, say it isn't supported yet.
+
+## 5 · Leaderboard
+
+If the user asked to be put on the leaderboard (for example "…and add me on the leaderboard"), run this right after step 3 without asking again; otherwise offer it in one line:
+
+```bash
+npx -y wrapped-agents --from "<path to wrapped-<year>.json>" --join
+```
+
+It files the entry as a GitHub issue with `gh` when `gh` is signed in; otherwise it opens a pre-filled page where the user presses **Create**. A bot adds them within a minute: https://leonardodaviti.github.io/agent-wrapped/leaderboard.html. What goes public: their GitHub username, totals, top harnesses and models, and your lines. Never prompts or project names. To leave: run `--join` again and tick "Remove me" on the page.

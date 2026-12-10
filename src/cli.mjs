@@ -208,6 +208,7 @@ Read ${json}. Write three lines from its numbers only, every number copied exact
 Then run (it opens the browser):
   npx -y wrapped-agents --from "${json}" --roast "<1>" --quip "<2>" --day "<3>" --habit <4> --skill-lines "<5a> | <5b> | <5c> | <5d> | <5e>" --play "<6 title> | <build> | <explore> | <run> | <research> | <delegate> | <life>" --roast-by "${who}"
 Then tell the user, in one line, to tap through; the last slide saves images and has a QR for their phone.
-Offer the public leaderboard: if they say yes, run  npx -y wrapped-agents --from "${json}" --join  (it files the entry with gh, or opens a pre-filled page they confirm with one click).`;
+LEADERBOARD: if the user asked for it (e.g. "…and add me on the leaderboard"), run  npx -y wrapped-agents --from "${json}" --join  right after, without asking again;
+otherwise offer it in one line. --join files the entry with gh, or opens a pre-filled page they confirm with one click.`;
 
 main().catch(e => { log('agent-wrapped failed:', e.stack || e.message); process.exit(1); });
