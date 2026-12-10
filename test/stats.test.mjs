@@ -410,3 +410,14 @@ test('--join payload = the page share payload; issue body parses back in the lea
   assert.ok(e.tokens > 0); assert.equal(e.github, 'LeonardoDaviti');
   assert.ok(issueURL(w, p).includes('&wrap=' + p));
 });
+
+test('leaderboard moderation: remove a player, ban blocks re-joining', async () => {
+  const { removePlayer, apply } = await import('../scripts/leaderboard.mjs');
+  const pay = Buffer.from(JSON.stringify({ v: 1, y: 2026, t: [1, 1, 10, 1, 5000, 0, 0], H: [['codex', 100]] })).toString('base64url');
+  const body = `### Your wrap\n\n${pay}\n\n### Leave\n\n- [ ] Remove me from the leaderboard`;
+  const board = { year: 2026, players: [{ github: 'Cheater', tokens: 9e12 }, { github: 'ok', tokens: 1e9 }] };
+  const r = removePlayer(board, '@cheater', { ban: true, banned: [] });
+  assert.equal(r.removed, 1); assert.deepEqual(r.banned, ['cheater']); assert.deepEqual(r.board.players.map(p => p.github), ['ok']);
+  const again = apply(r.board, { user: { login: 'Cheater' }, body }, new Date('2026-12-10'), r.banned);
+  assert.equal(again.verdict.ok, false); assert.equal(again.board.players.length, 1);
+});

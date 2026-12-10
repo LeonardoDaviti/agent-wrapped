@@ -1,0 +1,27 @@
+name: leaderboard-admin
+# Owner moderation: Actions → leaderboard-admin → Run workflow → username (+ ban to stop them re-joining).
+on:
+  workflow_dispatch:
+    inputs:
+      username: { description: 'GitHub username to remove', required: true, type: string }
+      ban: { description: 'Also ban (cannot re-join)', required: false, type: boolean, default: false }
+permissions: { contents: write, actions: write }
+concurrency: { group: leaderboard, cancel-in-progress: false }
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/leaderboard.mjs --remove "$WHO" $([ "$BAN" = "true" ] && echo --ban)
+        env: { WHO: '${{ inputs.username }}', BAN: '${{ inputs.ban }}' }
+      - run: |
+          git config user.name "agent-wrapped-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add leaderboard/
+          git diff --cached --quiet && { echo "nothing to change"; exit 0; }
+          git commit -m "leaderboard: remove @$WHO$([ "$BAN" = "true" ] && echo ' (banned)')"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+          gh workflow run pages.yml
+        env: { WHO: '${{ inputs.username }}', BAN: '${{ inputs.ban }}', GH_TOKEN: '${{ github.token }}' }
