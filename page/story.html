@@ -101,7 +101,8 @@ html.embed,html.embed body{overflow:hidden;height:100%}html.embed #report,html.e
 @keyframes vt-out{to{opacity:0;filter:blur(6px)}}@keyframes vt-in{from{opacity:0;filter:blur(6px)}}
 ::view-transition-group(skin-ring){animation-duration:.34s;animation-timing-function:cubic-bezier(.23,1,.32,1)}
 .ghl,.star{transition:opacity .15s ease}@media (hover:hover) and (pointer:fine){.ghl:hover,.star:hover{opacity:.7}}
-.ag b{display:block;width:44%;height:16%;background:radial-gradient(circle at 18% 50%,currentColor 0 30%,transparent 32%),radial-gradient(circle at 82% 50%,currentColor 0 30%,transparent 32%)}
+.agr{position:absolute;inset:0;pointer-events:none}.agr i{position:absolute;border-radius:24%;display:grid;place-items:center}
+.agr b,.ag b{display:block;width:44%;height:16%;background:radial-gradient(circle at 18% 50%,currentColor 0 30%,transparent 32%),radial-gradient(circle at 82% 50%,currentColor 0 30%,transparent 32%)}
 .lbr{display:grid;grid-template-columns:90px 64px 1fr auto;gap:24px;align-items:center;padding:24px 30px;border-radius:calc(var(--r) * .5);box-shadow:inset 0 0 0 2px #ffffff14}
 .lbr.me{padding:34px 30px;box-shadow:inset 0 0 0 5px var(--acc),0 20px 60px #0006}
 .lbn{font-size:52px;font-weight:800;text-align:center;color:var(--acc)}.lbl{width:64px;height:64px;display:grid;place-items:center}.lbl svg{width:100%;height:100%}
@@ -279,7 +280,7 @@ const B64U = {
 if (typeof location !== 'undefined' && /[?&]embed=1/.test(location.search)) document.documentElement.classList.add('embed');
 typeof addEventListener === 'function' && addEventListener('message', e => { const m = e.data; if (m && m.awSkin && window.AW && window.AW.setSkin) window.AW.setSkin(m.awSkin); });
 const SITE = 'https://leonardodaviti.github.io/agent-wrapped/', REPO = 'leonardodaviti/agent-wrapped';
-const HARNESS = { 'claude-code': 'Claude Code', codex: 'Codex', pi: 'Pi', 'mistral-vibe': 'Mistral Vibe', opencode: 'OpenCode', hermes: 'Hermes', 'gemini-cli': 'Gemini CLI', cursor: 'Cursor', copilot: 'Copilot CLI', goose: 'Goose', aider: 'Aider', cline: 'Cline' };
+const HARNESS = { 'claude-code': 'Claude Code', codex: 'Codex', pi: 'Pi', openclaw: 'OpenClaw', 'mistral-vibe': 'Mistral Vibe', opencode: 'OpenCode', hermes: 'Hermes', 'gemini-cli': 'Gemini CLI', cursor: 'Cursor', copilot: 'Copilot CLI', goose: 'Goose', aider: 'Aider', cline: 'Cline' };
 const LABELS = { harness: 'Harness of the Year', model: 'Model of the Year', tokens: 'Tokens', spendings: 'Spendings', prompts: 'Prompts', sessions: 'Sessions', streak: 'Streak', marathon: 'Marathon', swarm: 'Swarm', peakHour: 'Peak hour', politeness: 'Politeness', backseat: 'Backseat driver', lines: 'Lines written', mostResumed: 'Most resumed', wordOfYear: 'Word of the Year', agentClass: 'Agent class', tier: 'Top X%', skill: 'Skill of the Year', tool: 'Tool of the Year', rateLimits: 'Limits reached', atOnce: 'Agents at once', age: 'Agentic Age', twin: 'Agent Twin', youreRight: '“You’re right”', modelRace: 'Model race', caps: 'ALL CAPS', screenshots: 'Screenshots', compactions: 'Compactions', prs: 'Shipped', ctrlZ: 'Ctrl+Z Award', roast: 'Roast' };
 // order in which award values ride along in the QR link (most wanted first)
 const QR_AWARDS = ['rateLimits', 'atOnce', 'skill', 'peakHour', 'politeness', 'backseat', 'youreRight', 'spendings', 'marathon', 'wordOfYear', 'lines', 'ctrlZ', 'prs', 'mostResumed', 'screenshots', 'caps', 'compactions', 'modelRace', 'tool'];
@@ -351,6 +352,7 @@ const SK = {
   opencode: { bg: '#0a0a0a', fg: '#eeeeee', ink: '#0a0a0a', sf: '#1e1e1e', pp: '#eeeeee', opp: '#0a0a0a', lg: '#0a0a0a', obl: '#eeeeee', li: '#fab283', pk: '#9d7cd8', lv: '#5c9cf5', or: '#eeeeee', bl: '#4b4b4b', gr: '#fab283', fd: 'OpenMono,monospace', fw: '800', ls: '-.07em', lh: '.95', r: '0px', fm: 'OpenMono,monospace', logo: 'opencode' },
   pi: { bg: 'linear-gradient(#ffffff0a 2px,transparent 2px) 0 0/40px 40px,linear-gradient(90deg,#ffffff0a 2px,transparent 2px) 0 0/40px 40px,#0d1116', fg: '#ebe7e4', ink: '#0d1116', sf: '#161d27', pp: '#ebe7e4', opp: '#0d1116', lg: '#ebe7e4', obl: '#ebe7e4', li: '#6a9fcc', pk: '#f09082', lv: '#f1be58', or: '#4d9abf', bl: '#161d27', gr: '#6a9fcc', fd: '"EB Garamond",Georgia,serif', fw: '500', ls: '-.03em', lh: '.9', r: '0px', fst: 'italic', fm: '"Commit Mono",monospace', logo: 'pi' },
   hermes: { bg: '#1a1a2e', fg: '#fff8dc', ink: '#1a1a2e', sf: '#24243c', pp: '#ffd700', opp: '#1a1a2e', lg: '#fdfdfd', obl: '#fdfdfd', li: '#ffd700', pk: '#ffbf00', lv: '#fff8dc', or: '#cd7f32', bl: '#0000f2', gr: '#ffd700', fd: 'Oswald,sans-serif', fw: '600', ls: '-.01em', lh: '.95', r: '2px', fm: '"Mona Sans",sans-serif', logo: 'hermes' },
+  openclaw: { bg: 'radial-gradient(70% 45% at 85% 8%,#ff4d4d26,transparent),radial-gradient(60% 40% at 10% 95%,#00e5cc1a,transparent),#050810', fg: '#f5fbff', ink: '#050810', sf: '#121826', pp: '#ff4d4d', opp: '#050810', lg: '#f5fbff', obl: '#f5fbff', li: '#ff4d4d', pk: '#00e5cc', lv: '#ff775f', or: '#991b1b', bl: '#1b2436', gr: '#00e5cc', fd: '"Mona Sans",Inter,sans-serif', fw: '900', ls: '-.05em', lh: '.88', r: '28px', logo: 'openclaw' },
   cursor: { bg: '#0a0a0a', fg: '#ededed', ink: '#0a0a0a', sf: '#1c1c1c', pp: '#ededed', opp: '#0a0a0a', lg: '#ededed', obl: '#ededed', li: '#ededed', pk: '#a1a1a1', lv: '#d4d4d4', or: '#737373', bl: '#262626', gr: '#ededed', fd: 'Inter,"Mona Sans",sans-serif', fw: '700', ls: '-.045em', lh: '.9', r: '14px', logo: 'cursor' },
   'gemini-cli': { bg: '#131314', fg: '#e3e3e3', ink: '#131314', sf: '#1e1f20', pp: '#8ab4f8', opp: '#131314', lg: '#1e1f20', obl: '#ffffff', li: '#8ab4f8', pk: '#c3a6f0', lv: '#f2b8b5', or: '#9b72cb', bl: '#4285f4', gr: '#8ab4f8', fd: 'Inter,"Mona Sans",sans-serif', fw: '600', ls: '-.04em', lh: '.92', r: '26px', logo: 'gemini-cli' },
   'mistral-vibe': { bg: '#1d1d2a', fg: '#f5f4ef', ink: '#1d1d2a', sf: '#2c2c3c', pp: '#ff8204', opp: '#1d1d2a', lg: '#2c2c3c', obl: '#1d1d2a', li: '#ffaf01', pk: '#fa500f', lv: '#ff8204', or: '#e51300', bl: '#55b3fb', gr: '#ff8204', fd: 'Inter,sans-serif', fw: '900', ls: '-.045em', lh: '.86', r: '0px', fm: '"DM Mono",monospace', logo: 'mistral-vibe' },
@@ -410,7 +412,7 @@ const logoTile = (px = 264) => {
   const m = '0101011111011101101110001', g = px / 264;
   return `<div class="logo in" style="width:${px}px;height:${px}px;padding:${30 * g}px;gap:${9 * g}px">${[...m].map((b, i) => `<i style="border-radius:${7 * g}px;background:${b == '1' ? C(['li', 'li', 'pk', 'li', 'bl'][i % 5]) : 'transparent'}"></i>`).join('')}</div>`;
 };
-const top = (dark) => `<div class="top M N in"${dark ? ' style="color:var(--ink)"' : ''}><span class="gh">${ghLink(`${GH(32)}${esc(handle())}`, 'display:inline-flex;align-items:center;gap:inherit')}${W.year ? `<span style="opacity:.55">· ${W.year}</span>` : ''}</span></div>`;
+const top = (dark) => `<div class="top M N in"${dark ? ' style="color:var(--ink)"' : ''}><span class="gh">${handle() ? ghLink(`${GH(32)}${esc(handle())}`, 'display:inline-flex;align-items:center;gap:inherit') : ''}${W.year ? `<span style="opacity:.55">${handle() ? '· ' : ''}${W.year}</span>` : ''}</span></div>`;
 const INSTALL = 'npx wrapped-agents';
 const GITHUB = ['https:', '', 'github.com', ''].join('/'), REPO_URL = GITHUB + 'LeonardoDaviti/agent-wrapped'; // built, not literal: the page loads nothing from the network
 // the handle links to its GitHub profile (opens in a new tab; taps on links never flip slides)
@@ -425,6 +427,7 @@ const CHAT = {
   'mistral-vibe': { box: 'border:3px solid transparent;border-radius:6px;padding:20px 28px;background:linear-gradient(#000,#000) padding-box,linear-gradient(90deg,#ffd800,#ff8205,#e10500) border-box;color:#fff', p: '<b style="color:#ff8205">&gt;</b>', cmd: '#ffd800' },
   opencode: { box: 'border-left:8px solid currentColor;background:color-mix(in srgb,currentColor 8%,transparent);padding:22px 28px', p: '', cmd: null, meta: 'Build · wrapped-agents' },
   pi: { box: 'border-top:3px solid currentColor;border-bottom:3px solid currentColor;padding:18px 4px', p: '', cmd: null },
+  openclaw: { box: 'background:#121826;color:#f5fbff;border:2px solid #ff4d4d55;border-radius:30px;padding:18px 18px 18px 30px', p: '', cmd: '#ff4d4d', sans: 1, round: 1, send: '#ff4d4d;color:#050810' },
   cursor: { box: 'background:#1d1d1d;color:#e4e4e4;border:2px solid #343434;border-radius:22px;padding:22px 28px', p: '', cmd: '#e4e4e4', meta: 'Agent ▾ &nbsp;Auto', send: '#e4e4e4;color:#1d1d1d' },
   anthropic: { box: 'background:#fff;color:#141413;border:2px solid #e3dfd5;border-radius:28px;padding:22px 28px;box-shadow:0 6px 20px rgba(0,0,0,.08)', p: '', cmd: '#c6613f', sans: 1, send: '#c6613f;color:#fff' },
 };
@@ -672,8 +675,8 @@ S.day = {
 S.top5 = {
   ok: () => Array.isArray(W.top5?.skills) && W.top5.skills.length > 0, dur: 6500, // models already had their own slides (quiz, race)
   html: () => {
-    const t = W.top5, L = (k, title, f) => Array.isArray(t[k]) && t[k].length ? { title, rows: t[k].slice(0, 5).filter(r => Array.isArray(r)).map(([n, v]) => [n, f(v)]) } : null;
-    const cols = [L('skills', 'Skills', v => N(v) + ' runs')].filter(Boolean), wide = cols.length < 2, fs = wide ? 110 : 76;
+    const t = W.top5, L = (k, title, f) => Array.isArray(t[k]) && t[k].length ? { title, rows: t[k].slice(0, 5).filter(r => Array.isArray(r)).map(([n, v], i) => [n, f(v, i)]) } : null;
+    const cols = [L('skills', 'Skills', (v, i) => (W.skillLines?.[i] && esc(W.skillLines[i])) || 'in ' + N(v) + (v === 1 ? ' conversation' : ' conversations'))].filter(Boolean), wide = cols.length < 2, fs = wide ? 110 : 76;
     const col = c => `<div class="col" style="flex:1 1 0;min-width:0;justify-content:space-between;gap:30px">${wide ? '' : `<div class="in"><span class="pill M">${c.title}</span></div>`}${c.rows.map(([n, v], i) => `<div class="row in" style="gap:20px;align-items:baseline"><span class="H" style="font-size:${fs}px;line-height:1;opacity:.35;flex:none;width:${wide ? 96 : 62}px">${i + 1}</span><div style="min-width:0;flex:1"><div class="H fit" style="font-size:${fs}px;line-height:1.05${i ? '' : ';color:var(--lit,var(--li))'}">${esc(n)}</div><div class="M N" style="font-size:${wide ? 30 : 26}px;opacity:.6;margin-top:10px">${v}</div></div></div>`).join('')}</div>`;
     return `<div class="slide">${top()}
       <div class="M lab in">On repeat</div><div class="H in" style="font-size:170px;margin-top:24px">Top 5<br>skills</div>
@@ -702,23 +705,38 @@ S.projects = {
 // manners: please vs Esc
 // agents at once: the peak number of sessions running together, drawn as that many agents popping in
 S.atonce = {
-  ok: () => num(AW('atOnce')?.value) > 1, dur: 5000,
+  ok: () => num(AW('atOnce')?.value) > 1, dur: 6000,
   html: () => {
-    const n = num(AW('atOnce').value), shown = Math.min(n, 64), cols = shown > 36 ? 8 : shown > 16 ? 6 : shown > 9 ? 4 : 3;
-    return `<div class="slide">${top()}
-      <div class="M lab in">At your busiest</div>
-      <div class="row" style="align-items:baseline;gap:30px;margin-top:24px"><div class="H fit in" style="font-size:330px;line-height:.85">${cnt(n)}</div></div>
-      <div class="H in" style="font-size:110px;margin-top:20px">agents at once.</div>
-      <div class="ag grow" style="display:grid;grid-template-columns:repeat(${cols},1fr);gap:18px;margin-top:60px;align-content:start">${Array.from({ length: shown }, (_, i) => `<i style="aspect-ratio:1;border-radius:22%;display:grid;place-items:center;background:${C(COLORS[i % 5])};color:${COLORS[i % 5] === 'bl' ? 'var(--obl)' : 'var(--ink)'}"><b></b></i>`).join('')}</div>
-      ${n > shown ? `<div class="M N in" style="font-size:28px;opacity:.6;margin-top:16px">+${N(n - shown)} more</div>` : ''}
+    // every agent you ran at once, lined up around the edge of the page (up to 3 rings), the number in the middle
+    // the frame starts under the name row (clear of the progress bar and save chip); one ring if they fit, else up to 3
+    const n = num(AW('atOnce').value), W0 = 1080, H0 = 1920, T0 = 170, E = 26, ring0 = 2 * ((W0 - 2 * E) + (H0 - T0 - E));
+    const size = Math.max(30, Math.min(96, Math.floor(ring0 / n / 1.25))), step = size * 1.22;
+    const pts = [];
+    for (let ring = 0; ring < 3 && pts.length < n; ring++) {
+      const g = ring * step, w = W0 - 2 * (E + g) - size, h = H0 - T0 - E - 2 * g - size, len = 2 * (w + h), k = Math.min(n - pts.length, Math.floor(len / step));
+      for (let q = 0; q < k; q++) {
+        let d = q * len / k, x, y;
+        if (d < w) { x = d; y = 0; } else if ((d -= w) < h) { x = w; y = d; } else if ((d -= h) < w) { x = w - d; y = h; } else { d -= w; x = 0; y = h - d; }
+        pts.push([(E + g + x) / W0 * 100, (T0 + g + y) / H0 * 100]);
+      }
+    }
+    const more = n - pts.length;
+    return `<div class="slide" style="padding:104px ${size + 60}px ${size + 60}px">${top()}
+      <div class="agr" aria-hidden="true">${pts.map(([x, y], i) => `<i style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;width:${size}px;height:${size}px;background:${C(COLORS[i % 5])};color:${COLORS[i % 5] === 'bl' ? 'var(--obl)' : 'var(--ink)'}"><b></b></i>`).join('')}</div>
+      <div class="col grow" style="justify-content:center;align-items:center;text-align:center;position:relative">
+        <div class="M lab in">At your busiest</div>
+        <div class="H fit in" style="font-size:420px;line-height:.85;margin-top:20px">${cnt(n)}</div>
+        <div class="H in" style="font-size:110px;margin-top:10px">agents at once.</div>
+        ${more > 0 ? `<div class="M N in" style="font-size:28px;opacity:.6;margin-top:30px">+${N(more)} more</div>` : ''}
+      </div>
       ${foot()}</div>`;
   },
-  run: el => { $$('.ag i', el).forEach((b, i) => anim(b, [{ transform: 'scale(0) rotate(-20deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], 350 + i * 28, SP.pop)); },
+  run: el => { const a = $$('.agr i', el), t = Math.min(28, 1600 / Math.max(1, a.length)); a.forEach((b, i) => anim(b, [{ transform: 'scale(0) rotate(-25deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], 250 + i * t, SP.pop)); },
 };
 
 // where you'd land on the public leaderboard (only on your screen): top 3, your neighbours, you; each row in its player's harness theme
 const joinURL = () => `${REPO_URL}/issues/new?template=leaderboard.yml&title=${encodeURIComponent('Leaderboard: @' + (W.handle?.github || 'join'))}&wrap=${B64U.enc(JSON.stringify(compact(W)))}`;
-const HN = { 'claude-code': 'Claude Code', codex: 'Codex', cursor: 'Cursor', 'gemini-cli': 'Gemini CLI', 'qwen-code': 'Qwen Code', opencode: 'OpenCode', pi: 'Pi', 'mistral-vibe': 'Mistral Vibe' };
+const HN = { 'claude-code': 'Claude Code', codex: 'Codex', openclaw: 'OpenClaw', cursor: 'Cursor', 'gemini-cli': 'Gemini CLI', 'qwen-code': 'Qwen Code', opencode: 'OpenCode', pi: 'Pi', 'mistral-vibe': 'Mistral Vibe' };
 S.board = {
   ok: () => !VIEWER && T().tokens > 0, dur: 7000, local: true,
   html: () => {
@@ -729,7 +747,7 @@ S.board = {
     for (const i of [...keep].sort((x, y) => x - y)) { if (i > last + 1) rows.push(null); rows.push(i); last = i; }
     const row = i => {
       const p = list[i], h = SK[p.harness] ? p.harness : p.harness === 'qwen-code' ? 'gemini-cli' : 'claude-code', k = SK[h], acc = h === 'codex' ? k.gr : k.li;
-      return `<div class="lbr in${p.you ? ' me' : ''}" style="background:${k.bg};color:${k.fg};--acc:${acc};font-family:${k.fd}">
+      return `<div class="lbr in${p.you ? ' me' : ''}" style="background:${k.bg};color:${k.fg};--acc:${acc};font-family:${k.fd.replace(/"/g, "'")}">
         <span class="lbn">${b ? i + 1 : '?'}</span><span class="lbl">${mark(SK[h].logo || h)}</span>
         <span class="lbu">@${esc(p.github)}${p.you ? '<em>you</em>' : ''}</span><span class="lbt">🏆 ${BIG(p.tokens)}</span></div>`;
     };
@@ -737,9 +755,51 @@ S.board = {
       <div class="M lab in">${b ? `${N(b.total)} player${b.total === 1 ? "" : "s"} · trophies = tokens` : 'Trophies = tokens'}</div>
       <div class="H in" style="font-size:150px;margin-top:24px">${b ? `You'd be<br><span style="color:var(--lit,var(--li))">#${N(at + 1)}</span>` : 'The<br>leaderboard'}</div>
       <div class="col grow" style="gap:16px;margin-top:56px;justify-content:center">${rows.map(i => i === null ? '<div class="lbgap in">⋯</div>' : row(i)).join('')}</div>
-      <a class="btn ctl in" href="${joinURL()}" target="_blank" rel="noopener" style="margin-top:36px;background:var(--li);color:var(--ink);text-decoration:none;justify-content:center">${b?.joined ? 'Update your entry' : 'Join the leaderboard'} →</a>
+      <div class="row in" style="margin-top:36px;gap:20px">
+        <a class="btn ctl" href="${joinURL()}" target="_blank" rel="noopener" style="flex:1;background:var(--li);color:var(--ink);text-decoration:none;justify-content:center"><span class="H" style="font-size:48px">${b?.joined ? 'Update entry' : 'Join'} →</span></a>
+        <a class="btn ctl" href="${SITE}leaderboard.html${W.handle?.github ? '#' + encodeURIComponent(W.handle.github.toLowerCase()) : ''}" target="_blank" rel="noopener" style="flex:1;background:var(--sf);color:var(--fg);text-decoration:none;justify-content:center"><span class="H" style="font-size:48px">🏆 Leaderboard</span></a></div>
       ${foot()}</div>`;
   },
+};
+
+// cloud vs local: how much of the year ran on your own machine
+S.local = {
+  ok: () => W.localCloud?.local > 0, dur: 5500,
+  html: () => {
+    const L = W.localCloud, pl = Math.max(.004, L.share), pc = 1 - pl;
+    return `<div class="slide">${top()}
+      <div class="M lab in">Where your tokens ran</div>
+      <div class="H in" style="font-size:150px;margin-top:24px">${pct(L.share)} on<br><span style="color:var(--lit,var(--li))">your machine.</span></div>
+      <div class="col grow" style="justify-content:center;gap:28px">
+        <div class="row in" style="height:120px;border-radius:calc(var(--r) * .5);overflow:hidden;gap:6px">
+          <i class="lcb" style="flex:${pc};background:${C('pk')};transform-origin:0 50%"></i><i class="lcb" style="flex:${pl};min-width:22px;background:var(--lit,var(--li));transform-origin:100% 50%"></i></div>
+        <div class="row in" style="justify-content:space-between;font-size:40px;font-weight:800"><span>☁ Cloud ${BIG(L.cloud)}</span><span>⌂ Local ${BIG(L.local)}</span></div>
+        <div class="col in" style="gap:14px;margin-top:30px">${L.models.map(([n, t]) => `<div class="row" style="justify-content:space-between;font-size:38px"><span class="H" style="font-size:44px">${esc(n)}</span><span class="M N" style="font-size:28px;opacity:.7">${BIG(t)}</span></div>`).join('')}</div>
+      </div>
+      ${foot()}</div>`;
+  },
+  run: el => { $$('.lcb', el).forEach((b, i) => grow(b, 'scaleX', 350 + i * 250)); },
+};
+
+// playstyle: what your agents spent their tool calls on, as a radar; the biggest side names you
+S.play = {
+  ok: () => (W.playstyle?.axes || []).filter(a => a.count > 0).length >= 3, dur: 6500,
+  html: () => {
+    const P = W.playstyle, ax = P.axes, n = ax.length, R = 330, cx = 500, cy = 430, mx = Math.max(...ax.map(a => a.share), .01);
+    const pt = (i, r) => { const t = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(t) * r, cy + Math.sin(t) * r]; };
+    const v = a => Math.sqrt(a.share / mx); // square root: one huge habit doesn't flatten the rest of the shape
+    const poly = ax.map((a, i) => pt(i, R * Math.max(.06, v(a))).map(x => x.toFixed(1)).join(',')).join(' ');
+    const grid = [.25, .5, .75, 1].map(k => `<polygon points="${ax.map((_, i) => pt(i, R * k).join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="2"/>`).join('');
+    const spokes = ax.map((_, i) => { const [x, y] = pt(i, R); return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="currentColor" stroke-opacity=".14" stroke-width="2"/>`; }).join('');
+    const labels = ax.map((a, i) => { const [x, y] = pt(i, R + 78); return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="40" font-weight="800" fill="currentColor"${a.id === P.top ? ' style="fill:var(--lit,var(--li))"' : ''}>${a.label}</text><text x="${x}" y="${y + 44}" text-anchor="middle" font-size="28" fill="currentColor" opacity=".6">${pct(a.share)}</text>`; }).join('');
+    return `<div class="slide">${top()}
+      <div class="M lab in">Your playstyle</div>
+      <div class="H fit in" style="font-size:150px;margin-top:24px;color:var(--lit,var(--li))">${esc(P.title)}</div>
+      <div class="grow in" style="display:grid;place-items:center"><svg class="radar" viewBox="0 0 1000 900" style="width:100%;max-height:100%;overflow:visible;font-family:var(--fm)">${grid}${spokes}
+        <polygon class="rp" points="${poly}" fill="var(--lit,var(--li))" fill-opacity=".35" stroke="var(--lit,var(--li))" stroke-width="6" stroke-linejoin="round" style="transform-origin:${cx}px ${cy}px"/>${labels}</svg></div>
+      ${foot()}</div>`;
+  },
+  run: el => { const p = $('.rp', el); p && anim(p, [{ transform: 'scale(0)', opacity: 0 }, { transform: 'none', opacity: 1 }], 400, SP.spring); },
 };
 
 // manners: the habit the user's agent picked (default please) vs Esc. The word is the hero, the count backs it up.
@@ -998,7 +1058,7 @@ let list = [], cur = 0, prog = null, LW = 1080, LH = 1920;
 const why = new Set();
 const paused = () => why.size > 0;
 const durOf = d => typeof d.dur === 'function' ? d.dur() : d.dur;
-const ORDER = ['tokens', 'quiz', 'race', 'harness', 'atonce', 'day', 'top5', 'projects', 'manners', 'right', 'age', 'spend', 'roast', 'board', 'bento', 'share'];
+const ORDER = ['tokens', 'race', 'harness', 'atonce', 'play', 'local', 'day', 'top5', 'projects', 'manners', 'right', 'age', 'spend', 'roast', 'board', 'bento', 'share'];
 function build() {
   list = ORDER.filter(key => { try { return S[key].ok(); } catch (e) { return false; } }).map(key => ({ key, ...S[key] }));
   segEl.innerHTML = list.map(() => '<b><i></i></b>').join('');

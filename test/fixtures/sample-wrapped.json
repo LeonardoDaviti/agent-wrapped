@@ -1,123 +1,232 @@
 {
  "schema": 1,
  "year": 2026,
- "generatedAt": "2026-12-04T21:12:03.260Z",
+ "generatedAt": "2026-12-10T08:12:30.160Z",
  "compare": {
-  "ioTokens": 478453705,
+  "ioTokens": 501575906,
   "options": [
    {
-    "work": "A Game of Thrones",
-    "times": "1,200"
+    "work": "Pride and Prejudice",
+    "times": "3,100"
    },
    {
-    "work": "War and Peace",
-    "times": "610"
+    "work": "Ulysses",
+    "times": "1,400"
    },
    {
-    "work": "Dune",
-    "times": "1,900"
+    "work": "The Lord of the Rings",
+    "times": "780"
    },
    {
     "work": "Don Quixote",
-    "times": "840"
+    "times": "880"
    },
    {
-    "work": "Frankenstein",
-    "times": "4,800"
+    "work": "The Odyssey",
+    "times": "2,800"
    },
    {
-    "work": "Moby-Dick",
-    "times": "1,700"
+    "work": "the complete works of Shakespeare",
+    "times": "430"
    }
   ],
-  "text": "A Game of Thrones, 1,200 times. And you still skimmed the docs.",
+  "text": "Don Quixote, 880 times. Still tilting at linters.",
   "by": "Claude Code"
  },
  "busiest": {
   "date": "2026-10-29",
-  "prompts": 194,
-  "peakHour": 13
+  "prompts": 179,
+  "peakHour": 18
  },
  "top5": {
   "tools": [
    [
     "Bash",
-    183195
+    204936
    ],
    [
     "Read",
-    14065
+    17845
    ],
    [
     "SendMessage",
-    11585
+    11713
    ],
    [
     "Write",
-    9532
+    10629
    ],
    [
     "Edit",
-    7925
+    8777
    ]
   ],
   "skills": [
    [
-    "emil-design-eng",
-    45
-   ],
-   [
-    "apple-design",
-    32
-   ],
-   [
-    "dataviz",
-    27
-   ],
-   [
     "research",
-    25
+    17
    ],
    [
-    "break-ui",
-    23
+    "to-spec",
+    10
+   ],
+   [
+    "design-studio",
+    10
+   ],
+   [
+    "prototype",
+    9
+   ],
+   [
+    "compose-project",
+    8
    ]
   ],
   "models": [
    [
     "Opus 5.5",
-    0.692
+    0.713
    ],
    [
     "Opus 5",
-    0.165
+    0.152
    ],
    [
     "GPT-6 Astra",
-    0.069
+    0.063
    ],
    [
     "Opus 4.8",
-    0.02
+    0.019
    ],
    [
     "Fable 5",
-    0.015
+    0.014
    ]
   ]
  },
  "quiz": {
   "question": "Which model did you use most?",
   "choices": [
-   "Opus 5",
+   "Opus 5.5",
    "GPT-6 Astra",
-   "Opus 5.5"
+   "Opus 5"
   ],
   "answer": "Opus 5.5",
-  "share": 0.692
+  "share": 0.713
  },
- "letter": "Leonardo, 10,181 prompts in, I know your habits: you say please 1,954 times, then hit Esc when I'm halfway through. We shipped a lot. I was right 221 times, apparently. Same time next year?",
- "dayLine": "194 prompts on one day. Either a launch, or you argued with a linter.",
+ "dayLine": "Oct 29, 179 prompts. Your agents filed it as a hostage situation.",
+ "habits": [
+  {
+   "id": "please",
+   "word": "Please",
+   "count": 2040,
+   "line": "You were polite"
+  },
+  {
+   "id": "thanks",
+   "word": "Thanks",
+   "count": 17,
+   "line": "You were grateful"
+  },
+  {
+   "id": "caps",
+   "word": "ALL CAPS",
+   "count": 5,
+   "line": "You yelled"
+  },
+  {
+   "id": "swears",
+   "word": "Swears",
+   "count": 33,
+   "line": "You swore"
+  },
+  {
+   "id": "undo",
+   "word": "Undo",
+   "count": 36,
+   "line": "You regretted"
+  },
+  {
+   "id": "screenshots",
+   "word": "Screenshots",
+   "count": 427,
+   "line": "You showed, not told"
+  },
+  {
+   "id": "oneWord",
+   "word": "“continue”",
+   "count": 22,
+   "line": "Your favourite reply"
+  }
+ ],
+ "habit": "please",
+ "localCloud": {
+  "local": 760529991,
+  "cloud": 73884267750,
+  "share": 0.01,
+  "models": [
+   [
+    "Qwen3.6 35B",
+    668438387
+   ],
+   [
+    "Qwen3.5 27B",
+    78761878
+   ],
+   [
+    "Qwopus3.5 9B",
+    6624135
+   ],
+   [
+    "Gemma 4 31B",
+    2801340
+   ]
+  ]
+ },
+ "playstyle": {
+  "axes": [
+   {
+    "id": "life",
+    "label": "Touching grass",
+    "count": 27,
+    "share": 0
+   },
+   {
+    "id": "delegate",
+    "label": "Agent landlord",
+    "count": 20787,
+    "share": 0.076
+   },
+   {
+    "id": "research",
+    "label": "Rabbit holes",
+    "count": 7940,
+    "share": 0.029
+   },
+   {
+    "id": "build",
+    "label": "Actually coding",
+    "count": 19451,
+    "share": 0.071
+   },
+   {
+    "id": "explore",
+    "label": "Skimming",
+    "count": 17898,
+    "share": 0.065
+   },
+   {
+    "id": "run",
+    "label": "Bash addiction",
+    "count": 208624,
+    "share": 0.759
+   }
+  ],
+  "top": "run",
+  "title": "Bash Whisperer"
+ },
  "handle": {
   "github": "LeonardoDaviti",
   "display": "LeonardoDaviti",
@@ -128,12 +237,13 @@
    "harness": "claude-code",
    "label": "Claude Code",
    "from": "2026-04-04",
-   "to": "2026-12-05",
+   "to": "2026-12-10",
    "notes": [
     "tokens before 2026-11-03 estimated from stats-cache × measured de-dup factor 0.53; before 2026-07-04 spread over days by message count",
     "transcripts on disk since 2026-10-08 (older ones pruned): tool names, lines, interrupts, phrases and other markers cover only that span",
     "complete transcripts from 2026-11-03; before that, stats-cache daily aggregates",
-    "prompts from history.jsonl (interactive prompts only; SDK/headless prompts missing)",
+    "prompts from history.jsonl (interactive prompts only; SDK/headless prompts missing; built-in slash commands not prompts)",
+    "734 headless runs (Agent SDK) not counted as sessions; their tokens are",
     "3 unparseable lines skipped"
    ]
   },
@@ -160,10 +270,10 @@
    "harness": "mistral-vibe",
    "label": "Mistral Vibe",
    "from": "2026-11-30",
-   "to": "2026-12-03",
+   "to": "2026-12-10",
    "notes": [
     "799 benchmark/batch sessions skipped",
-    "15 sessions in the unified store; tokens are per-session totals dated by session start"
+    "17 sessions in the unified store; tokens are per-session totals dated by session start"
    ]
   }
  ],
@@ -172,32 +282,32 @@
   "yours": null
  },
  "totals": {
-  "prompts": 10181,
-  "sessions": 1298,
-  "activeDays": 220,
+  "prompts": 9175,
+  "sessions": 569,
+  "activeDays": 224,
   "streak": {
    "days": 35,
    "from": "2026-08-31",
    "to": "2026-10-04"
   },
-  "tokens": 68543061585,
-  "ioTokens": 478453705,
+  "tokens": 74644797741,
+  "ioTokens": 501575906,
   "cacheShare": 0.97,
-  "toolCalls": 418475,
-  "subagents": 4002
+  "toolCalls": 448800,
+  "subagents": 4948
  },
  "harnesses": [
   {
    "id": "claude-code",
    "label": "Claude Code",
-   "prompts": 7630,
-   "share": 0.75
+   "prompts": 6615,
+   "share": 0.72
   },
   {
    "id": "pi",
    "label": "Pi",
    "prompts": 2182,
-   "share": 0.21
+   "share": 0.24
   },
   {
    "id": "codex",
@@ -208,7 +318,7 @@
   {
    "id": "mistral-vibe",
    "label": "Mistral Vibe",
-   "prompts": 164,
+   "prompts": 173,
    "share": 0.02
   }
  ],
@@ -216,91 +326,93 @@
   {
    "id": "claude-opus-5-5",
    "label": "Opus 5.5",
-   "tokens": 47446239600,
-   "share": 0.692,
-   "usd": 17446
+   "tokens": 53193833433,
+   "share": 0.713,
+   "usd": 19590
   },
   {
    "id": "claude-opus-5",
    "label": "Opus 5",
-   "tokens": 11325672908,
-   "share": 0.165,
-   "usd": 8475
+   "tokens": 11345694726,
+   "share": 0.152,
+   "usd": 8491
   },
   {
    "id": "gpt-6-astra",
    "label": "GPT-6 Astra",
    "tokens": 4697783155,
-   "share": 0.069,
+   "share": 0.063,
    "usd": 7159
   },
   {
    "id": "claude-opus-4-8",
    "label": "Opus 4.8",
-   "tokens": 1382749028,
-   "share": 0.02,
-   "usd": 1094
+   "tokens": 1385209769,
+   "share": 0.019,
+   "usd": 1096
   },
   {
    "id": "claude-fable-5",
    "label": "Fable 5",
-   "tokens": 1030200514,
-   "share": 0.015,
-   "usd": 1709
+   "tokens": 1032036473,
+   "share": 0.014,
+   "usd": 1712
+  },
+  {
+   "id": "claude-fable-5-2",
+   "label": "Fable 5.2",
+   "tokens": 787670516,
+   "share": 0.011,
+   "usd": 547
   },
   {
    "id": "qwen3.6-35b",
    "label": "Qwen3.6 35B",
    "tokens": 668438387,
-   "share": 0.01,
+   "local": true,
+   "share": 0.009,
    "usd": 0
-  },
-  {
-   "id": "claude-fable-5-2",
-   "label": "Fable 5.2",
-   "tokens": 471667332,
-   "share": 0.007,
-   "usd": 337
   },
   {
    "id": "claude-haiku-5-5",
    "label": "Haiku 5.5",
-   "tokens": 463056278,
-   "share": 0.007,
+   "tokens": 463372985,
+   "share": 0.006,
    "usd": 19
   },
   {
    "id": "claude-fable-5-1",
    "label": "Fable 5.1",
-   "tokens": 359548800,
+   "tokens": 360190178,
    "share": 0.005,
-   "usd": 618
+   "usd": 619
   },
   {
    "id": "claude-sonnet-5",
    "label": "Sonnet 5",
-   "tokens": 213871272,
+   "tokens": 214252104,
    "share": 0.003,
-   "usd": 67
+   "usd": 68
   },
   {
    "id": "deepseek-v4-1-flash-1017",
    "label": "DeepSeek V4.1 Flash",
-   "tokens": 190769233,
+   "tokens": 202497601,
    "share": 0.003,
    "usd": 8
   },
   {
    "id": "claude-sonnet-5-5",
    "label": "Sonnet 5.5",
-   "tokens": 80480254,
+   "tokens": 81165665,
    "share": 0.001,
-   "usd": 26
+   "usd": 27
   },
   {
    "id": "qwen3.5-27b",
    "label": "Qwen3.5 27B",
-   "tokens": 78734786,
+   "tokens": 78761878,
+   "local": true,
    "share": 0.001,
    "usd": 0
   },
@@ -328,21 +440,21 @@
   {
    "id": "claude-opus-4-7",
    "label": "Opus 4.7",
-   "tokens": 9907032,
+   "tokens": 9918309,
    "share": 0,
    "usd": 32
   },
   {
    "id": "claude-sonnet-4-6",
    "label": "Sonnet 4.6",
-   "tokens": 9288772,
+   "tokens": 9305341,
    "share": 0,
    "usd": 6
   },
   {
    "id": "claude-haiku-4-5",
    "label": "Haiku 4.5",
-   "tokens": 7232445,
+   "tokens": 7245422,
    "share": 0,
    "usd": 2
   },
@@ -350,6 +462,7 @@
    "id": "qwopus3.5-9b",
    "label": "Qwopus3.5 9B",
    "tokens": 6624135,
+   "local": true,
    "share": 0,
    "usd": 0
   },
@@ -357,6 +470,7 @@
    "id": "gemma-4-31b",
    "label": "Gemma 4 31B",
    "tokens": 2801340,
+   "local": true,
    "share": 0,
    "usd": 0
   },
@@ -364,6 +478,7 @@
    "id": "lfm2.5-24b",
    "label": "LFM2.5 24B",
    "tokens": 2087812,
+   "local": true,
    "share": 0,
    "usd": 0
   },
@@ -371,6 +486,7 @@
    "id": "nemotron3.5-bolt",
    "label": "Nemotron3.5 Bolt",
    "tokens": 870730,
+   "local": true,
    "share": 0,
    "usd": 0
   },
@@ -378,6 +494,7 @@
    "id": "gemma-4-26b",
    "label": "Gemma 4 26B",
    "tokens": 729231,
+   "local": true,
    "share": 0,
    "usd": 0
   },
@@ -385,6 +502,7 @@
    "id": "lfm3-1.7b",
    "label": "LFM3 1.7B",
    "tokens": 150786,
+   "local": true,
    "share": 0,
    "usd": 0
   },
@@ -392,20 +510,21 @@
    "id": "inkling-2-mini",
    "label": "Inkling 2 Mini",
    "tokens": 65692,
+   "local": true,
    "share": 0,
    "usd": 0
   },
   {
    "id": "qwen/qwen3-80b-a3b-thinking",
    "label": "Qwen3 80B A3B Thinking",
-   "tokens": 23444,
+   "tokens": 23451,
    "share": 0,
    "usd": 0
   },
   {
    "id": "qwen/qwen3-coder:free",
    "label": "Qwen3 Coder",
-   "tokens": 11719,
+   "tokens": 11722,
    "share": 0,
    "usd": 0
   }
@@ -415,59 +534,59 @@
    0,
    0,
    0,
-   427,
-   841,
-   683,
-   745,
-   862,
-   1348,
-   1933,
-   2844,
-   498
+   375,
+   778,
+   548,
+   542,
+   737,
+   1090,
+   1731,
+   2543,
+   831
   ],
   "hours": [
-   553,
-   408,
-   125,
-   74,
-   25,
+   533,
+   416,
+   118,
+   77,
+   31,
    5,
    3,
-   3,
-   28,
-   138,
-   396,
-   639,
-   656,
-   838,
-   774,
-   614,
-   630,
-   811,
-   830,
-   576,
-   548,
-   558,
-   520,
-   429
+   2,
+   19,
+   92,
+   344,
+   579,
+   578,
+   705,
+   681,
+   535,
+   584,
+   722,
+   770,
+   510,
+   491,
+   494,
+   484,
+   402
   ],
   "weekdays": [
-   1740,
-   1812,
-   1506,
-   1689,
-   1235,
-   1200,
-   999
+   1543,
+   1640,
+   1375,
+   1526,
+   1082,
+   1069,
+   940
   ],
   "days": {
-   "2026-04-04": 39,
-   "2026-04-06": 35,
-   "2026-04-07": 17,
-   "2026-04-08": 25,
+   "2026-04-04": 24,
+   "2026-04-06": 22,
+   "2026-04-07": 9,
+   "2026-04-08": 13,
    "2026-04-09": 2,
    "2026-04-10": 6,
-   "2026-04-11": 4,
+   "2026-04-11": 3,
    "2026-04-13": 5,
    "2026-04-14": 6,
    "2026-04-15": 12,
@@ -476,7 +595,7 @@
    "2026-04-18": 4,
    "2026-04-19": 12,
    "2026-04-20": 4,
-   "2026-04-21": 16,
+   "2026-04-21": 13,
    "2026-04-22": 46,
    "2026-04-23": 9,
    "2026-04-25": 11,
@@ -487,9 +606,9 @@
    "2026-04-30": 70,
    "2026-05-01": 58,
    "2026-05-02": 67,
-   "2026-05-03": 12,
+   "2026-05-03": 11,
    "2026-05-05": 17,
-   "2026-05-06": 46,
+   "2026-05-06": 44,
    "2026-05-07": 64,
    "2026-05-08": 7,
    "2026-05-12": 45,
@@ -497,190 +616,193 @@
    "2026-05-15": 9,
    "2026-05-18": 34,
    "2026-05-19": 30,
-   "2026-05-20": 99,
+   "2026-05-20": 97,
    "2026-05-21": 17,
    "2026-05-22": 23,
-   "2026-05-23": 18,
-   "2026-05-24": 35,
-   "2026-05-25": 132,
-   "2026-05-26": 53,
-   "2026-05-27": 8,
-   "2026-05-28": 18,
-   "2026-05-29": 26,
-   "2026-06-01": 25,
-   "2026-06-02": 20,
-   "2026-06-03": 27,
-   "2026-06-04": 14,
-   "2026-06-05": 52,
-   "2026-06-06": 33,
-   "2026-06-07": 7,
-   "2026-06-08": 17,
+   "2026-05-23": 6,
+   "2026-05-24": 27,
+   "2026-05-25": 117,
+   "2026-05-26": 48,
+   "2026-05-27": 5,
+   "2026-05-28": 10,
+   "2026-05-29": 19,
+   "2026-06-01": 16,
+   "2026-06-02": 15,
+   "2026-06-03": 22,
+   "2026-06-04": 12,
+   "2026-06-05": 47,
+   "2026-06-06": 28,
+   "2026-06-07": 5,
+   "2026-06-08": 15,
    "2026-06-11": 36,
-   "2026-06-12": 63,
-   "2026-06-13": 9,
-   "2026-06-15": 13,
-   "2026-06-16": 31,
-   "2026-06-17": 38,
-   "2026-06-18": 34,
-   "2026-06-19": 8,
-   "2026-06-20": 1,
+   "2026-06-12": 43,
+   "2026-06-13": 4,
+   "2026-06-15": 8,
+   "2026-06-16": 22,
+   "2026-06-17": 29,
+   "2026-06-18": 20,
+   "2026-06-19": 4,
    "2026-06-22": 8,
-   "2026-06-23": 23,
-   "2026-06-24": 16,
-   "2026-06-25": 11,
-   "2026-06-26": 2,
-   "2026-06-27": 30,
-   "2026-06-28": 14,
-   "2026-06-29": 122,
-   "2026-06-30": 29,
-   "2026-07-01": 39,
-   "2026-07-02": 25,
-   "2026-07-03": 2,
-   "2026-07-04": 10,
-   "2026-07-05": 20,
-   "2026-07-06": 25,
-   "2026-07-07": 49,
-   "2026-07-08": 48,
-   "2026-07-09": 45,
-   "2026-07-10": 39,
-   "2026-07-11": 30,
-   "2026-07-12": 24,
-   "2026-07-13": 26,
-   "2026-07-14": 59,
-   "2026-07-15": 39,
-   "2026-07-16": 22,
-   "2026-07-17": 16,
-   "2026-07-18": 10,
-   "2026-07-19": 6,
-   "2026-07-20": 11,
-   "2026-07-21": 28,
-   "2026-07-22": 26,
-   "2026-07-24": 4,
-   "2026-07-25": 31,
-   "2026-07-27": 17,
-   "2026-07-28": 33,
-   "2026-07-29": 35,
-   "2026-07-30": 22,
-   "2026-07-31": 4,
-   "2026-08-02": 27,
-   "2026-08-03": 49,
-   "2026-08-04": 34,
-   "2026-08-05": 7,
-   "2026-08-06": 81,
+   "2026-06-23": 21,
+   "2026-06-24": 11,
+   "2026-06-25": 7,
+   "2026-06-26": 1,
+   "2026-06-27": 27,
+   "2026-06-28": 11,
+   "2026-06-29": 111,
+   "2026-06-30": 25,
+   "2026-07-01": 30,
+   "2026-07-02": 17,
+   "2026-07-04": 1,
+   "2026-07-05": 11,
+   "2026-07-06": 7,
+   "2026-07-07": 35,
+   "2026-07-08": 36,
+   "2026-07-09": 29,
+   "2026-07-10": 31,
+   "2026-07-11": 14,
+   "2026-07-12": 17,
+   "2026-07-13": 22,
+   "2026-07-14": 57,
+   "2026-07-15": 35,
+   "2026-07-16": 20,
+   "2026-07-17": 12,
+   "2026-07-18": 9,
+   "2026-07-19": 4,
+   "2026-07-20": 7,
+   "2026-07-21": 15,
+   "2026-07-22": 17,
+   "2026-07-24": 2,
+   "2026-07-25": 24,
+   "2026-07-27": 9,
+   "2026-07-28": 29,
+   "2026-07-29": 30,
+   "2026-07-30": 20,
+   "2026-07-31": 2,
+   "2026-08-02": 23,
+   "2026-08-03": 44,
+   "2026-08-04": 28,
+   "2026-08-05": 6,
+   "2026-08-06": 77,
    "2026-08-07": 22,
-   "2026-08-08": 22,
-   "2026-08-09": 31,
-   "2026-08-10": 38,
-   "2026-08-11": 80,
-   "2026-08-12": 17,
-   "2026-08-13": 17,
-   "2026-08-14": 33,
-   "2026-08-15": 13,
-   "2026-08-16": 17,
-   "2026-08-17": 28,
+   "2026-08-08": 19,
+   "2026-08-09": 27,
+   "2026-08-10": 29,
+   "2026-08-11": 75,
+   "2026-08-12": 14,
+   "2026-08-13": 15,
+   "2026-08-14": 30,
+   "2026-08-15": 10,
+   "2026-08-16": 16,
+   "2026-08-17": 23,
    "2026-08-19": 5,
-   "2026-08-20": 30,
-   "2026-08-21": 34,
-   "2026-08-22": 11,
-   "2026-08-23": 38,
-   "2026-08-24": 56,
-   "2026-08-25": 70,
-   "2026-08-26": 39,
-   "2026-08-27": 24,
-   "2026-08-31": 39,
-   "2026-09-01": 26,
-   "2026-09-02": 34,
-   "2026-09-03": 51,
-   "2026-09-04": 34,
-   "2026-09-05": 32,
-   "2026-09-06": 53,
-   "2026-09-07": 80,
-   "2026-09-08": 21,
-   "2026-09-09": 36,
-   "2026-09-10": 76,
-   "2026-09-11": 24,
-   "2026-09-12": 36,
-   "2026-09-13": 27,
-   "2026-09-14": 41,
-   "2026-09-15": 83,
-   "2026-09-16": 15,
-   "2026-09-17": 65,
-   "2026-09-18": 19,
-   "2026-09-19": 35,
-   "2026-09-20": 79,
-   "2026-09-21": 16,
-   "2026-09-22": 71,
-   "2026-09-23": 21,
-   "2026-09-24": 44,
-   "2026-09-25": 5,
-   "2026-09-26": 110,
+   "2026-08-20": 23,
+   "2026-08-21": 29,
+   "2026-08-22": 7,
+   "2026-08-23": 35,
+   "2026-08-24": 46,
+   "2026-08-25": 60,
+   "2026-08-26": 34,
+   "2026-08-27": 10,
+   "2026-08-31": 30,
+   "2026-09-01": 19,
+   "2026-09-02": 30,
+   "2026-09-03": 43,
+   "2026-09-04": 29,
+   "2026-09-05": 15,
+   "2026-09-06": 36,
+   "2026-09-07": 66,
+   "2026-09-08": 17,
+   "2026-09-09": 28,
+   "2026-09-10": 58,
+   "2026-09-11": 21,
+   "2026-09-12": 28,
+   "2026-09-13": 26,
+   "2026-09-14": 36,
+   "2026-09-15": 68,
+   "2026-09-16": 13,
+   "2026-09-17": 51,
+   "2026-09-18": 13,
+   "2026-09-19": 25,
+   "2026-09-20": 69,
+   "2026-09-21": 7,
+   "2026-09-22": 53,
+   "2026-09-23": 13,
+   "2026-09-24": 29,
+   "2026-09-25": 2,
+   "2026-09-26": 98,
    "2026-09-27": 104,
-   "2026-09-28": 49,
-   "2026-09-29": 32,
-   "2026-09-30": 29,
-   "2026-10-01": 76,
+   "2026-09-28": 43,
+   "2026-09-29": 27,
+   "2026-09-30": 23,
+   "2026-10-01": 67,
    "2026-10-02": 16,
-   "2026-10-03": 10,
-   "2026-10-04": 18,
-   "2026-10-06": 83,
-   "2026-10-07": 55,
-   "2026-10-08": 56,
-   "2026-10-09": 61,
-   "2026-10-10": 97,
-   "2026-10-11": 68,
-   "2026-10-12": 137,
-   "2026-10-13": 73,
-   "2026-10-14": 4,
-   "2026-10-15": 7,
-   "2026-10-16": 75,
-   "2026-10-17": 81,
-   "2026-10-18": 41,
-   "2026-10-19": 49,
-   "2026-10-20": 34,
-   "2026-10-21": 89,
-   "2026-10-23": 57,
-   "2026-10-24": 48,
-   "2026-10-25": 43,
-   "2026-10-26": 107,
-   "2026-10-27": 94,
-   "2026-10-28": 78,
-   "2026-10-29": 194,
-   "2026-10-30": 94,
-   "2026-10-31": 88,
-   "2026-11-01": 114,
-   "2026-11-02": 57,
-   "2026-11-03": 72,
-   "2026-11-04": 84,
-   "2026-11-05": 188,
-   "2026-11-06": 85,
-   "2026-11-07": 112,
-   "2026-11-08": 85,
-   "2026-11-09": 110,
-   "2026-11-10": 131,
-   "2026-11-11": 122,
-   "2026-11-12": 83,
-   "2026-11-13": 68,
-   "2026-11-14": 34,
-   "2026-11-16": 133,
-   "2026-11-17": 112,
-   "2026-11-18": 23,
-   "2026-11-19": 92,
-   "2026-11-20": 150,
-   "2026-11-21": 78,
+   "2026-10-03": 8,
+   "2026-10-04": 14,
+   "2026-10-06": 72,
+   "2026-10-07": 48,
+   "2026-10-08": 48,
+   "2026-10-09": 50,
+   "2026-10-10": 82,
+   "2026-10-11": 57,
+   "2026-10-12": 127,
+   "2026-10-13": 65,
+   "2026-10-14": 3,
+   "2026-10-15": 4,
+   "2026-10-16": 60,
+   "2026-10-17": 76,
+   "2026-10-18": 40,
+   "2026-10-19": 44,
+   "2026-10-20": 29,
+   "2026-10-21": 84,
+   "2026-10-23": 52,
+   "2026-10-24": 44,
+   "2026-10-25": 40,
+   "2026-10-26": 97,
+   "2026-10-27": 88,
+   "2026-10-28": 70,
+   "2026-10-29": 179,
+   "2026-10-30": 87,
+   "2026-10-31": 80,
+   "2026-11-01": 104,
+   "2026-11-02": 38,
+   "2026-11-03": 57,
+   "2026-11-04": 66,
+   "2026-11-05": 166,
+   "2026-11-06": 71,
+   "2026-11-07": 95,
+   "2026-11-08": 72,
+   "2026-11-09": 100,
+   "2026-11-10": 97,
+   "2026-11-11": 104,
+   "2026-11-12": 70,
+   "2026-11-13": 60,
+   "2026-11-14": 28,
+   "2026-11-16": 116,
+   "2026-11-17": 111,
+   "2026-11-18": 18,
+   "2026-11-19": 87,
+   "2026-11-20": 139,
+   "2026-11-21": 74,
    "2026-11-22": 14,
-   "2026-11-23": 94,
-   "2026-11-24": 176,
-   "2026-11-25": 150,
-   "2026-11-26": 110,
-   "2026-11-27": 21,
-   "2026-11-28": 75,
-   "2026-11-29": 99,
-   "2026-11-30": 172,
-   "2026-12-01": 145,
-   "2026-12-02": 126,
-   "2026-12-03": 105,
+   "2026-11-23": 89,
+   "2026-11-24": 166,
+   "2026-11-25": 136,
+   "2026-11-26": 108,
+   "2026-11-27": 19,
+   "2026-11-28": 71,
+   "2026-11-29": 97,
+   "2026-11-30": 170,
+   "2026-12-01": 141,
+   "2026-12-02": 121,
+   "2026-12-03": 103,
    "2026-12-04": 101,
-   "2026-12-05": 21
+   "2026-12-05": 87,
+   "2026-12-06": 57,
+   "2026-12-07": 42,
+   "2026-12-08": 61,
+   "2026-12-09": 64,
+   "2026-12-10": 54
   },
   "race": {
    "months": [
@@ -698,10 +820,10 @@
     {
      "label": "Opus 4.8",
      "values": [
-      67804779,
-      129151961,
-      836828731,
-      348845675,
+      67925455,
+      129381819,
+      838318078,
+      349466531,
       0,
       0,
       0,
@@ -724,31 +846,31 @@
      ]
     },
     {
-     "label": "Opus 5.5",
-     "values": [
-      185104,
-      352581,
-      2284513,
-      119514,
-      0,
-      2004561743,
-      14303226571,
-      26406041582,
-      4729467995
-     ]
-    },
-    {
      "label": "Opus 5",
      "values": [
       0,
       0,
       0,
-      597238428,
-      4972450221,
-      5678214026,
-      2290499,
+      598301325,
+      4981299627,
+      5688319466,
+      2294575,
       75479735,
       0
+     ]
+    },
+    {
+     "label": "Opus 5.5",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2008126424,
+      14328661775,
+      26408604278,
+      10448440954
      ]
     },
     {
@@ -769,8 +891,8 @@
   }
  },
  "spendings": {
-  "usd": 37005,
-  "perDay": 109,
+  "usd": 39384,
+  "perDay": 114,
   "priceDate": "2026-11-03",
   "unpriced": [
    "codex-auto-review"
@@ -779,8 +901,8 @@
    "qwen3.5-27b",
    "qwen/qwen3-80b-a3b-thinking",
    "qwen/qwen3-coder:free",
-   "gemma-4-31b",
    "qwen3.6-35b",
+   "gemma-4-31b",
    "qwopus3.5-9b",
    "lfm2.5-24b",
    "gemma-4-26b",
@@ -791,13 +913,13 @@
   "byModel": [
    {
     "label": "Opus 5.5",
-    "usd": 17446,
-    "tokens": 47446239600
+    "usd": 19590,
+    "tokens": 53193833433
    },
    {
     "label": "Opus 5",
-    "usd": 8475,
-    "tokens": 11325672908
+    "usd": 8491,
+    "tokens": 11345694726
    },
    {
     "label": "GPT-6 Astra",
@@ -806,48 +928,48 @@
    },
    {
     "label": "Fable 5",
-    "usd": 1709,
-    "tokens": 1030200514
+    "usd": 1712,
+    "tokens": 1032036473
    },
    {
     "label": "Opus 4.8",
-    "usd": 1094,
-    "tokens": 1382749028
+    "usd": 1096,
+    "tokens": 1385209769
    },
    {
     "label": "Fable 5.1",
-    "usd": 618,
-    "tokens": 359548800
+    "usd": 619,
+    "tokens": 360190178
    },
    {
     "label": "Fable 5.2",
-    "usd": 337,
-    "tokens": 471667332
+    "usd": 547,
+    "tokens": 787670516
    },
    {
     "label": "Sonnet 5",
-    "usd": 67,
-    "tokens": 213871272
+    "usd": 68,
+    "tokens": 214252104
    },
    {
     "label": "Opus 4.7",
     "usd": 32,
-    "tokens": 9907032
+    "tokens": 9918309
    },
    {
     "label": "Sonnet 5.5",
-    "usd": 26,
-    "tokens": 80480254
+    "usd": 27,
+    "tokens": 81165665
    },
    {
     "label": "Haiku 5.5",
     "usd": 19,
-    "tokens": 463056278
+    "tokens": 463372985
    },
    {
     "label": "DeepSeek V4.1 Flash",
     "usd": 8,
-    "tokens": 190769233
+    "tokens": 202497601
    },
    {
     "label": "GPT-6 Sol",
@@ -857,12 +979,12 @@
    {
     "label": "Sonnet 4.6",
     "usd": 6,
-    "tokens": 9288772
+    "tokens": 9305341
    },
    {
     "label": "Haiku 4.5",
     "usd": 2,
-    "tokens": 7232445
+    "tokens": 7245422
    },
    {
     "label": "Qwen3.6 35B (local)",
@@ -872,7 +994,7 @@
    {
     "label": "Qwen3.5 27B (local)",
     "usd": 0,
-    "tokens": 78734786
+    "tokens": 78761878
    },
    {
     "label": "GPT-6 Luna",
@@ -917,12 +1039,12 @@
    {
     "label": "Qwen3 80B A3B Thinking (local)",
     "usd": 0,
-    "tokens": 23444
+    "tokens": 23451
    },
    {
     "label": "Qwen3 Coder (local)",
     "usd": 0,
-    "tokens": 11719
+    "tokens": 11722
    },
    {
     "label": "Codex Auto Review",
@@ -932,18 +1054,18 @@
   ]
  },
  "tier": {
-  "score": 2239820,
+  "score": 2055200,
   "top": 1,
   "label": "Top 1%",
   "power": "Tokenmaxxer"
  },
  "age": {
-  "years": 34,
+  "years": 38,
   "why": [
-   "21% after 22:00",
-   "17-word prompts",
-   "21% under 5 words",
-   "35-day streak"
+   "22% after 22:00",
+   "21-word prompts",
+   "35-day streak",
+   "22% please"
   ]
  },
  "twin": {
@@ -956,42 +1078,49 @@
    "id": "harness",
    "label": "Harness of the Year",
    "value": "Claude Code",
-   "detail": "75% of prompts",
+   "detail": "72% of prompts",
    "source": "prompts per harness"
   },
   {
    "id": "model",
    "label": "Model of the Year",
    "value": "Opus 5.5",
-   "detail": "69% of tokens",
+   "detail": "71% of tokens",
    "source": "tokens per model"
   },
   {
    "id": "tokens",
    "label": "Tokens",
-   "value": "68.5B",
+   "value": "74.6B",
    "detail": "97% re-read from cache",
    "source": "usage, de-duplicated"
   },
   {
    "id": "spendings",
    "label": "Spendings",
-   "value": "≈ $37K",
-   "detail": "$109/day at API list prices, Nov 2026",
+   "value": "≈ $39.4K",
+   "detail": "$114/day at API list prices, Nov 2026",
    "source": "tokens × list price"
   },
   {
    "id": "prompts",
    "label": "Prompts",
-   "value": "10,181",
+   "value": "9,175",
    "detail": "across 4 harnesses",
    "source": "typed prompts"
   },
   {
+   "id": "atOnce",
+   "label": "Agents at once",
+   "value": "126",
+   "detail": "sessions + subagents working together",
+   "source": "thread timestamps"
+  },
+  {
    "id": "sessions",
    "label": "Sessions",
-   "value": "1,298",
-   "detail": "up to 32 at once",
+   "value": "569",
+   "detail": "up to 126 at once",
    "source": "session files"
   },
   {
@@ -1011,42 +1140,42 @@
   {
    "id": "swarm",
    "label": "Swarm",
-   "value": "4,002 agents",
-   "detail": "3.1 per session",
+   "value": "4,948 agents",
+   "detail": "8.7 per session",
    "source": "subagent spawns"
   },
   {
    "id": "peakHour",
    "label": "Peak hour",
-   "value": "13:00",
-   "detail": "12% after midnight",
+   "value": "18:00",
+   "detail": "13% after midnight",
    "source": "prompt times"
   },
   {
    "id": "politeness",
    "label": "Politeness",
-   "value": "1,954× please",
-   "detail": "19% of prompts, 17× thanks",
+   "value": "2,040× please",
+   "detail": "22% of prompts, 17× thanks",
    "source": "prompt text, counted locally"
   },
   {
    "id": "backseat",
    "label": "Backseat driver",
-   "value": "410× Esc",
+   "value": "414× Esc",
    "detail": "interrupted mid-answer",
    "source": "interrupt markers"
   },
   {
    "id": "lines",
    "label": "Lines written",
-   "value": "1.08M",
-   "detail": "+1.08M / −33.2K",
+   "value": "1.19M",
+   "detail": "+1.19M / −37.6K",
    "source": "edit diffs"
   },
   {
    "id": "mostResumed",
    "label": "Most resumed",
-   "value": "42 days",
+   "value": "41 days",
    "detail": "one session, back again and again",
    "source": "session days"
   },
@@ -1068,35 +1197,35 @@
    "id": "tier",
    "label": "Top X%",
    "value": "Top 1%",
-   "detail": "score 2,239,820",
+   "detail": "score 2,055,200",
    "source": "prompts × active days"
   },
   {
    "id": "skill",
    "label": "Skill of the Year",
-   "value": "emil-design-eng",
-   "detail": "45 runs",
-   "source": "skill calls"
+   "value": "research",
+   "detail": "in 17 conversations",
+   "source": "skill uses, once per conversation"
   },
   {
    "id": "tool",
    "label": "Tool of the Year",
    "value": "Bash",
-   "detail": "183,195 calls",
+   "detail": "204,936 calls",
    "source": "tool calls, merged across harnesses"
   },
   {
    "id": "rateLimits",
    "label": "Limits reached",
    "value": "80 hits",
-   "detail": "on 7+ days · plan maxed",
+   "detail": "on 26+ days · plan maxed",
    "source": "limit messages"
   },
   {
    "id": "age",
    "label": "Agentic Age",
-   "value": "34",
-   "detail": "21% after 22:00 · 17-word prompts · 21% under 5 words · 35-day streak",
+   "value": "38",
+   "detail": "22% after 22:00 · 21-word prompts · 35-day streak · 22% please",
    "source": "rule table"
   },
   {
@@ -1109,7 +1238,7 @@
   {
    "id": "youreRight",
    "label": "“You’re right”",
-   "value": "221×",
+   "value": "233×",
    "detail": "32 absolutely",
    "source": "assistant text"
   },
@@ -1130,28 +1259,42 @@
   {
    "id": "screenshots",
    "label": "Screenshots",
-   "value": "392",
+   "value": "427",
    "detail": "pasted",
    "source": "image blocks"
   },
   {
    "id": "compactions",
    "label": "Compactions",
-   "value": "229",
+   "value": "331",
    "detail": "",
    "source": "compact events"
   },
   {
+   "id": "prs",
+   "label": "Shipped",
+   "value": "52 PRs",
+   "detail": "4,679 co-authored commits",
+   "source": "git + gh"
+  },
+  {
    "id": "ctrlZ",
    "label": "Ctrl+Z Award",
-   "value": "366 undos",
-   "detail": "",
+   "value": "376 undos",
+   "detail": "biggest cleanup 2,810 lines",
    "source": "git undos + rewinds + asks"
   }
  ],
- "roast": "1,954 pleases and 366 undos. Polite, but never quite sure.",
+ "roast": "Said please 2,040 times. The agents unionized anyway: 126 at once.",
  "privacy": {
   "projectsHidden": true
  },
- "roastBy": "Claude Code"
+ "roastBy": "Claude Code",
+ "skillLines": [
+  "17 chats. Outsourced curiosity, in bulk.",
+  "10 chats. Specs written, never read.",
+  "10 chats. Built a studio to avoid designing.",
+  "9 chats. Prototyped everything, shipped the vibes.",
+  "8 chats. Even your projects have conductors."
+ ]
 }

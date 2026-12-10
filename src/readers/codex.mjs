@@ -34,7 +34,7 @@ export async function scanFile(file, ctx) {
     const o = parse(line); if (!o) return;
     const t = o.type; const p = o.payload || {};
     if (t === 'session_meta') { // forked/subagent rollouts embed copies of the parent's meta: the first one is authoritative
-      if (!r.meta) r.meta = { id: p.id, start: toMs(p.timestamp || o.timestamp), cwd: p.cwd || null, sub: !!(p.source && typeof p.source === 'object' && 'subagent' in p.source), version: p.cli_version || null, provider: p.model_provider || null };
+      if (!r.meta) r.meta = { id: p.id, start: toMs(p.timestamp || o.timestamp), cwd: p.cwd || null, sub: !!(p.source && typeof p.source === 'object' && 'subagent' in p.source), parent: p.source?.subagent?.thread_spawn?.parent_thread_id || null, version: p.cli_version || null, provider: p.model_provider || null };
       return;
     }
     const ms = toMs(o.timestamp); if (!win(ms)) return;
@@ -100,7 +100,7 @@ export async function read(env, opts = {}) {
   const f = emptyFacts(id, label); const ps = new PromptStats();
   let files = [];
   for (const d of dirs(env)) if (await isDir(d)) { files = files.concat(await walk(d, n => n.endsWith('.jsonl') || n.endsWith('.jsonl.zst'))); f.coverage.sources.push(path.relative(path.join(env.home, '.codex'), d) + '/'); }
-  const seen = new Set(); const sessions = new Map(); const bySession = new Map(); const concEv = []; const threads = new Map();
+  const seen = new Set(); const sessions = new Map(); const bySession = new Map(); const concEv = []; const threads = new Map(); const parents = new Map(); const skillUses = [];
   const undos = emptyUndos(); const assistant = emptyAssistant(); const lines = { added: 0, removed: 0 };
   const rlKeys = new Set(); const rlDays = new Set();
   let top = 0, sub = 0, interrupts = 0, compactions = 0, subagents = 0, version = null, noMeta = 0;
@@ -112,7 +112,8 @@ export async function read(env, opts = {}) {
     if (m.version && (!version || cmpVer(m.version, version) > 0)) version = m.version;
     const isTop = !m.sub; if (isTop) top++; else sub++;
     for (const [cid, name] of r.tools) { if (seen.has('u' + cid)) continue; seen.add('u' + cid); inc(f.tools, name); if (name === 'spawn_agent') subagents++; }
-    for (const [cid, names] of r.skills) { if (seen.has('s' + cid)) continue; seen.add('s' + cid); for (const n of names) inc(f.skills, n); }
+    if (m.parent) parents.set(m.id, m.parent);
+    for (const [cid, names] of r.skills) { if (seen.has('s' + cid)) continue; seen.add('s' + cid); skillUses.push([m.id, names]); }
     for (const [cid, u] of r.undo) { if (seen.has('g' + cid)) continue; seen.add('g' + cid); for (const k of u) undos[k]++; }
     for (const [cid, a, b] of r.patches) { if (seen.has('p' + cid)) continue; seen.add('p' + cid); lines.added += a; lines.removed += b; }
     for (const [k, c] of r.phr) { if (seen.has('t' + k)) continue; seen.add('t' + k); addPhrases(assistant, c); }
@@ -138,6 +139,10 @@ export async function read(env, opts = {}) {
     }
   }, { onProgress: m => progress('Codex: ' + m) });
 
+  // skills: once per (conversation you started, skill); subagent threads fold into their root via parent_thread_id
+  const rootOf = id => { let x = id; for (let i = 0; i < 20 && parents.has(x); i++) x = parents.get(x); return x; };
+  const counted = new Set();
+  for (const [tid, names] of skillUses) for (const n of names) { const k = rootOf(tid) + '|' + n; if (!counted.has(k)) { counted.add(k); inc(f.skills, n); } }
   for (const [, s] of sessions) {
     if (!s.t.length) continue; let mn = Infinity; for (const t of s.t) { if (t < mn) mn = t; day(f, localDate(t)); }
     day(f, localDate(mn)).sessions++; f.sessions.count++;

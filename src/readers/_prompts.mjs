@@ -4,6 +4,13 @@ import { tokens, phrases, words, hasPlease, hasThanks, isCaps, swears, asksUndo,
 const PLACEHOLDER = /\[(?:Pasted text|Image|Pasted image)[^\]]*\]/gi;
 const TAGS = /<([a-zA-Z_-]+)[^>]*>[\s\S]*?<\/\1>/g;
 const WALL = 120;
+const SLASH = /^\/([a-z][a-z0-9:_-]{0,40})(?=\s|$)/; // a command, not a path like /home/...
+
+/** '/cmd' when the prompt is a slash command, else null */
+export function slashOf(text) {
+  const sl = SLASH.exec(String(text || '').replace(TAGS, ' ').replace(PLACEHOLDER, ' ').trim());
+  return sl ? '/' + sl[1] : null;
+}
 
 export class PromptStats {
   constructor() {
@@ -11,6 +18,8 @@ export class PromptStats {
     this.swearTotal = 0; this.swearBy = {}; this.undoAsks = 0;
     this.one = new Top(20); this.words = new Top(200); this.phr = new Top(100); this.slash = {};
   }
+  /** a built-in UI command (/resume, /usage, /model …): kept in `slash`, never a prompt */
+  addBuiltin(cmd) { this.slash[cmd] = (this.slash[cmd] || 0) + 1; }
   /** count one prompt; `text` is dropped after this call */
   add(text, { images = 0 } = {}) {
     this.count++; this.images += images;
@@ -19,7 +28,7 @@ export class PromptStats {
     const n = words(t);
     this.wc.set(n, (this.wc.get(n) || 0) + 1);
     if (n < 5) this.short++;
-    const sl = /^\/([a-z][a-z0-9:_-]{0,40})(?=\s|$)/.exec(t); // a command, not a path like /home/...
+    const sl = SLASH.exec(t);
     if (sl) { const k = '/' + sl[1]; this.slash[k] = (this.slash[k] || 0) + 1; return; }
     if (hasPlease(t)) this.please++;
     if (hasThanks(t)) this.thanks++;

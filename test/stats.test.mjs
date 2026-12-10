@@ -268,7 +268,7 @@ test('every award id can appear when data exists; roast + extras wired', () => {
   assertWrappedShape(w);
   assert.deepEqual(w.awards.map(a => a.id).sort(), [...AWARD_IDS].sort());
   const aw = Object.fromEntries(w.awards.map(a => [a.id, a]));
-  assert.equal(aw.skill.value, 'animate'); assert.equal(aw.skill.detail, '3 runs');
+  assert.equal(aw.skill.value, 'animate'); assert.equal(aw.skill.detail, 'in 3 conversations');
   assert.equal(aw.modelRace.value, '5 → 5.5');
   assert.equal(aw.prs.value, '4 PRs'); assert.equal(aw.prs.detail, '22 co-authored commits');
   assert.equal(aw.ctrlZ.value, '6 undos'); assert.equal(aw.ctrlZ.detail, 'biggest cleanup 120 lines');
@@ -385,4 +385,16 @@ test('peakThreads: overlapping threads count, idle gaps end a stretch', async ()
   assert.equal(peakThreads([[0, 1 * m], [30 * m, 31 * m]]), 1);           // one after the other
   assert.equal(peakThreads([[0, 60 * m], [30 * m]]), 1);                  // a 60-min silence is not "working"
   assert.equal(peakThreads([]), null);
+});
+
+test('--play names land on the right sides, whatever order the axes are stored in', async () => {
+  const { execFileSync } = await import('node:child_process'); const fs2 = await import('node:fs'); const os2 = await import('node:os'); const p2 = await import('node:path');
+  const dir = fs2.mkdtempSync(p2.join(os2.tmpdir(), 'aw-play-'));
+  const w = JSON.parse(fs2.readFileSync(new URL('./fixtures/sample-wrapped.json', import.meta.url)));
+  w.playstyle = { top: 'run', title: 'x', axes: ['life', 'delegate', 'research', 'build', 'explore', 'run'].map(id => ({ id, label: id, count: 1, share: .1 })) };
+  fs2.writeFileSync(p2.join(dir, 'w.json'), JSON.stringify(w));
+  execFileSync(process.execPath, [new URL('../src/cli.mjs', import.meta.url).pathname, '--from', p2.join(dir, 'w.json'), '--json', '--no-open', '--out', dir, '--play', 'T | B | E | R | W | D | L'], { stdio: 'ignore' });
+  const out = JSON.parse(fs2.readFileSync(p2.join(dir, `wrapped-${w.year}.json`)));
+  assert.deepEqual(Object.fromEntries(out.playstyle.axes.map(a => [a.id, a.label])), { life: 'L', delegate: 'D', research: 'W', build: 'B', explore: 'E', run: 'R' });
+  assert.equal(out.playstyle.title, 'T');
 });

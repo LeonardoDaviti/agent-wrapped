@@ -68,17 +68,19 @@ export async function scanFile(file, ctx) {
   return r;
 }
 
-export async function read(env, opts = {}) {
+/** `as` lets harnesses built on Pi's agent core (OpenClaw) reuse this reader: { id, label, dirs(env) → [sessionDirs], source } */
+export async function read(env, opts = {}, as = null) {
   const w = windowOf(env, opts); const progress = opts.onProgress || (() => {});
-  const f = emptyFacts(id, label); const ps = new PromptStats();
-  const dir = path.join(agentDir(env), 'sessions');
-  const files = (await isDir(dir)) ? await walk(dir, n => n.endsWith('.jsonl')) : [];
-  if (files.length) f.coverage.sources.push('agent/sessions/*.jsonl');
+  const ID = as?.id || id, LABEL = as?.label || label;
+  const f = emptyFacts(ID, LABEL); const ps = new PromptStats();
+  let files = [];
+  for (const dir of as ? await as.dirs(env) : [path.join(agentDir(env), 'sessions')]) if (await isDir(dir)) files = files.concat(await walk(dir, n => n.endsWith('.jsonl')));
+  if (files.length) f.coverage.sources.push(as?.source || 'agent/sessions/*.jsonl');
   const sessions = new Map(); const bySession = new Map(); const concEv = []; const kids = new Map();
   const undos = emptyUndos(); const assistant = emptyAssistant(); const lines = { added: 0, removed: 0 };
   const rlDays = new Set(); let rlHits = 0, interrupts = 0, compactions = 0, subagents = 0;
   const local = await localProviders(env); const providers = {};
-  progress(`Pi: ${files.length} session files`);
+  progress(`${LABEL}: ${files.length} session files`);
   await mapFiles(import.meta.url, 'scanFile', files, { start: w.start, end: w.end }, (r, file) => {
     const sid = r.sid || file.path; const proj = basename(r.cwd);
     if (r.t.length) { const s = sessions.get(sid) || { t: [], project: proj }; for (const t of r.t) s.t.push(t); sessions.set(sid, s); }
@@ -94,7 +96,7 @@ export async function read(env, opts = {}) {
     for (const ms of r.errors) { rlHits++; rlDays.add(localDate(ms)); }
     for (const [p, c] of r.kids) { const s = kids.get(sid + p) || new Set(); s.add(c); kids.set(sid + p, s); }
     interrupts += r.aborted; compactions += r.compactions; lines.added += r.added; lines.removed += r.removed;
-  }, { onProgress: m => progress('Pi: ' + m) });
+  }, { onProgress: m => progress(LABEL + ': ' + m) });
 
   for (const m in providers) { f.models[m].provider = providers[m]; if (local(providers[m])) f.models[m].local = true; }
   for (const [, s] of sessions) {
@@ -111,9 +113,11 @@ export async function read(env, opts = {}) {
   let rewinds = 0; for (const [, s] of kids) if (s.size > 1) rewinds += s.size - 1; f.rewinds = rewinds;
   f.projects = Object.fromEntries(Object.entries(f.projects).sort((a, b) => b[1] - a[1]).slice(0, 20));
 
-  const settings = await readJSON(path.join(agentDir(env), 'settings.json'));
-  if (settings && typeof settings.lastChangelogVersion === 'string') f.version = settings.lastChangelogVersion;
-  f.theme = await readTheme(env, settings);
+  if (!as) {
+    const settings = await readJSON(path.join(agentDir(env), 'settings.json'));
+    if (settings && typeof settings.lastChangelogVersion === 'string') f.version = settings.lastChangelogVersion;
+    f.theme = await readTheme(env, settings);
+  }
   f.coverage.notes.push('interrupts = assistant turns stopped with Esc (stopReason aborted)');
   return finishCoverage(f);
 }

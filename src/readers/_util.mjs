@@ -227,3 +227,34 @@ export function parseJSONC(text) {
   }
   try { return JSON.parse(out.replace(/,(\s*[}\]])/g, '$1')); } catch { return undefined; }
 }
+
+/** events → episodes: sorted timestamps (ms) whose gaps stay ≤ `gap` collapse into one (retries, parallel subagents) */
+export function episodes(ts, gap = 30 * 60e3) {
+  const t = [...ts].filter(Number.isFinite).sort((a, b) => a - b); let n = 0;
+  for (let i = 0; i < t.length; i++) if (!i || t[i] - t[i - 1] > gap) n++;
+  return n;
+}
+
+/** a skill used by reading its SKILL.md from a shell (cat / sed / head / tail / nl / less / bat), also among other files:
+ *  `cat a.md ~/.x/skills/[category/]name/SKILL.md`. Stops at ; & | newlines (and escaped \n inside JSON/JS strings). */
+const RE_SKILL_READ = /\b(?:cat|sed -n \S+|head(?: -n ?\d+)?|tail(?: -n ?\d+)?|nl -ba|less|bat)\s+(?:(?!\\n)[^;&|\n`])*?((?:[^\s"'`;&|]*\/)?skills\/((?:[\w.:-]+\/)*?[\w.:-]+)\/SKILL\.md)/g;
+const RE_SKILL_PATH = /^(.*\/)?skills\/((?:[\w.:-]+\/)*?[\w.:-]+)\/SKILL\.md$/;
+/** shell command → [{ name, pack }] of skills read (name = last folder before SKILL.md) */
+export function skillReadsIn(cmd) {
+  if (!cmd || cmd.indexOf('SKILL.md') < 0) return [];
+  const out = []; for (const m of cmd.matchAll(RE_SKILL_READ)) out.push({ name: m[2].split('/').pop(), pack: packOfSkillPath(m[1]) });
+  return out;
+}
+/** path of a file → { name, pack } when it is a skills/…/NAME/SKILL.md, else null */
+export function skillOfPath(p) {
+  const m = RE_SKILL_PATH.exec(String(p || '').replace(/\\/g, '/')); if (!m) return null;
+  return { name: m[2].split('/').pop(), pack: packOfSkillPath(p) };
+}
+/** the plugin / package a SKILL.md path belongs to; null for the user's own skills (~/.codex/skills, ~/.claude/skills …) */
+export function packOfSkillPath(p) {
+  const s = String(p || '').replace(/\\/g, '/');
+  let m = /\/plugins\/cache\/[^/]+\/([^/]+)\//.exec(s); if (m) return m[1];         // …/plugins/cache/<marketplace>/<plugin>/<ver>/skills/
+  m = /\/plugins\/marketplaces\/([^/]+)\/(?:plugins\/([^/]+)\/)?/.exec(s); if (m) return m[2] || m[1];
+  m = /\/(?:plugins|node_modules|packages|git\/[^/]+\/[^/]+)\/((?:@[^/]+\/)?[^/]+)\/(?:[^/]+\/)*?skills\//.exec(s); if (m) return m[1];
+  return null;
+}

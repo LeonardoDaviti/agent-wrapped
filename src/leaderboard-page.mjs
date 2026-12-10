@@ -6,13 +6,14 @@ import { logos } from './render.mjs';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const big = n => n >= 1e12 ? (n / 1e12).toFixed(2) + 'T' : n >= 1e9 ? (n / 1e9).toFixed(1) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : Math.round(n).toLocaleString('en-US');
-const NAMES = { 'claude-code': 'Claude Code', codex: 'Codex', cursor: 'Cursor', 'gemini-cli': 'Gemini CLI', 'qwen-code': 'Qwen Code', opencode: 'OpenCode', pi: 'Pi', 'mistral-vibe': 'Mistral Vibe' };
+const NAMES = { 'claude-code': 'Claude Code', codex: 'Codex', cursor: 'Cursor', 'gemini-cli': 'Gemini CLI', 'qwen-code': 'Qwen Code', opencode: 'OpenCode', pi: 'Pi', openclaw: 'OpenClaw', 'mistral-vibe': 'Mistral Vibe' };
 // row themes = the landing's harness palettes (site/index.html), so a row reads as "that harness" at a glance
 const THEME = `
 .r{--bg:#141413;--fg:#f3f0e8;--dim:#8f8c84;--acc:#d77757;--sf:#232220;--line:#f3f0e81f;--fd:'Commit Mono',ui-monospace,monospace;--fwt:700;--fs:normal;--fl:-.04em;--tt:none}
 .r.codex{--bg:radial-gradient(80% 140% at 10% 0%,#dbdffe,transparent),radial-gradient(70% 160% at 95% 80%,#a4cdfb,transparent),#eef0ff;--fg:#0b0b0b;--dim:#474b66;--acc:#3b5bfd;--sf:#ffffffb3;--line:#0b0b0b1f;--fd:'Mona Sans',system-ui,sans-serif;--fl:-.04em}
 .r.pi{--bg:linear-gradient(#ffffff08 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/22px 22px,#0d1116;--fg:#ebe7e4;--dim:#9fa4ab;--acc:#6a9fcc;--sf:#18202b;--fd:'Source Serif 4',Georgia,serif;--fwt:600;--fs:italic;--fl:-.02em}
 .r.mistral-vibe{--bg:linear-gradient(90deg,#ffaf01 0 20%,#ff8204 0 40%,#fa500f 0 60%,#e51300 0 80%,#c4001d 0) top/100% 5px no-repeat,#1d1d2a;--fg:#f5f4ef;--dim:#a9a8b8;--acc:#ff8204;--sf:#2c2c3c;--fd:'Mona Sans',system-ui,sans-serif;--fwt:900;--tt:uppercase;--fl:-.03em}
+.r.openclaw{--bg:radial-gradient(70% 140% at 90% 0%,#ff4d4d2e,transparent),#050810;--fg:#f5fbff;--dim:#9aa3b5;--acc:#ff4d4d;--sf:#121826;--fd:'Mona Sans',system-ui,sans-serif;--fwt:900}
 .r.opencode{--bg:#0a0a0a;--fg:#eee;--dim:#8a8a8a;--acc:#fab283;--sf:#1e1e1e}
 .r.cursor{--bg:radial-gradient(70% 120% at 85% 20%,#ffffff12,transparent),#0a0a0a;--fg:#ededed;--dim:#8f8f8f;--acc:#ededed;--sf:#1c1c1c;--fd:'Mona Sans',system-ui,sans-serif}
 .r.gemini-cli,.r.qwen-code{--bg:radial-gradient(60% 140% at 8% 0%,#4285f43a,transparent),radial-gradient(50% 140% at 96% 40%,#9b72cb36,transparent),#131314;--fg:#e3e3e3;--dim:#9aa0a6;--acc:#8ab4f8;--sf:#1e1f20;--fd:'Mona Sans',system-ui,sans-serif}`;

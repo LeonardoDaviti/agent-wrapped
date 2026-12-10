@@ -9,7 +9,7 @@ import { agenticAge } from './age.mjs';
 import { agentTwin } from './twin.mjs';
 import { buildAwards } from './awards.mjs';
 
-export const SKINS = ['wrapped', 'anthropic', 'claude-code', 'codex', 'cursor', 'gemini-cli', 'opencode', 'pi', 'hermes', 'mistral-vibe'];
+export const SKINS = ['wrapped', 'anthropic', 'claude-code', 'codex', 'cursor', 'gemini-cli', 'opencode', 'pi', 'openclaw', 'hermes', 'mistral-vibe'];
 /** harnesses that wear another harness's skin (Qwen Code forked Gemini CLI) */
 const SKIN_OF = { 'qwen-code': 'gemini-cli' };
 
@@ -148,6 +148,25 @@ function daysSoFar(year, now) {
  * facts: HarnessFacts[] · opts: { year, extras?, handle? (string | { github, display, avatar }), now? (Date), roast? }
  * → Wrapped (CONTRACT §4)
  */
+// tool name → kind of work. Life = the personal-assistant side (mail, calendar, chat apps, schedules, docs): OpenClaw-style use.
+const PLAY = [
+  ['life', 'Life admin', /gmail|mail|calendar|slack|telegram|whatsapp|discord|imessage|signal|notion|todoist|reminder|spotify|cron|schedule|wakeup|home.?assistant|docs__|drive|contacts|shopping|travel/i],
+  ['delegate', 'Bossing agents', /^(agent|task|spawn_agent|send_?message|sendmessage|wait_agent|followup_task|list_?agents|subagenthandback|interrupt_agent|workflow|taskstop|taskcreate|taskupdate|taskoutput|wait|self\.wait|subagents?)$/i],
+  ['research', 'Web digging', /websearch|webfetch|web_search|open_url|news_search|browser|fetch_url|search_web|connector_web/i],
+  ['build', 'Shipping code', /^(write|edit|multiedit|notebookedit|apply_patch|create_file|str_replace|file_system\.(write_file|edit)|patch)$/i],
+  ['explore', 'Reading code', /^(read|grep|glob|ls|list|find|search|file_system\.read_file|skill\.read|codebase_search|view)$/i],
+  ['run', 'Terminal', /^(bash|exec|shell|run_shell_command|local_shell|js|python|file_system\.bash|monitor|process\..*|terminal|exec_command)$/i],
+];
+const ARCH = { build: 'The Shipper', explore: 'The Detective', run: 'The Terminal Goblin', research: 'The Rabbit-Holer', delegate: 'The Agent Boss', life: 'The Life Hacker' };
+export function playstyleOf(tools) {
+  const c = Object.fromEntries(PLAY.map(([k]) => [k, 0]));
+  for (const [name, n] of Object.entries(tools || {})) { const hit = PLAY.find(([, , re]) => re.test(name)); if (hit) c[hit[0]] += n; }
+  const total = Object.values(c).reduce((a, b) => a + b, 0); if (!total) return null;
+  const axes = PLAY.map(([id, label]) => ({ id, label, count: c[id], share: Math.round(1000 * c[id] / total) / 1000 }));
+  const top = [...axes].sort((a, b) => b.count - a.count)[0];
+  return { axes, top: top.id, title: ARCH[top.id] };
+}
+
 export function buildWrapped(facts, { year, extras = null, handle = null, now = new Date(), roast = null, current = null } = {}) {
   facts = (facts || []).filter(Boolean);
   year = year || now.getFullYear();
@@ -176,7 +195,7 @@ export function buildWrapped(facts, { year, extras = null, handle = null, now = 
 
   // spendings + models by tokens
   const sp = spendings(m.models, { days: daysSoFar(year, now) });
-  const models = modelIds.map(id => ({ id, label: modelLabel(id), tokens: tokSum(m.models[id]) }))
+  const models = modelIds.map(id => ({ id, label: modelLabel(id), tokens: tokSum(m.models[id]), ...(m.models[id].local ? { local: true } : {}) }))
     .filter(x => x.tokens > 0).sort((a, b) => b.tokens - a.tokens)
     .map(x => ({ ...x, share: tokens ? Math.round(1000 * x.tokens / tokens) / 1000 : 0, usd: sp.perModel[x.id] == null ? null : Math.round(sp.perModel[x.id]) }));
 
@@ -205,6 +224,12 @@ export function buildWrapped(facts, { year, extras = null, handle = null, now = 
     ['oneWord', ow ? '“' + ow[0] + '”' : null, ow ? ow[1] : null, 'Your favourite reply'],
   ].filter(([, w, n]) => w && n > 0).map(([id, word, count, line]) => ({ id, word, count, line }));
   const habit = habits.find(h => h.id === 'please')?.id || [...habits].sort((x, y) => y.count - x.count)[0]?.id || null;
+  // cloud vs local: tokens served by models on this machine (llama.cpp, Ollama, LM Studio, …) vs hosted ones
+  const localTok = models.filter(x => x.local).reduce((n, x) => n + x.tokens, 0);
+  const localCloud = localTok > 0 ? { local: localTok, cloud: Math.max(0, tokens - localTok), share: Math.round(1000 * localTok / (tokens || 1)) / 1000,
+    models: models.filter(x => x.local).slice(0, 4).map(x => [x.label, x.tokens]) } : null;
+  // playstyle: what the agents spent their tool calls on (all harnesses, MCP included)
+  const playstyle = playstyleOf({ ...(m.tools || {}), ...Object.fromEntries(Object.entries(m.mcp || {}).map(([k, v]) => ['mcp__' + k, v])) });
   const top5 = { tools: topN(mergeTools(m.tools)), skills: topN(m.skills), models: models.slice(0, 5).map(x => [x.label, x.share]) };
   const DECOYS = ['Opus 5.5', 'Sonnet 5.5', 'GPT-6 Astra', 'Gemini 3 Pro', 'Opus 5', 'Devstral 2', 'Qwen3 Coder', 'Haiku 5.5'];
   let quiz = null;
@@ -243,7 +268,7 @@ export function buildWrapped(facts, { year, extras = null, handle = null, now = 
   const w = {
     schema: 1, year, generatedAt: now.toISOString(),
     compare: tokenComparison(totals.ioTokens),
-    busiest, top5, quiz, dayLine: null, habits, habit, projects: projects.length ? projects : null,
+    busiest, top5, quiz, dayLine: null, habits, habit, localCloud, playstyle, projects: projects.length ? projects : null,
     handle: h,
     coverage: facts.map(f => ({ harness: f.harness, label: f.label, from: f.coverage?.from ?? null, to: f.coverage?.to ?? null, notes: f.coverage?.notes || [] })),
     // the harness the user ran us from wears the wrap (with its custom theme); else the most-used one

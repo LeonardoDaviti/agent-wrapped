@@ -81,7 +81,7 @@ export function buildAwards(ctx) {
   }
 
   const sk = top(m.skills), mcp = top(m.mcp);
-  if (sk) add('skill', 'Skill of the Year', sk[0], `${num(sk[1])} runs`, 'skill calls');
+  if (sk) add('skill', 'Skill of the Year', sk[0], `in ${num(sk[1])} conversation${sk[1] === 1 ? '' : 's'}`, 'skill uses, once per conversation');
   else if (mcp) add('skill', 'Skill of the Year', mcp[0], `${num(mcp[1])} MCP calls`, 'MCP calls');
 
   // Tool of the Year

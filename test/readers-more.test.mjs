@@ -41,7 +41,7 @@ function tempHome(h) {
 }
 
 test('beta readers registered in display order', () => {
-  assert.deepEqual(readers.map(r => r.id), ['claude-code', 'codex', 'cursor', 'gemini-cli', 'qwen-code', 'opencode', 'pi', 'mistral-vibe']);
+  assert.deepEqual(readers.map(r => r.id), ['claude-code', 'codex', 'cursor', 'gemini-cli', 'qwen-code', 'opencode', 'pi', 'openclaw', 'mistral-vibe']);
 });
 
 test('beta readers: missing folders → found:false, empty facts; empty Gemini tmp/ is not a find', async () => {
@@ -270,4 +270,15 @@ test('cursor + opencode without node:sqlite: found, coverage note, null counts, 
     const wr = buildWrapped([f, o], { year: 2026, now: NOW });
     assert.equal(wr.totals.prompts, 0);
   } finally { _simulateNoSqlite(false); fs.rmSync(home, { recursive: true, force: true }); }
+});
+
+test('openclaw: Pi-format transcripts under ~/.openclaw/agents/*/sessions; deleted sessions skipped', async () => {
+  const { openclaw, pi } = await import('../src/readers/index.mjs');
+  const here = path.dirname(fileURLToPath(import.meta.url));
+  const env = h => ({ home: path.join(here, 'fixtures', h), platform: process.platform, now: new Date('2026-12-04T12:00:00Z'), year: 2026, env: {} });
+  assert.equal((await openclaw.detect(env('openclaw'))).found, true);
+  const oc = await openclaw.read(env('openclaw'), { year: 2026 }), p = await pi.read(env('pi'), { year: 2026 });
+  const tok = f => Object.values(f.models).reduce((a, m) => a + m.input + m.output + m.cacheRead + m.cacheWrite, 0);
+  assert.equal(oc.harness, 'openclaw'); assert.equal(oc.sessions.count, 1);
+  assert.equal(tok(oc), tok(p)); assert.equal(oc.prompts.count, p.prompts.count);
 });

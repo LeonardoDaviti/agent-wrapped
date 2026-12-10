@@ -26,14 +26,16 @@ If a sandbox blocks reading a folder, ask the user once for read access; otherwi
 From the printed `wrapped-<year>.json` only, write three lines; every number copied exactly from the file, no project names.
 
 1. **Roast** (≤ 14 words): savage and creative, a comedian roasting a friend. Pick their most damning habit (please ×, Esc ×, undos, "you're right" ×, ALL CAPS, 3 a.m. prompts, rate limits, one-word prompts, word of the year) and twist it: a fake diagnosis, a fake job title, a court verdict, a breakup text, a sports stat. Roast the habit, never the person. No filler like "polite but unsure", no hedging.
-2. **Tokens line** (≤ 16 words): pick a work from `compare.options`, use its `times` exactly, and land the punchline on one of their real quirks.
-3. **Busiest day** (≤ 20 words): a playful guess at what happened on `busiest.date`.
+2. **Tokens line** (≤ 16 words): pick a work from `compare.options`, use its `times` exactly, and make it ironic: deadpan, absurd logic, a twist nobody sees coming ("Read Moby-Dick 1,800 times. Still never found the bug."). Never a recap of two stats.
+3. **Busiest day** (≤ 20 words): an ironic, oddly specific guess at what happened on `busiest.date` (deadpan beats cute).
 4. **Habit**: the `id` from `habits[]` that says the most about them (please, caps, swears, undo, oneWord…); it faces off against their Esc count.
+5. **Skill lines**: one line per skill in `top5.skills`, in order, ≤ 8 words each, same ironic voice, about what that skill says about them. Use each skill's own count if you cite one.
+6. **Playstyle**: from `playstyle.axes` (build, explore, run, research, delegate, life = what their agents spent tool calls on) write a title (≤ 3 words, a character they'd recognise) and a 1–3 word name per side, in that order, in their voice.
 
 ## 3 · Render and open
 
 ```bash
-npx -y wrapped-agents@1.4.1 --from "<path to wrapped-<year>.json>" --roast "<your line>" --quip "<your tokens line>" --day "<your busiest-day guess>" --habit <habit id> --roast-by "<your harness, e.g. Claude Code>"
+npx -y wrapped-agents@1.4.1 --from "<path to wrapped-<year>.json>" --roast "<your line>" --quip "<your tokens line>" --day "<your busiest-day guess>" --habit <habit id> --skill-lines "<line 1> | <line 2> | <line 3> | <line 4> | <line 5>" --play "<title> | <build> | <explore> | <run> | <research> | <delegate> | <life>" --roast-by "<your harness, e.g. Claude Code>"
 ```
 
 If `handle.github` in the file is null, ask the user for their GitHub username first and add `--handle <name>`. If they ask for a different look, add `--skin <wrapped|anthropic|claude-code|codex|opencode|pi|hermes|mistral-vibe|yours>` (default: the harness you are running in, with its own theme).

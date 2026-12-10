@@ -43,10 +43,10 @@ test('claude-code: history + stats-cache + transcripts, de-dup, fork copies, yea
   assert.equal((await claudeCode.detect(env(fx('claude-code')))).found, true);
   const f = await read(claudeCode, 'claude-code'); shape(f, claudeCode); noSecrets(f);
   const p = f.prompts;
-  assert.equal(p.count, 5);                                   // 2025 line and the broken line skipped
+  assert.equal(p.count, 4);                                   // 2025 line, the broken line and the built-in /resume skipped
   assert.deepEqual(f.slash, { '/resume': 1 });
   assert.equal(p.please, 2); assert.equal(p.undoAsks, 1); assert.equal(p.images, 1); assert.deepEqual(p.oneWord, { continue: 1 });
-  assert.equal(Object.values(p.wordHist).reduce((a, b) => a + b, 0), 5);
+  assert.equal(Object.values(p.wordHist).reduce((a, b) => a + b, 0), 4);
   assert.deepEqual(Object.keys(f.days), ['2026-03-10', '2026-03-11', '2026-03-12'].map(d => ld(d + 'T12:00:00Z')));
   assert.equal(f.sessions.count, 2);                         // 1 from stats-cache before cutover + 1 transcript session
   // tokens: before cutover 2026-03-11 = (modelUsage − overlap) × measured de-dup factor 0.5 = 1160 (estimated);
@@ -62,7 +62,7 @@ test('claude-code: history + stats-cache + transcripts, de-dup, fork copies, yea
   assert.deepEqual(f.lines, { added: 2, removed: 1 }); assert.equal(f.gitUndos.reset, 1); assert.equal(f.rewinds, 1);
   assert.equal(f.assistant.youreRight, 1); assert.equal(f.assistant.absolutelyRight, 1);
   assert.deepEqual(f.theme, { name: 'light', builtin: true, colors: null });
-  assert.equal(f.version, '2.1.300'); assert.equal(f.sessions.mostResumed.days, 2);
+  assert.equal(f.version, '2.1.300'); assert.equal(f.sessions.mostResumed.days, 1); // a bare /resume is a UI command, not a day of work
 });
 
 test('claude-code: year filter excludes other years', async () => {

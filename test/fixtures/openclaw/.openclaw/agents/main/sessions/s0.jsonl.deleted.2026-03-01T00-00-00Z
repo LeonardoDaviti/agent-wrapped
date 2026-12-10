@@ -1,0 +1,13 @@
+{"type":"session","version":3,"id":"p1","timestamp":"2026-03-10T12:00:00.000Z","cwd":"/home/u/proj-d"}
+{"type":"model_change","id":"mc","parentId":null,"timestamp":"2026-03-10T12:00:00.000Z","provider":"local-llm","modelId":"qwen-test"}
+{"type":"message","id":"a","parentId":"mc","timestamp":"2026-03-10T12:00:01.000Z","message":{"role":"user","content":[{"type":"text","text":"please add tests"}],"timestamp":1773144001000}}
+{"type":"message","id":"b","parentId":"a","timestamp":"2026-03-10T12:00:10.000Z","message":{"role":"assistant","provider":"local-llm","model":"qwen-test","usage":{"input":100,"output":20,"cacheRead":50,"cacheWrite":0,"totalTokens":170},"stopReason":"toolUse","content":[{"type":"text","text":"Perfect! Great question."},{"type":"toolCall","id":"k1","name":"bash","arguments":{"command":"git restore ."}},{"type":"toolCall","id":"k2","name":"write","arguments":{"path":"a","content":"l1\nl2\nl3"}}],"timestamp":1773144010000}}
+{"type":"message","id":"c","parentId":"b","timestamp":"2026-03-10T12:00:11.000Z","message":{"role":"toolResult","toolCallId":"k2","toolName":"write","content":[],"isError":false,"timestamp":1773144011000}}
+{"type":"message","id":"d","parentId":"c","timestamp":"2026-03-10T12:00:12.000Z","message":{"role":"toolResult","toolCallId":"k3","toolName":"edit","content":[],"isError":false,"details":{"diff":"+a\n-b\n c"},"timestamp":1773144012000}}
+{"type":"message","id":"e","parentId":"d","timestamp":"2026-03-10T12:00:20.000Z","message":{"role":"assistant","provider":"local-llm","model":"qwen-test","usage":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0},"stopReason":"aborted","content":[],"timestamp":1773144020000}}
+{"type":"message","id":"f","parentId":"e","timestamp":"2026-03-10T12:00:30.000Z","message":{"role":"assistant","provider":"local-llm","model":"qwen-test","usage":{"input":0,"output":0},"stopReason":"error","errorMessage":"429 Too Many Requests","content":[],"timestamp":1773144030000}}
+{"type":"compaction","id":"g","parentId":"f","timestamp":"2026-03-10T12:01:00.000Z","summary":"x"}
+{"type":"message","id":"h","parentId":"g","timestamp":"2026-03-11T12:00:00.000Z","message":{"role":"user","content":[{"type":"text","text":"my password is hunter2"}],"timestamp":1773230400000}}
+{"type":"message","id":"i","parentId":"g","timestamp":"2026-03-11T12:01:00.000Z","message":{"role":"user","content":[{"type":"text","text":"second branch"},{"type":"image","data":"","mimeType":"image/png"}],"timestamp":1773230460000}}
+{"type":"message","id":"j","parentId":"g","timestamp":"2025-12-31T12:00:00.000Z","message":{"role":"user","content":[{"type":"text","text":"last year"}],"timestamp":1767182400000}}
+{oops

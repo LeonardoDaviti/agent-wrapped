@@ -19,7 +19,7 @@ usage: npx wrapped-agents [options]
 
   --year <yyyy>        year to wrap (default: this year)
   --handle <name>      GitHub username shown on the cards (default: detected)
-  --skin <name>        wrapped | anthropic | claude-code | codex | cursor | gemini-cli | opencode | pi | hermes | mistral-vibe | yours
+  --skin <name>        wrapped | anthropic | claude-code | codex | cursor | gemini-cli | opencode | pi | openclaw | hermes | mistral-vibe | yours
                        (default: the harness you run it from, with its own theme; else your most-used one)
   --out <dir>          where to write the page (default: ${path.join(os.tmpdir(), 'agent-wrapped')})
   --json               build wrapped.json only and print its path (for agents)
@@ -27,6 +27,8 @@ usage: npx wrapped-agents [options]
   --roast "<line>"     your agent's roast (≤ 12 words, numbers from this wrap)
   --quip "<line>"     your agent's funny line for the tokens slide (numbers from compare.options)
   --day "<line>"       your agent's guess at what happened on your busiest day
+  --play "title | build | explore | run | research | delegate | life"  your agent's names for the playstyle radar
+  --skill-lines "a | b | …"  one short line per top skill, in order (written by your agent; else "N runs")
   --offline            don't download the public leaderboard (the private "where you'd land" card shows only you)
   --habit <id>         which habit leads the manners slide (one of habits[].id in the json)
   --roast-by <name>    who wrote it, e.g. "Claude Code" (shown under the roast)
@@ -52,6 +54,8 @@ function args(argv) {
     else if (k === '--roast-by') a.roastBy = v();
     else if (k === '--habit') a.habit = v();
     else if (k === '--offline') a.offline = true;
+    else if (k === '--skill-lines') a.skillLines = v();
+    else if (k === '--play') a.play = v();
     else if (k === '--quip') a.quip = v();
     else if (k === '--day') a.day = v();
     else if (k === '--show-projects') a.showProjects = true;
@@ -66,7 +70,7 @@ const log = (...m) => process.stderr.write(m.join(' ') + '\n');
 
 /** GitHub username: gh (if already logged in) → git config github.user → null (the skill then asks) */
 async function detectHandle() {
-  try { const { stdout } = await run('gh', ['api', 'user', '--jq', '.login'], { timeout: 5000 }); if (stdout.trim()) return stdout.trim(); } catch {}
+  try { const { stdout } = await run('gh', ['api', 'user', '--jq', '.login'], { timeout: 15000 }); if (stdout.trim()) return stdout.trim(); } catch {}
   try { const { stdout } = await run('git', ['config', '--global', 'github.user'], { timeout: 3000 }); if (stdout.trim()) return stdout.trim(); } catch {}
   return null;
 }
@@ -88,6 +92,8 @@ async function main() {
   if (a.help) return console.log(HELP);
   const env = { home: os.homedir(), platform: process.platform, now: new Date(), year: a.year };
   let wrapped;
+  // ask GitHub who you are right away, in parallel with reading (asking afterwards, under load, could time out → no name)
+  const handleP = a.from || a.handle ? Promise.resolve(a.handle || null) : detectHandle();
 
   if (a.from) {
     wrapped = JSON.parse(fs.readFileSync(a.from, 'utf8'));
@@ -101,10 +107,10 @@ async function main() {
       try { facts.push(await r.read(env, { year: a.year, onProgress: m => log(`    ${m}`) })); }
       catch (e) { log(`  ${r.label}: could not read (${e.message})`); }
     }
-    if (!facts.length) { log('No agent history found for', a.year, '(looked for Claude Code, Codex, Cursor, Gemini CLI, Qwen Code, OpenCode, Pi and Mistral Vibe). If your agent keeps its logs somewhere else, open an issue: https://github.com/LeonardoDaviti/agent-wrapped/issues'); process.exit(1); }
+    if (!facts.length) { log('No agent history found for', a.year, '(looked for Claude Code, Codex, Cursor, Gemini CLI, Qwen Code, OpenCode, Pi, OpenClaw and Mistral Vibe). If your agent keeps its logs somewhere else, open an issue: https://github.com/LeonardoDaviti/agent-wrapped/issues'); process.exit(1); }
     let extras = null;
     if (a.git) { try { const { collectExtras } = await import('./stats/git.mjs'); extras = await collectExtras({ home: env.home, year: a.year }); } catch (e) { log(`  git: skipped (${e.message})`); } }
-    const handle = a.handle || await detectHandle();
+    const handle = a.handle || await handleP;
     wrapped = buildWrapped(facts, { year: a.year, extras, handle, now: env.now, current: currentHarness() });
     log(`  done in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   }
@@ -128,6 +134,15 @@ async function main() {
     const t = String(val).replace(/\s+/g, ' ').trim(), words = t.split(' ');
     wrapped[key] = t ? (words.length > max ? words.slice(0, max).join(' ') + '…' : t) : null;
     if (wrapped[key] && !roastNumbersOk(wrapped, wrapped[key])) log(`warning: --${key === 'dayLine' ? 'day' : key} cites numbers that aren't in this wrap; please re-write it`);
+  }
+  if (a.skillLines !== undefined) {
+    wrapped.skillLines = String(a.skillLines).split('|').map(x => cleanRoast(x, 9)).slice(0, 5);
+    if (wrapped.skillLines.some(x => x && !roastNumbersOk(wrapped, x))) log('warning: --skill-lines cite numbers that aren\'t in this wrap; please re-write them');
+  }
+  if (a.play !== undefined && wrapped.playstyle) {
+    const [title, ...labels] = String(a.play).split('|').map(x => cleanRoast(x, 4));
+    wrapped.playstyle = { ...wrapped.playstyle, title: title || wrapped.playstyle.title,
+      axes: wrapped.playstyle.axes.map(x => { const i = PLAY_ORDER.indexOf(x.id); return labels[i] ? { ...x, label: labels[i] } : x; }) };
   }
   if (a.habit !== undefined) {
     if ((wrapped.habits || []).some(h => h.id === a.habit)) wrapped.habit = a.habit;
@@ -160,7 +175,8 @@ async function fetchBoard(w) {
     return { year: b.year, joined: players.length !== others.length, rank: others.filter(p => p.tokens > you).length + 1, total: others.length + 1, players: others.slice(0, 200) };
   } catch { return null; }
 }
-const NAMES = { 'claude-code': 'Claude Code', codex: 'Codex', cursor: 'Cursor', 'gemini-cli': 'Gemini CLI', 'qwen-code': 'Qwen Code', opencode: 'OpenCode', pi: 'Pi', 'mistral-vibe': 'Mistral Vibe' };
+const PLAY_ORDER = ['build', 'explore', 'run', 'research', 'delegate', 'life']; // the order of names in --play
+const NAMES = { 'claude-code': 'Claude Code', codex: 'Codex', cursor: 'Cursor', 'gemini-cli': 'Gemini CLI', 'qwen-code': 'Qwen Code', opencode: 'OpenCode', pi: 'Pi', openclaw: 'OpenClaw', 'mistral-vibe': 'Mistral Vibe' };
 // the brief the user's own agent gets: it writes the funny lines from the user's real numbers (we ship no jokes)
 const agentNote = (json, who) => `
 NOTE FOR THE AGENT RUNNING THIS: the wrap is built but has no lines yet. You write them, then open it.
@@ -169,11 +185,19 @@ Read ${json}. Write three lines from its numbers only, every number copied exact
      (please ×, Esc ×, undos, "you're right" ×, ALL CAPS, 3 a.m. prompts, rate limits, one-word prompts, word of the year)
      and twist it: a fake diagnosis, a fake job title, a court verdict, a breakup text, a sports stat. Roast the habit, never the person.
      No "polite but unsure" filler, no project names, no hedging.
-  2. TOKENS (≤ 16 words): take a work + "times" from compare.options and land the punchline on one of their real quirks.
-  3. BUSIEST DAY (≤ 20 words): a playful guess at what happened on busiest.date.
+  2. TOKENS (≤ 16 words): take a work + "times" from compare.options and make it ironic, not a recap: deadpan,
+     absurd logic, a twist the reader doesn't see coming (e.g. "Read Moby-Dick 1,800 times. Still never found the bug.").
+     Never just list two stats side by side. One number from the file at most besides the times.
+  3. BUSIEST DAY (≤ 20 words): an ironic, oddly specific guess at what happened on busiest.date (deadpan beats cute).
   4. HABIT: the id from habits[] that says the most about them (please, caps, swears, undo, oneWord…), to face off against their Esc count.
+  6. PLAYSTYLE: playstyle.axes says what their agents spent tool calls on (build = editing code, explore = reading code,
+     run = terminal, research = web, delegate = running other agents, life = mail/calendar/chat/schedules). Give it a title
+     (≤ 3 words, a character they'd recognise themselves in, e.g. "Terminal Goblin") and a 1–3 word name for each of the six
+     sides, in that order, in their voice (e.g. run → "Bash addict", life → "Touching grass: 0%").
+  5. SKILL LINES: one line per skill in top5.skills, in order, ≤ 8 words each, same ironic voice, about what that skill
+     says about them (e.g. tdd → "41 runs. Tests first, panic second."). Use each skill's own count if you cite one.
 Then run (it opens the browser):
-  npx -y wrapped-agents --from "${json}" --roast "<1>" --quip "<2>" --day "<3>" --habit <4> --roast-by "${who}"
+  npx -y wrapped-agents --from "${json}" --roast "<1>" --quip "<2>" --day "<3>" --habit <4> --skill-lines "<5a> | <5b> | <5c> | <5d> | <5e>" --play "<6 title> | <build> | <explore> | <run> | <research> | <delegate> | <life>" --roast-by "${who}"
 Then tell the user, in one line, to tap through; the last slide saves images and has a QR for their phone.`;
 
 main().catch(e => { log('agent-wrapped failed:', e.stack || e.message); process.exit(1); });

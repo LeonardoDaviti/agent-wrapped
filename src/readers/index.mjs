@@ -7,6 +7,7 @@ import * as qwenCode from './qwen-code.mjs';
 import * as opencode from './opencode.mjs';
 import * as pi from './pi.mjs';
 import * as mistralVibe from './mistral-vibe.mjs';
+import * as openclaw from './openclaw.mjs';
 
-export const readers = [claudeCode, codex, cursor, geminiCli, qwenCode, opencode, pi, mistralVibe];
-export { claudeCode, codex, cursor, geminiCli, qwenCode, opencode, pi, mistralVibe };
+export const readers = [claudeCode, codex, cursor, geminiCli, qwenCode, opencode, pi, openclaw, mistralVibe];
+export { claudeCode, codex, cursor, geminiCli, qwenCode, opencode, pi, openclaw, mistralVibe };

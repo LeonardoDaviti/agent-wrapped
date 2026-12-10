@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FILE = path.join(ROOT, 'leaderboard', 'players.json');
 export const LIMITS = { maxTokens: 5e12, maxPerActiveDay: 5e10, maxPayload: 2000 };
-const HARNESSES = ['claude-code', 'codex', 'cursor', 'gemini-cli', 'qwen-code', 'opencode', 'pi', 'mistral-vibe'];
+const HARNESSES = ['claude-code', 'codex', 'cursor', 'gemini-cli', 'qwen-code', 'opencode', 'pi', 'openclaw', 'mistral-vibe'];
 
 /** the issue-form body → { wrap, remove } */
 export function parseBody(body = '') {
