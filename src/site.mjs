@@ -33,7 +33,7 @@ const HARNESS = [
 const page = (id, name, where, note) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${name} Wrapped 2026 — your year with ${name}, wrapped · Agent Wrapped</title>
 <meta name="description" content="${name} wrapped: your 2026 with ${name} as a Spotify-Wrapped-style story — prompts, tokens, streaks, model of the year, a roast. Runs locally.">
-<link rel="canonical" href="${BASE}${id}-wrapped.html"><meta property="og:image" content="${BASE}og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="${BASE}${id}-wrapped.html"><meta property="og:image" content="${BASE}og.png?v=3"><meta name="twitter:card" content="summary_large_image">
 <style>body{background:#141413;color:#f3f0e8;font:17px/1.5 Inter,system-ui,sans-serif;max-width:760px;margin:0 auto;padding:48px 24px}a{color:#d77757}code{background:#0b0b0b;border:1px solid #d77757;border-radius:10px;padding:12px 14px;display:block;font:15px ui-monospace,monospace;margin:14px 0;overflow-wrap:anywhere}h1{font:800 46px/1.05 Inter,system-ui,sans-serif;letter-spacing:-.03em}</style></head><body>
 <p><a href="./">■ Agent Wrapped</a></p><h1>${name} wrapped 2026</h1>
 <p>Your year with ${name}: prompts, tokens, streak, model of the year, how often you said please and how often it said “you’re right”, your agentic age, and a roast written by your own agent.</p>
@@ -66,7 +66,9 @@ const urls = ['', 'leaderboard.html', ...HARNESS.map(h => `${h[0]}-wrapped.html`
 fs.writeFileSync(path.join(SITE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${BASE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 // leaderboard: the page (static HTML) + the board as JSON for the CLI's private "where you'd land" card
 const board = JSON.parse(fs.readFileSync(process.env.AW_BOARD || path.join(ROOT, 'leaderboard', 'players.json'), 'utf8'));
-fs.writeFileSync(path.join(SITE, 'leaderboard.html'), leaderboardHTML(board, { base: BASE }));
+const OGV = board.players.map(p => p.github + p.tokens).join('').length + '-' + board.players.length; // changes when the top changes → fresh previews
+fs.writeFileSync(path.join(SITE, 'leaderboard.html'), leaderboardHTML(board, { base: BASE, ogVersion: OGV }));
+fs.writeFileSync(path.join(SITE, 'og-leaderboard.html'), leaderboardHTML(board, { base: BASE, og: true })); // rendered to og-leaderboard.png by scripts/og.mjs
 fs.writeFileSync(path.join(SITE, 'leaderboard.json'), JSON.stringify({ year: board.year, players: board.players.map(({ wrap, ...p }) => p) }));
 fs.writeFileSync(path.join(SITE, '.nojekyll'), '');
 console.log('site built:', fs.readdirSync(SITE).join(' '));

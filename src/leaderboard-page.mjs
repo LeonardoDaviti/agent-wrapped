@@ -18,9 +18,14 @@ const THEME = `
 .r.cursor{--bg:radial-gradient(70% 120% at 85% 20%,#ffffff12,transparent),#0a0a0a;--fg:#ededed;--dim:#8f8f8f;--acc:#ededed;--sf:#1c1c1c;--fd:'Mona Sans',system-ui,sans-serif}
 .r.gemini-cli,.r.qwen-code{--bg:radial-gradient(60% 140% at 8% 0%,#4285f43a,transparent),radial-gradient(50% 140% at 96% 40%,#9b72cb36,transparent),#131314;--fg:#e3e3e3;--dim:#9aa0a6;--acc:#8ab4f8;--sf:#1e1f20;--fd:'Mona Sans',system-ui,sans-serif}`;
 
-export function leaderboardHTML(board, { base = '' } = {}) {
+// the og card shows the top 4; open places become "@you?" rows so a small board still invites people in
+const PH = ['codex', 'cursor', 'openclaw', 'gemini-cli'];
+const ogRows = players => [...players.slice(0, 4), ...PH.slice(0, Math.max(0, 4 - players.length)).map(h => ({ ph: 1, github: '@you?', harness: h }))];
+
+export function leaderboardHTML(board, { base = '', og = false, ogVersion = '' } = {}) {
   const L = logos(), players = board.players || [];
   const row = (p, i) => {
+    if (p.ph) return `<div class="r ph ${p.harness}"><span class="n">${i + 1}</span><span class="av"><i>?</i></span><span class="who"><b>${esc(p.github)}</b><small>wrap yours · npx wrapped-agents</small></span><span class="lg">${L[p.harness] || ''}</span><span class="tr">🏆 ?</span></div>`;
     const h = NAMES[p.harness] ? p.harness : 'claude-code', logo = L[h] || '';
     return `<a class="r ${h}${i < 3 ? ' top' : ''}" id="${esc(p.github.toLowerCase())}" href="w.html#d=${esc(p.wrap)}" style="--i:${Math.min(i, 20)}">
   <span class="n">${i + 1}</span>
@@ -33,7 +38,7 @@ export function leaderboardHTML(board, { base = '' } = {}) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Leaderboard ${board.year} · Agent Wrapped</title>
 <meta name="description" content="The Agent Wrapped leaderboard: who burned the most tokens with AI coding agents in ${board.year}. Trophies = tokens.">
-<link rel="canonical" href="${base}leaderboard.html"><meta property="og:image" content="${base}og.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#141413"><link rel="icon" href="icon.png">
+<link rel="canonical" href="${base}leaderboard.html"><meta property="og:image" content="${base}og-leaderboard.png${ogVersion ? '?v=' + ogVersion : ''}"><meta property="og:title" content="Leaderboard ${board.year} · Agent Wrapped"><meta property="og:description" content="Who burned the most tokens with AI agents this year? Trophies = tokens."><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#141413"><link rel="icon" href="icon.png">
 <style>
 @font-face{font-family:'Mona Sans';src:url(fonts/mona-sans-900-normal.woff2) format('woff2');font-weight:900;font-display:swap}
 @font-face{font-family:'Mona Sans';src:url(fonts/mona-sans-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
@@ -73,11 +78,19 @@ ${THEME}
 footer{flex:none;text-align:center;padding:14px;color:#8f8c84}footer a{color:inherit}
 @media (max-width:560px){.sub .acts{margin-left:0;width:100%}.acts .join{flex:1;justify-content:center}.r{grid-template-columns:30px 40px 1fr auto auto;gap:10px;padding:12px 12px}.lg{width:28px;height:28px;border-radius:8px}.lg svg{width:18px;height:18px}.who small{display:none}.sub .join{margin-left:0}.av{width:40px;height:40px}.n{font-size:22px}.top .n{font-size:28px}.who b{font-size:17px}.tr{font-size:19px;min-width:0}}
 @media (prefers-reduced-motion:reduce){.r{animation:none;transition:none}}
-</style></head><body>
+${og ? `body.og{width:1200px;height:630px;overflow:hidden;display:grid;grid-template-columns:520px 1fr;gap:40px;padding:56px 60px;box-sizing:border-box;background:radial-gradient(60% 70% at 100% 0%,#d777571f,transparent),#141413}
+body.og header{padding:0;max-width:none;display:flex;flex-direction:column;min-width:0}body.og h1{font-size:82px;margin:40px 0 18px}
+body.og .sub{font-size:15px}body.og .acts,body.og footer,body.og nav a:last-child{display:none}
+body.og .ogcmd{margin-top:auto;font:400 20px/1 'Commit Mono',monospace;color:#f3f0e8;border:2px solid #8a8a8a;border-radius:14px;padding:16px 20px}
+body.og main{overflow:visible;-webkit-mask:none}body.og .list{padding:0;max-width:none;justify-content:center;height:100%}
+body.og .r{animation:none;padding:12px 18px}body.og .ph{background:transparent!important;box-shadow:inset 0 0 0 2px #f3f0e833;opacity:.75}
+body.og .ph .who b{color:#f3f0e8}` : ''}
+.ph .av i{font-style:normal}
+</style></head><body${og ? ' class="og"' : ''}>
 <header><nav><a class="hud brand" href="./"><img src="icon.png" alt="" width="22" height="22">Agent Wrapped</a><a class="hud" href="https://github.com/LeonardoDaviti/agent-wrapped"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>GitHub</a></nav>
 <h1>Leaderboard ${board.year}</h1>
-<div class="sub hud"><span>${players.length} player${players.length === 1 ? '' : 's'}</span><span>trophies = tokens</span><span class="acts"><button class="join alt" id="share"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share</button><button class="join" id="join">Get on the board</button></span></div></header>
-<main><div class="list">${players.length ? players.map(row).join('') : '<div class="empty hud">No one yet. Be the first.</div>'}</div></main>
+<div class="sub hud"><span>${og ? "Who burned the most tokens? · " : ""}${players.length} player${players.length === 1 ? '' : 's'}</span><span>trophies = tokens</span><span class="acts"><button class="join alt" id="share"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share</button><button class="join" id="join">Get on the board</button></span></div>${og ? '<div class="ogcmd">› wrap my ' + board.year + ' with npx wrapped-agents</div>' : ''}</header>
+<main><div class="list">${(og ? ogRows(players) : players).length ? (og ? ogRows(players) : players).map(row).join('') : '<div class="empty hud">No one yet. Be the first.</div>'}</div></main>
 <footer class="hud">Open your wrap · last slide · Join the leaderboard</footer>
 <script>
 const j=document.getElementById('join'),t='wrap my ${board.year} with npx wrapped-agents and add me on the leaderboard';
