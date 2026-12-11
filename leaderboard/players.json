@@ -32,6 +32,22 @@
    "year": 2026,
    "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiIiwicyI6Im9wZW5jb2RlIiwidCI6WzY3Miw1OSwxNiwxMSwzOTcyLDk5LDMxXSwiSCI6W1sib3BlbmNvZGUiLDEwMF1dLCJNIjpbWyJEZWVwU2VlayBWNC4xIEZsYXNoIiw5MV0sWyJHTE01LjMiLDhdLFsiR0xNNS4zIEZsYXNoIiwxXV0sIlQiOlsiVG9wIDUwJSIsIlByb21wdCBFbmpveWVyIl0sIkEiOjI1LCJYIjpbIlRoZSBOaWdodCBBcmNoaXRlY3QiLDY3XSwicSI6WyJHTE01LjMgRmxhc2giLCJHTE01LjMiLCJEZWVwU2VlayBWNC4xIEZsYXNoIiwyXSwiYiI6WyIyMDI2LTExLTI2Iiw5MSw0LCJOb3YgMjY6IDkxIHByb21wdHMgYmVmb3JlIGRhd24sIGJlY2F1c2UgdGhlIGJ1ZyB3YXMgYWxzbyBhd2FrZSBhdCA0IGEubS4iXSwiciI6IjEyNSBFc2MgcHJlc3NlczogeW91IGRvbid0IGRlYnVnIGNvZGUsIHlvdSBuZWdvdGlhdGUgd2l0aCBpdCBhbmQgaGFuZyB1cC4ifQ",
    "updated": "2026-12-10"
+  },
+  {
+   "github": "GiorgiGogochishvili",
+   "tokens": 398000000,
+   "harness": "codex",
+   "harnesses": [
+    "codex",
+    "cursor"
+   ],
+   "prompts": 560,
+   "days": 51,
+   "streak": 11,
+   "cls": "Vibecoder",
+   "year": 2026,
+   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiIiwicyI6ImNvZGV4IiwidCI6WzU2MCwxOCw1MSwxMSwzOTgsOTUsOV0sIkgiOltbImNvZGV4IiwxMDBdLFsiY3Vyc29yIiwwXV0sIk0iOltbIkdQVC02LjIgU29sIiw1NV0sWyJHUFQtNS41IiwxNV0sWyJHUFQtNi4yIEFzdHJhIiwxNF1dLCJUIjpbIlRvcCAyNSUiLCJWaWJlY29kZXIiXSwiQSI6MjIsIlgiOlsiVGhlIE5pZ2h0IEFyY2hpdGVjdCIsNjldLCJxIjpbIkdQVC02LjIgQXN0cmEiLCJHUFQtNS41IiwiR1BULTYuMiBTb2wiLDJdLCJiIjpbIjIwMjYtMTEtMjciLDkzLDIyXSwiciI6IllvdSBzYWlkIGRvbmUgOCB0aW1lcy4gRXZlbiB5b3VyIGVuZGluZ3MgaGF2ZSBzZXF1ZWxzLiIsImMiOiJUaGUgSG9iYml0LCAxNzAgdGltZXMuIEF0IGxlYXN0IEJpbGJvIGdvdCB0byBnbyBob21lLiIsInciOiJDb2RleCIsInUiOlsxMDMsMF0sImEiOnsiYXRPbmNlIjoiNCJ9fQ",
+   "updated": "2026-12-11"
   }
  ]
 }
