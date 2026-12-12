@@ -98,6 +98,23 @@
    "year": 2026,
    "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiIiwicyI6ImNvZGV4IiwidCI6WzU2MCwxOCw1MSwxMSwzOTgsOTUsOV0sIkgiOltbImNvZGV4IiwxMDBdLFsiY3Vyc29yIiwwXV0sIk0iOltbIkdQVC02LjIgU29sIiw1NV0sWyJHUFQtNS41IiwxNV0sWyJHUFQtNi4yIEFzdHJhIiwxNF1dLCJUIjpbIlRvcCAyNSUiLCJWaWJlY29kZXIiXSwiQSI6MjIsIlgiOlsiVGhlIE5pZ2h0IEFyY2hpdGVjdCIsNjldLCJxIjpbIkdQVC02LjIgQXN0cmEiLCJHUFQtNS41IiwiR1BULTYuMiBTb2wiLDJdLCJiIjpbIjIwMjYtMTEtMjciLDkzLDIyXSwiciI6IllvdSBzYWlkIGRvbmUgOCB0aW1lcy4gRXZlbiB5b3VyIGVuZGluZ3MgaGF2ZSBzZXF1ZWxzLiIsImMiOiJUaGUgSG9iYml0LCAxNzAgdGltZXMuIEF0IGxlYXN0IEJpbGJvIGdvdCB0byBnbyBob21lLiIsInciOiJDb2RleCIsInUiOlsxMDMsMF0sImEiOnsiYXRPbmNlIjoiNCJ9fQ",
    "updated": "2026-12-11"
+  },
+  {
+   "github": "raula09",
+   "tokens": 185000000,
+   "harness": "codex",
+   "harnesses": [
+    "codex",
+    "antigravity",
+    "cursor"
+   ],
+   "prompts": 339,
+   "days": 16,
+   "streak": 4,
+   "cls": "Prompt Enjoyer",
+   "year": 2026,
+   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiIiwicyI6ImNvZGV4IiwidCI6WzMzOSw0NywxNiw0LDE4NSw5NiwwXSwiSCI6W1siY29kZXgiLDk2XSxbImFudGlncmF2aXR5IiwzXSxbImN1cnNvciIsMF1dLCJNIjpbWyJHUFQtNS4zIENvZGV4Iiw2M10sWyJHUFQtNS42IFRlcnJhIiwxOF0sWyJBbnRpZ3Jhdml0eSIsMTFdXSwiVCI6WyJUb3AgNTAlIiwiUHJvbXB0IEVuam95ZXIiXSwiQSI6MjQsIlgiOlsiVGhlIFRpbmtlcmVyIiw2MF0sInEiOlsiR1BULTUuNiBUZXJyYSIsIkdQVC01LjMgQ29kZXgiLCJBbnRpZ3Jhdml0eSIsMV0sImIiOlsiMjAyNi0wNC0yNiIsMTE1LDE0XSwiciI6IjE5IOKAnHlvdeKAmXJlIHJpZ2h04oCdczogY29udmljdGVkIG9mIG1vdmluZyB0aGUgZ29hbHBvc3RzIGFmdGVyIHRoZSBjaGF0Ym90IHNjb3Jlcy4iLCJ3IjoiQ29kZXgiLCJ1IjpbMzUsMF0sImEiOnsiYXRPbmNlIjoiMiJ9fQ",
+   "updated": "2026-12-12"
   }
  ]
 }
