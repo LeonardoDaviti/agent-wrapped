@@ -67,6 +67,23 @@
    "updated": "2026-12-10"
   },
   {
+   "github": "raula09",
+   "tokens": 1160000000,
+   "harness": "codex",
+   "harnesses": [
+    "codex",
+    "antigravity",
+    "cursor"
+   ],
+   "prompts": 2184,
+   "days": 142,
+   "streak": 23,
+   "cls": "Agent Overlord",
+   "year": 2026,
+   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoicmF1bGEwOSIsInMiOiJjb2RleCIsInQiOlsyMTg0LDMxMSwxNDIsMjMsMTE2MCw5NCw5Nl0sIkgiOltbImNvZGV4Iiw3Ml0sWyJhbnRpZ3Jhdml0eSIsMTldLFsiY3Vyc29yIiw5XV0sIk0iOltbIkdQVC01LjMgQ29kZXgiLDQxXSxbIkdQVC01LjYgVGVycmEiLDIzXSxbIkFudGlncmF2aXR5IiwxNF1dLCJUIjpbIlRvcCAzJSIsIkFnZW50IE92ZXJsb3JkIl0sIkEiOjI3LCJYIjpbIlRoZSBBcmNoaXRlY3QiLDc4XSwicSI6WyJHUFQtNS42IFRlcnJhIiwiR1BULTUuMyBDb2RleCIsIkFudGlncmF2aXR5IiwxXSwiYiI6WyIyMDI2LTA2LTE0IiwyMTQsMTVdLCJyIjoiRGlhZ25vc2lzOiBjaHJvbmljIFwiZG9lc250IHdvcmtcIiBzeW5kcm9tZSwgdHJlYXRlZCB3aXRoIDE0MyB5ZXNlcywgOTYgc2NyZWVuc2hvdHMgYW5kIDEuMTYgYmlsbGlvbiB0b2tlbnMuIn0",
+   "updated": "2026-12-12"
+  },
+  {
    "github": "Badonix",
    "tokens": 523000000,
    "harness": "codex",
@@ -98,23 +115,6 @@
    "year": 2026,
    "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiIiwicyI6ImNvZGV4IiwidCI6WzU2MCwxOCw1MSwxMSwzOTgsOTUsOV0sIkgiOltbImNvZGV4IiwxMDBdLFsiY3Vyc29yIiwwXV0sIk0iOltbIkdQVC02LjIgU29sIiw1NV0sWyJHUFQtNS41IiwxNV0sWyJHUFQtNi4yIEFzdHJhIiwxNF1dLCJUIjpbIlRvcCAyNSUiLCJWaWJlY29kZXIiXSwiQSI6MjIsIlgiOlsiVGhlIE5pZ2h0IEFyY2hpdGVjdCIsNjldLCJxIjpbIkdQVC02LjIgQXN0cmEiLCJHUFQtNS41IiwiR1BULTYuMiBTb2wiLDJdLCJiIjpbIjIwMjYtMTEtMjciLDkzLDIyXSwiciI6IllvdSBzYWlkIGRvbmUgOCB0aW1lcy4gRXZlbiB5b3VyIGVuZGluZ3MgaGF2ZSBzZXF1ZWxzLiIsImMiOiJUaGUgSG9iYml0LCAxNzAgdGltZXMuIEF0IGxlYXN0IEJpbGJvIGdvdCB0byBnbyBob21lLiIsInciOiJDb2RleCIsInUiOlsxMDMsMF0sImEiOnsiYXRPbmNlIjoiNCJ9fQ",
    "updated": "2026-12-11"
-  },
-  {
-   "github": "raula09",
-   "tokens": 185000000,
-   "harness": "codex",
-   "harnesses": [
-    "codex",
-    "antigravity",
-    "cursor"
-   ],
-   "prompts": 339,
-   "days": 16,
-   "streak": 4,
-   "cls": "Prompt Enjoyer",
-   "year": 2026,
-   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiIiwicyI6ImNvZGV4IiwidCI6WzMzOSw0NywxNiw0LDE4NSw5NiwwXSwiSCI6W1siY29kZXgiLDk2XSxbImFudGlncmF2aXR5IiwzXSxbImN1cnNvciIsMF1dLCJNIjpbWyJHUFQtNS4zIENvZGV4Iiw2M10sWyJHUFQtNS42IFRlcnJhIiwxOF0sWyJBbnRpZ3Jhdml0eSIsMTFdXSwiVCI6WyJUb3AgNTAlIiwiUHJvbXB0IEVuam95ZXIiXSwiQSI6MjQsIlgiOlsiVGhlIFRpbmtlcmVyIiw2MF0sInEiOlsiR1BULTUuNiBUZXJyYSIsIkdQVC01LjMgQ29kZXgiLCJBbnRpZ3Jhdml0eSIsMV0sImIiOlsiMjAyNi0wNC0yNiIsMTE1LDE0XSwiciI6IjE5IOKAnHlvdeKAmXJlIHJpZ2h04oCdczogY29udmljdGVkIG9mIG1vdmluZyB0aGUgZ29hbHBvc3RzIGFmdGVyIHRoZSBjaGF0Ym90IHNjb3Jlcy4iLCJ3IjoiQ29kZXgiLCJ1IjpbMzUsMF0sImEiOnsiYXRPbmNlIjoiMiJ9fQ",
-   "updated": "2026-12-12"
   }
  ]
 }
