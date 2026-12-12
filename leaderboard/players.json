@@ -52,6 +52,22 @@
    "updated": "2026-12-12"
   },
   {
+   "github": "zura156",
+   "tokens": 4196000000,
+   "harness": "claude-code",
+   "harnesses": [
+    "claude-code",
+    "codex"
+   ],
+   "prompts": 360,
+   "days": 70,
+   "streak": 44,
+   "cls": "Vibecoder",
+   "year": 2026,
+   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoienVyYTE1NiIsInMiOiJjbGF1ZGUtY29kZSIsInQiOlszNjAsMTkzLDcwLDQ0LDQxOTYsOTcsMTAzXSwiSCI6W1siY2xhdWRlLWNvZGUiLDk0XSxbImNvZGV4Iiw2XV0sIk0iOltbIk9wdXMgNS41Iiw5Ml0sWyJTb25uZXQgNS41Iiw0XSxbIkZhYmxlIDUuMiIsMl1dLCJUIjpbIlRvcCAyNSUiLCJWaWJlY29kZXIiXSwiQSI6MjYsIlgiOlsiVGhlIE5pZ2h0IEFyY2hpdGVjdCIsNjJdLCJxIjpbIk9wdXMgNS41IiwiRmFibGUgNS4yIiwiU29ubmV0IDUuNSIsMF0sImIiOlsiMjAyNi0xMi0wOSIsNTUsMV0sInIiOiJIaXQgdGhlIHJhdGUgbGltaXQgNDUgdGltZXMuIERpYWdub3NpczogT3B1cyBkZXBlbmRlbmN5LCB0ZXJtaW5hbCBzdGFnZS4iLCJ3IjoiQ2xhdWRlIENvZGUiLCJ1IjpbMTcyMCw1XSwiYSI6eyJyYXRlTGltaXRzIjoiNDUgaGl0cyIsImF0T25jZSI6IjcifX0",
+   "updated": "2026-12-12"
+  },
+  {
    "github": "LargeManager",
    "tokens": 3972000000,
    "harness": "opencode",
