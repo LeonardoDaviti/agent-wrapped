@@ -2,6 +2,22 @@
  "year": 2026,
  "players": [
   {
+   "github": "kadaprius",
+   "tokens": 82656000000,
+   "harness": "codex",
+   "harnesses": [
+    "codex",
+    "claude-code"
+   ],
+   "prompts": 977,
+   "days": 68,
+   "streak": 52,
+   "cls": "Vibecoder",
+   "year": 2026,
+   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoia2FkYXByaXVzIiwicyI6ImNsYXVkZS1jb2RlIiwidCI6Wzk3NywxMjg5LDY4LDUyLDgyNjU2LDk5LDUzMl0sIkgiOltbImNvZGV4IiwxMDBdLFsiY2xhdWRlLWNvZGUiLDBdXSwiTSI6W1siT3B1cyA1LjUiLDkyXSxbIkdQVC02LjIgQXN0cmEiLDNdLFsiU29ubmV0IDUuNSIsMl1dLCJUIjpbIlRvcCAyNSUiLCJWaWJlY29kZXIiXSwiQSI6MzgsIlgiOlsiVGhlIE5pZ2h0IEFyY2hpdGVjdCIsNjRdLCJxIjpbIlNvbm5ldCA1LjUiLCJHUFQtNi4yIEFzdHJhIiwiT3B1cyA1LjUiLDJdLCJiIjpbIjIwMjYtMTEtMTgiLDEzNSwyMV0sInIiOiIzNiBhZ2VudHMgYXQgb25jZSwgOTggRXNjcy4gQWlyIHRyYWZmaWMgY29udHJvbCwgaWYgZXZlcnkgcGxhbmUgd2VyZSBncm91bmRlZC4iLCJ3IjoiQ2xhdWRlIENvZGUiLCJ1IjpbMjUxMDUsNzNdLCJhIjp7ImF0T25jZSI6IjM2In19",
+   "updated": "2026-12-12"
+  },
+  {
    "github": "LeonardoDaviti",
    "tokens": 74645000000,
    "harness": "claude-code",
