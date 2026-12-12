@@ -34,6 +34,23 @@
    "updated": "2026-12-10"
   },
   {
+   "github": "Badonix",
+   "tokens": 523000000,
+   "harness": "codex",
+   "harnesses": [
+    "codex",
+    "opencode",
+    "claude-code"
+   ],
+   "prompts": 684,
+   "days": 44,
+   "streak": 13,
+   "cls": "Vibecoder",
+   "year": 2026,
+   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiQmFkb25peCIsInMiOiJjb2RleCIsInQiOls2ODQsNTQsNDQsMTMsNTIzLDk2LDBdLCJIIjpbWyJjb2RleCIsOThdLFsib3BlbmNvZGUiLDFdLFsiY2xhdWRlLWNvZGUiLDBdXSwiTSI6W1siR1BULTYuMSBTb2wiLDc2XSxbIkdQVC02LjIgU29sIiwxNF0sWyJHUFQtNiBMdW5hIiw2XV0sIlQiOlsiVG9wIDI1JSIsIlZpYmVjb2RlciJdLCJBIjoyOCwiWCI6WyJUaGUgTmlnaHQgQXJjaGl0ZWN0Iiw2Ml0sInEiOlsiR1BULTYgTHVuYSIsIkdQVC02LjIgU29sIiwiR1BULTYuMSBTb2wiLDJdLCJiIjpbIjIwMjYtMTAtMjQiLDQ3LDIxXSwiciI6IllvdXIgYnVnIHJlcG9ydHMgaGF2ZSBzY3JlZW5zaG90cywgdGltZXN0YW1wcywgYW5kIHRoZSB2b2NhYnVsYXJ5IG9mIGEgcGFya2luZyBkaXNwdXRlLiIsInciOiJDb2RleCIsInUiOlsxMDMsMF0sImEiOnsiYXRPbmNlIjoiMyJ9fQ",
+   "updated": "2026-12-12"
+  },
+  {
    "github": "GiorgiGogochishvili",
    "tokens": 398000000,
    "harness": "codex",
