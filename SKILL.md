@@ -21,9 +21,11 @@ No Node? Use the first that exists: `bunx wrapped-agents@1.5.1 --json --no-open`
 
 If a sandbox blocks reading a folder, ask the user once for read access; otherwise continue and mention which harness was skipped.
 
-## 2 · Write the roast
+## 2 · Write every line yourself
 
-From the printed `wrapped-<year>.json` only, write three lines; every number copied exactly from the file, no project names.
+**You write every line on the page, by hand.** The program ships only plain fallback text (e.g. "That's The Lord of the Rings, 800 times.", a default habit, generic playstyle names) for runs with no agent. When you are running it, none of that fallback may reach the user: write all six below and pass all six flags. If you skip one, the render prints `NOTE FOR THE AGENT: these slides still show built-in text` with the missing flags: write those and re-run before you hand over.
+
+From the printed `wrapped-<year>.json` only, write the six items below; every number copied exactly from the file, no project names, no reusing the examples here.
 
 1. **Roast** (≤ 14 words): savage and creative, a comedian roasting a friend. Pick their most damning habit (please ×, Esc ×, undos, "you're right" ×, ALL CAPS, 3 a.m. prompts, rate limits, one-word prompts, word of the year) and twist it: a fake diagnosis, a fake job title, a court verdict, a breakup text, a sports stat. Roast the habit, never the person. No filler like "polite but unsure", no hedging.
 2. **Tokens line** (≤ 16 words): pick a work from `compare.options`, use its `times` exactly, and make it ironic: deadpan, absurd logic, a twist nobody sees coming ("Read Moby-Dick 1,800 times. Still never found the bug."). Never a recap of two stats.

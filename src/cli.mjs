@@ -143,11 +143,12 @@ async function main() {
   }
   if (a.play !== undefined && wrapped.playstyle) {
     const [title, ...labels] = String(a.play).split('|').map(x => cleanRoast(x, 4));
+    wrapped.playstyleBy = a.roastBy || 'your agent';
     wrapped.playstyle = { ...wrapped.playstyle, title: title || wrapped.playstyle.title,
       axes: wrapped.playstyle.axes.map(x => { const i = PLAY_ORDER.indexOf(x.id); return labels[i] ? { ...x, label: labels[i] } : x; }) };
   }
   if (a.habit !== undefined) {
-    if ((wrapped.habits || []).some(h => h.id === a.habit)) wrapped.habit = a.habit;
+    if ((wrapped.habits || []).some(h => h.id === a.habit)) { wrapped.habit = a.habit; wrapped.habitBy = a.roastBy || 'your agent'; }
     else log(`warning: --habit ${a.habit} is not one of: ${(wrapped.habits || []).map(h => h.id).join(', ')}`);
   }
   if (a.showProjects) wrapped.privacy = { ...(wrapped.privacy || {}), projectsHidden: false };
@@ -171,6 +172,9 @@ async function main() {
   // pasted into an agent ("wrap my 2026 with npx wrapped-agents") and no lines yet: the agent writes them, then opens the wrap
   const running = !a.from && a.roast === undefined && a.quip === undefined && currentHarness();
   if (running) { console.log(agentNote(json, NAMES[running] || running)); return; }
+  // rendered by an agent but some slots still carry the engine's built-in text: name them, the agent writes them, then opens
+  const missing = a.from && wrapped.roast !== null && currentHarness() ? builtInSlots(wrapped) : [];
+  if (missing.length) { console.log(`\nNOTE FOR THE AGENT: these slides still show built-in text, not yours: ${missing.join(', ')}.\nWrite them from ${json} (same rules as the skill) and re-run the same command with them added. Every line on the page is yours.`); return; }
   if (a.open && !openFile(page)) log('Open this file in your browser:', page);
 }
 
@@ -184,12 +188,23 @@ async function fetchBoard(w) {
     return { year: b.year, joined: players.length !== others.length, rank: others.filter(p => p.tokens > you).length + 1, total: others.length + 1, players: others.slice(0, 200) };
   } catch { return null; }
 }
+/** slots the agent writes that still hold the engine's fallback text → their flags */
+function builtInSlots(w) {
+  const out = [];
+  if (!w.roast) out.push('--roast');
+  if (w.compare && !w.compare.by) out.push('--quip');
+  if (w.busiest && !w.dayLine) out.push('--day');
+  if ((w.top5?.skills || []).length && !(w.skillLines || []).some(Boolean)) out.push('--skill-lines');
+  if (w.playstyle && !w.playstyleBy) out.push('--play');
+  if ((w.habits || []).length > 1 && !w.habitBy) out.push('--habit');
+  return out;
+}
 const PLAY_ORDER = ['build', 'explore', 'run', 'research', 'delegate', 'life']; // the order of names in --play
 const NAMES = { 'claude-code': 'Claude Code', codex: 'Codex', cursor: 'Cursor', 'gemini-cli': 'Gemini CLI', 'qwen-code': 'Qwen Code', opencode: 'OpenCode', pi: 'Pi', openclaw: 'OpenClaw', antigravity: 'Antigravity', 'mistral-vibe': 'Mistral Vibe' };
 // the brief the user's own agent gets: it writes the funny lines from the user's real numbers (we ship no jokes)
 const agentNote = (json, who) => `
 NOTE FOR THE AGENT RUNNING THIS: the wrap is built but has no lines yet. You write them, then open it.
-Read ${json}. Write three lines from its numbers only, every number copied exactly:
+Read ${json}. Write all six items from its numbers only, every number copied exactly (the page has plain fallback text; none of it may reach the user):
   1. ROAST (≤ 14 words): be savage and creative, a comedian roasting a friend. Pick their most damning habit
      (please ×, Esc ×, undos, "you're right" ×, ALL CAPS, 3 a.m. prompts, rate limits, one-word prompts, word of the year)
      and twist it: a fake diagnosis, a fake job title, a court verdict, a breakup text, a sports stat. Roast the habit, never the person.
