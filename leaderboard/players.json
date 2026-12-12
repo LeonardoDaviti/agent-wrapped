@@ -19,6 +19,22 @@
    "updated": "2026-12-10"
   },
   {
+   "github": "Dachacho",
+   "tokens": 4596000000,
+   "harness": "opencode",
+   "harnesses": [
+    "opencode",
+    "codex"
+   ],
+   "prompts": 1520,
+   "days": 26,
+   "streak": 24,
+   "cls": "Vibecoder",
+   "year": 2026,
+   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiRGFjaGFjaG8iLCJzIjoib3BlbmNvZGUiLCJ0IjpbMTUyMCwyNzAsMjYsMjQsNDU5Niw5OCwzMjddLCJIIjpbWyJvcGVuY29kZSIsOThdLFsiY29kZXgiLDJdXSwiTSI6W1siRGVlcFNlZWsgVjQuMSBGbGFzaCIsOTZdLFsiR0xNNS4zIiwzXSxbIkRlZXBTZWVrIFY0LjEgRmxhc2ggRnJlZSIsMV1dLCJUIjpbIlRvcCAyNSUiLCJWaWJlY29kZXIiXSwiQSI6MjYsIlgiOlsiVGhlIE5pZ2h0IEFyY2hpdGVjdCIsNjldLCJxIjpbIkRlZXBTZWVrIFY0LjEgRmxhc2giLCJHTE01LjMiLCJEZWVwU2VlayBWNC4xIEZsYXNoIEZyZWUiLDBdLCJiIjpbIjIwMjYtMTItMDIiLDE2MywyXSwiciI6Ijg4IHVuZG9zLCAxMzEgRXNjLCAxLDUyMCBwcm9tcHRzOiBndWlsdHkgb2YgdmliZWNvZGluZyBpbiB0aGUgZmlyc3QgZGVncmVlLiIsInciOiJPcGVuQ29kZSIsInUiOlsxLDBdfQ",
+   "updated": "2026-12-12"
+  },
+  {
    "github": "LargeManager",
    "tokens": 3972000000,
    "harness": "opencode",
