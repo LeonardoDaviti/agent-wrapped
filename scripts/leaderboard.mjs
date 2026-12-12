@@ -10,7 +10,7 @@ const FILE = path.join(ROOT, 'leaderboard', 'players.json');
 const BANNED = path.join(ROOT, 'leaderboard', 'banned.json');
 export const loadBanned = (file = BANNED) => { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return []; } };
 export const LIMITS = { maxTokens: 5e12, maxPerActiveDay: 5e10, maxPayload: 2000 };
-const HARNESSES = ['claude-code', 'codex', 'cursor', 'gemini-cli', 'qwen-code', 'opencode', 'pi', 'openclaw', 'mistral-vibe'];
+const HARNESSES = ['claude-code', 'codex', 'cursor', 'gemini-cli', 'qwen-code', 'opencode', 'pi', 'openclaw', 'antigravity', 'mistral-vibe'];
 
 /** the issue-form body → { wrap, remove } */
 export function parseBody(body = '') {

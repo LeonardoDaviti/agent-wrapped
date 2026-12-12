@@ -16,7 +16,7 @@ const THEME = `
 .r.openclaw{--bg:radial-gradient(70% 140% at 90% 0%,#ff4d4d2e,transparent),#050810;--fg:#f5fbff;--dim:#9aa3b5;--acc:#ff4d4d;--sf:#121826;--fd:'Mona Sans',system-ui,sans-serif;--fwt:900}
 .r.opencode{--bg:#0a0a0a;--fg:#eee;--dim:#8a8a8a;--acc:#fab283;--sf:#1e1e1e}
 .r.cursor{--bg:radial-gradient(70% 120% at 85% 20%,#ffffff12,transparent),#0a0a0a;--fg:#ededed;--dim:#8f8f8f;--acc:#ededed;--sf:#1c1c1c;--fd:'Mona Sans',system-ui,sans-serif}
-.r.gemini-cli,.r.qwen-code{--bg:radial-gradient(60% 140% at 8% 0%,#4285f43a,transparent),radial-gradient(50% 140% at 96% 40%,#9b72cb36,transparent),#131314;--fg:#e3e3e3;--dim:#9aa0a6;--acc:#8ab4f8;--sf:#1e1f20;--fd:'Mona Sans',system-ui,sans-serif}`;
+.r.gemini-cli,.r.qwen-code,.r.antigravity{--bg:radial-gradient(60% 140% at 8% 0%,#4285f43a,transparent),radial-gradient(50% 140% at 96% 40%,#9b72cb36,transparent),#131314;--fg:#e3e3e3;--dim:#9aa0a6;--acc:#8ab4f8;--sf:#1e1f20;--fd:'Mona Sans',system-ui,sans-serif}`;
 
 // the og card shows the top 4; open places become "@you?" rows so a small board still invites people in
 const PH = ['codex', 'cursor', 'openclaw', 'gemini-cli'];
@@ -26,7 +26,7 @@ export function leaderboardHTML(board, { base = '', og = false, ogVersion = '' }
   const L = logos(), players = board.players || [];
   const row = (p, i) => {
     if (p.ph) return `<div class="r ph ${p.harness}"><span class="n">${i + 1}</span><span class="av"><i>?</i></span><span class="who"><b>${esc(p.github)}</b><small>wrap yours · npx wrapped-agents</small></span><span class="lg">${L[p.harness] || ''}</span><span class="tr">🏆 ?</span></div>`;
-    const h = NAMES[p.harness] ? p.harness : 'claude-code', logo = L[h] || '';
+    const h = NAMES[p.harness] ? p.harness : 'claude-code', logo = L[h] || (h === 'antigravity' || h === 'qwen-code' ? L['gemini-cli'] : '') || '';
     return `<a class="r ${h}${i < 3 ? ' top' : ''}" id="${esc(p.github.toLowerCase())}" href="w.html#d=${esc(p.wrap)}" style="--i:${Math.min(i, 20)}">
   <span class="n">${i + 1}</span>
   <span class="av"><img src="https://github.com/${encodeURIComponent(p.github)}.png?size=96" alt="" loading="lazy" width="48" height="48" onerror="this.remove()"><i>${esc(p.github[0].toUpperCase())}</i></span>
