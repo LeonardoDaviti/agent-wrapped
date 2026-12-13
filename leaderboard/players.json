@@ -19,20 +19,20 @@
   },
   {
    "github": "LeonardoDaviti",
-   "tokens": 75352000000,
+   "tokens": 76690000000,
    "harness": "claude-code",
    "harnesses": [
     "claude-code",
     "pi",
     "mistral-vibe"
    ],
-   "prompts": 9494,
-   "days": 226,
+   "prompts": 9700,
+   "days": 227,
    "streak": 35,
    "cls": "Tokenmaxxer",
    "year": 2026,
-   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiTGVvbmFyZG9EYXZpdGkiLCJzIjoiY2xhdWRlLWNvZGUiLCJ0IjpbOTQ5NCw3NzYsMjI2LDM1LDc1MzUyLDk3LDUwNTJdLCJIIjpbWyJjbGF1ZGUtY29kZSIsNzFdLFsicGkiLDIzXSxbIm1pc3RyYWwtdmliZSIsNF1dLCJNIjpbWyJPcHVzIDUuNSIsNzFdLFsiT3B1cyA1IiwxNV0sWyJHUFQtNiBBc3RyYSIsNl1dLCJUIjpbIlRvcCAxJSIsIlRva2VubWF4eGVyIl0sIkEiOjM4LCJYIjpbIlRoZSBNYXJhdGhvbmVyIiw5MV0sInEiOlsiT3B1cyA1LjUiLCJHUFQtNiBBc3RyYSIsIk9wdXMgNSIsMF0sImIiOlsiMjAyNi0xMC0yOSIsMTc5LDE4XSwiciI6IlNhaWQgcGxlYXNlIDIsMDY0IHRpbWVzLiBUaGUgYWdlbnRzIHVuaW9uaXplZCBhbnl3YXk6IDEyNiBhdCBvbmNlLiIsImMiOiJUaGUgT2R5c3NleSwgMiw5MDAgdGltZXMuIE9keXNzZXVzIGdvdCBob21lIGZhc3Rlci4ifQ",
-   "updated": "2026-12-12"
+   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiTGVvbmFyZG9EYXZpdGkiLCJzIjoiY2xhdWRlLWNvZGUiLCJ0IjpbOTcwMCw5MjAsMjI3LDM1LDc2NjkwLDk3LDU0ODNdLCJIIjpbWyJjbGF1ZGUtY29kZSIsNzBdLFsicGkiLDIyXSxbIm1pc3RyYWwtdmliZSIsNl1dLCJNIjpbWyJPcHVzIDUuNSIsNzFdLFsiT3B1cyA1IiwxNV0sWyJHUFQtNiBBc3RyYSIsNl1dLCJUIjpbIlRvcCAxJSIsIlRva2VubWF4eGVyIl0sIkEiOjM4LCJYIjpbIlRoZSBNYXJhdGhvbmVyIiw5MV0sInEiOlsiT3B1cyA1IiwiT3B1cyA1LjUiLCJHUFQtNiBBc3RyYSIsMV0sImIiOlsiMjAyNi0xMi0xMiIsMjE4LDE4XSwiciI6IlNhaWQgcGxlYXNlIDIsMDcxIHRpbWVzLiBUaGUgYWdlbnRzIHVuaW9uaXplZCBhbnl3YXk6IDEyNiBhdCBvbmNlLiIsInciOiJDbGF1ZGUgQ29kZSIsInUiOls0MDMwNiwxMTZdLCJhIjp7ImF0T25jZSI6IjEyNiJ9fQ",
+   "updated": "2026-12-13"
   },
   {
    "github": "ajikia15",
