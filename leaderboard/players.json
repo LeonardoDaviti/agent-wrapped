@@ -35,6 +35,22 @@
    "updated": "2026-12-12"
   },
   {
+   "github": "ajikia15",
+   "tokens": 13211000000,
+   "harness": "claude-code",
+   "harnesses": [
+    "claude-code",
+    "codex"
+   ],
+   "prompts": 773,
+   "days": 75,
+   "streak": 12,
+   "cls": "Vibecoder",
+   "year": 2026,
+   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiYWppa2lhMTUiLCJzIjoiY2xhdWRlLWNvZGUiLCJ0IjpbNzczLDY2Niw3NSwxMiwxMzIxMSw5NywzODldLCJIIjpbWyJjbGF1ZGUtY29kZSIsNzldLFsiY29kZXgiLDIxXV0sIk0iOltbIk9wdXMgNS41Iiw4NV0sWyJPcHVzIDUiLDZdLFsiU29ubmV0IDUuNSIsNl1dLCJUIjpbIlRvcCAyNSUiLCJWaWJlY29kZXIiXSwiQSI6MzEsIlgiOlsiVGhlIFRpbmtlcmVyIiw2MF0sInEiOlsiT3B1cyA1LjUiLCJPcHVzIDUiLCJTb25uZXQgNS41IiwwXSwiYiI6WyIyMDI2LTExLTA0Iiw4NiwxNF0sInIiOiJTYWlkICdwcm9jZWVkJyA5IHRpbWVzLCAncGxlYXNlJyA1LiBEaWFnbm9zaXM6IGNocm9uaWMgbWlkZGxlIG1hbmFnZW1lbnQsIHRlcm1pbmFsIHN0YWdlLiIsImMiOiJSZWFkIDE5ODQgNTAwIHRpbWVzLCB0aGVuIGhhbmRlZCBhbiBBSSB0aGUgdGVybWluYWwgYW55d2F5LiJ9",
+   "updated": "2026-12-13"
+  },
+  {
    "github": "Dachacho",
    "tokens": 5234000000,
    "harness": "opencode",
