@@ -51,6 +51,23 @@
    "updated": "2026-12-13"
   },
   {
+   "github": "BUGO07",
+   "tokens": 9081000000,
+   "harness": "claude-code",
+   "harnesses": [
+    "claude-code",
+    "opencode",
+    "antigravity"
+   ],
+   "prompts": 346,
+   "days": 20,
+   "streak": 14,
+   "cls": "Prompt Enjoyer",
+   "year": 2026,
+   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiQlVHTzA3IiwicyI6ImNsYXVkZS1jb2RlIiwidCI6WzM0NiwxMDYsMjAsMTQsOTA4MSw5NywxMTg3XSwiSCI6W1siY2xhdWRlLWNvZGUiLDU4XSxbIm9wZW5jb2RlIiwzMF0sWyJhbnRpZ3Jhdml0eSIsOV1dLCJNIjpbWyJPcHVzIDUuNSIsNjFdLFsiRmFibGUgNS4yIiwxOV0sWyJIYWlrdSA1LjUiLDEzXV0sIlQiOlsiVG9wIDUwJSIsIlByb21wdCBFbmpveWVyIl0sIkEiOjIxLCJYIjpbIlRoZSBTd2FybSBDb25kdWN0b3IiLDk5XSwicSI6WyJPcHVzIDUuNSIsIkZhYmxlIDUuMiIsIkhhaWt1IDUuNSIsMF0sImIiOlsiMjAyNi0xMS0yOCIsOTQsMTNdLCJyIjoi4oCcQ29udGludWXigJ0gMzAgdGltZXMsIOKAnHBsZWFzZeKAnSAwIHRpbWVzLiBEaWFnbm9zaXM6IGNocm9uaWMgbWlkZGxlLW1hbmFnZXIgc3luZHJvbWUuIiwidyI6IkNsYXVkZSBDb2RlIiwidSI6WzI4NjEsOF19",
+   "updated": "2026-12-13"
+  },
+  {
    "github": "Dachacho",
    "tokens": 5234000000,
    "harness": "opencode",
@@ -97,23 +114,6 @@
    "year": 2026,
    "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiIiwicyI6Im9wZW5jb2RlIiwidCI6WzY3Miw1OSwxNiwxMSwzOTcyLDk5LDMxXSwiSCI6W1sib3BlbmNvZGUiLDEwMF1dLCJNIjpbWyJEZWVwU2VlayBWNC4xIEZsYXNoIiw5MV0sWyJHTE01LjMiLDhdLFsiR0xNNS4zIEZsYXNoIiwxXV0sIlQiOlsiVG9wIDUwJSIsIlByb21wdCBFbmpveWVyIl0sIkEiOjI1LCJYIjpbIlRoZSBOaWdodCBBcmNoaXRlY3QiLDY3XSwicSI6WyJHTE01LjMgRmxhc2giLCJHTE01LjMiLCJEZWVwU2VlayBWNC4xIEZsYXNoIiwyXSwiYiI6WyIyMDI2LTExLTI2Iiw5MSw0LCJOb3YgMjY6IDkxIHByb21wdHMgYmVmb3JlIGRhd24sIGJlY2F1c2UgdGhlIGJ1ZyB3YXMgYWxzbyBhd2FrZSBhdCA0IGEubS4iXSwiciI6IjEyNSBFc2MgcHJlc3NlczogeW91IGRvbid0IGRlYnVnIGNvZGUsIHlvdSBuZWdvdGlhdGUgd2l0aCBpdCBhbmQgaGFuZyB1cC4ifQ",
    "updated": "2026-12-10"
-  },
-  {
-   "github": "BUGO07",
-   "tokens": 3606000000,
-   "harness": "claude-code",
-   "harnesses": [
-    "claude-code",
-    "opencode",
-    "antigravity"
-   ],
-   "prompts": 607,
-   "days": 44,
-   "streak": 7,
-   "cls": "Vibecoder",
-   "year": 2026,
-   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiQlVHTzA3IiwicyI6ImNsYXVkZS1jb2RlIiwidCI6WzYwNyw4Miw0NCw3LDM2MDYsOTgsNzZdLCJIIjpbWyJjbGF1ZGUtY29kZSIsOTFdLFsib3BlbmNvZGUiLDhdLFsiYW50aWdyYXZpdHkiLDFdXSwiTSI6W1siRmFibGUgNS4yIiw1Ml0sWyJPcHVzIDUuNSIsNDddLFsiR2VtaW5pIDQgTmVvbiBYaGlnaCIsMV1dLCJUIjpbIlRvcCAyNSUiLCJWaWJlY29kZXIiXSwiQSI6MjYsIlgiOlsiVGhlIFRpbmtlcmVyIiw2MF0sInEiOlsiR2VtaW5pIDQgTmVvbiBYaGlnaCIsIkZhYmxlIDUuMiIsIk9wdXMgNS41IiwxXSwiYiI6WyIyMDI2LTEwLTEzIiw1NiwxOF0sInIiOiJTYWlkIHBsZWFzZSBvbmNlLCBoaXQgRXNjIDIzIHRpbWVzLiBIUiBoYXMgb3BlbmVkIGEgZmlsZS4iLCJ3IjoiQ2xhdWRlIENvZGUiLCJ1IjpbMTUzMCw0XSwiYSI6eyJyYXRlTGltaXRzIjoiMiBoaXRzIn19",
-   "updated": "2026-12-12"
   },
   {
    "github": "raula09",
