@@ -19,6 +19,52 @@ const THEME = `
 .r.cursor{--bg:radial-gradient(70% 120% at 85% 20%,#ffffff12,transparent),#0a0a0a;--fg:#ededed;--dim:#8f8f8f;--acc:#ededed;--sf:#1c1c1c;--fd:'Mona Sans',system-ui,sans-serif}
 .r.gemini-cli,.r.qwen-code,.r.antigravity{--bg:radial-gradient(60% 140% at 8% 0%,#4285f43a,transparent),radial-gradient(50% 140% at 96% 40%,#9b72cb36,transparent),#131314;--fg:#e3e3e3;--dim:#9aa0a6;--acc:#8ab4f8;--sf:#1e1f20;--fd:'Mona Sans',system-ui,sans-serif}`;
 
+// background: a few hand-made ASCII sprites in the empty side margins (static text, brand colours, one fade-in; no script)
+const SPRITES = [
+  ['l', 6, 4, '#d6ff3d', `  .-------.
+ |  o   o  |
+ |   ___   |
+  '-------'
+   /|   |\\
+    agent`],
+  ['r', 6, 10, '#ff4fb4', ` _.-------._
+|   \\ # /   |
+ \\   \\1/   /
+  '-.___.-'
+     | |
+   __|_|__
+  [_______]`],
+  ['l', 2, 38, '#7d86ff', `$ npx wrapped-agents
+> reading logs...
+> tokens++
+> tokens++
+> you're absolutely right
+> _`],
+  ['r', 4, 42, '#35e06a', `  ___    ___
+ (tok)  (tok)
+  ---    ---
+     ___
+    (tok)
+     ---`],
+  ['l', 7, 70, '#ff6a1f', `   /\\
+  |==|
+  |  |
+ /|##|\\
+   ''
+ to the top`],
+  ['r', 7, 74, '#c9b8ff', ` ## ##
+#######
+ #####
+  ###
+   #`],
+  ['l', 3, 92, '#c9b8ff', `o_o  o_o  o_o
+ agents at once`, 'w'],
+  ['r', 2, 93, '#d6ff3d', `[####------] 42%
+rate limit hit`, 'w'],
+];
+const ART = `<div class="art" aria-hidden="true">${SPRITES.map(([side, x, y, c, t, cls], i) =>
+  `<pre class="${cls || ''}" style="${side === 'l' ? 'left' : 'right'}:${x}vw;top:${y}vh;color:${c};--d:${i}">${esc(t)}</pre>`).join('')}</div>`;
+
 // the og card shows the top 4; open places become "@you?" rows so a small board still invites people in
 const PH = ['codex', 'cursor', 'openclaw', 'gemini-cli'];
 const ogRows = players => [...players.slice(0, 4), ...PH.slice(0, Math.max(0, 4 - players.length)).map(h => ({ ph: 1, github: '@you?', harness: h }))];
@@ -46,7 +92,7 @@ export function leaderboardHTML(board, { base = '', og = false, ogVersion = '' }
 @font-face{font-family:'Commit Mono';src:url(fonts/commit-mono-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Commit Mono';src:url(fonts/commit-mono-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:'Source Serif 4';src:url(fonts/source-serif-4-600-italic.woff2) format('woff2');font-weight:600;font-style:italic;font-display:swap}
-*{box-sizing:border-box}html,body{margin:0;height:100%}
+*{box-sizing:border-box}html,body{margin:0}body{min-height:100vh}
 body{background:radial-gradient(50% 36% at 100% 0%,#2f3bff24,transparent),radial-gradient(40% 30% at 0% 0%,#ff4fb41a,transparent),#0b0b0b;background-attachment:fixed;color:#f3f0e8;font:16px/1.4 'Mona Sans',Inter,system-ui,sans-serif;display:flex;flex-direction:column}
 .hud{font:700 12px/1 'Commit Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
 header{flex:none;width:100%;max-width:760px;margin:0 auto;padding:28px 20px 18px}
@@ -57,7 +103,12 @@ h1{font:900 clamp(44px,9vw,84px)/.86 'Mona Sans',Inter,sans-serif;letter-spacing
 .sub{display:flex;gap:16px;flex-wrap:wrap;align-items:center;color:#8f8c84}
 .join{margin-left:auto;display:inline-flex;align-items:center;gap:10px;background:#d6ff3d;color:#0b0b0b;border:0;border-radius:999px;padding:11px 14px;font:700 14px/1 'Mona Sans',sans-serif;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}
 .join:active{transform:scale(.97)}.join svg{width:15px;height:15px}.join.alt{background:#1b1b1b;color:#f3f0e8;box-shadow:inset 0 0 0 1px #f3f0e81f}.acts{margin-left:auto;display:inline-flex;gap:8px}.acts .join{margin-left:0}
-main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-padding-top:12px;-webkit-mask:linear-gradient(transparent,#000 14px,#000 calc(100% - 24px),transparent)}
+main{flex:1}html{scroll-padding-top:24px}
+.art{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.art pre{position:absolute;margin:0;font:400 13px/1.15 'Commit Mono',ui-monospace,monospace;opacity:.42;white-space:pre;animation:art .9s cubic-bezier(.23,1,.32,1) both;animation-delay:calc(var(--d) * 90ms + 200ms)}
+@keyframes art{from{opacity:0;transform:translateY(8px)}}
+@media (max-width:1240px){.art pre{opacity:.22}.art .w{display:none}}@media (max-width:820px){.art{display:none}}
+body.og .art{display:none}
 .list{max-width:760px;margin:0 auto;padding:12px 20px 40px;display:flex;flex-direction:column;gap:10px}
 ${THEME}
 .r{position:relative;display:grid;grid-template-columns:52px 48px 1fr auto auto;gap:14px;align-items:center;padding:14px 18px;border-radius:18px;background:var(--bg);color:var(--fg);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line);
@@ -79,7 +130,7 @@ ${THEME}
 .empty{text-align:center;color:#8f8c84;padding:60px 0}
 footer{flex:none;text-align:center;padding:14px;color:#8f8c84}footer a{color:inherit}
 @media (max-width:560px){.sub .acts{margin-left:0;width:100%}.acts .join{flex:1;justify-content:center}.r{grid-template-columns:30px 40px 1fr auto auto;gap:10px;padding:12px 12px}.lg{width:28px;height:28px;border-radius:8px}.lg svg{width:18px;height:18px}.who small{display:none}.sub .join{margin-left:0}.av{width:40px;height:40px}.n{font-size:22px}.top .n{font-size:28px}.who b{font-size:17px}.tr{font-size:19px;min-width:0}}
-@media (prefers-reduced-motion:reduce){.r{animation:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.r,.art pre{animation:none;transition:none}}
 ${og ? `body.og{width:1200px;height:630px;overflow:hidden;display:grid;grid-template-columns:520px 1fr;gap:40px;padding:56px 60px;box-sizing:border-box;background:radial-gradient(55% 70% at 100% 0%,#2f3bff2e,transparent),radial-gradient(45% 60% at 0% 100%,#ff4fb41f,transparent),#0b0b0b}
 body.og header{padding:0;max-width:none;display:flex;flex-direction:column;min-width:0}body.og h1{font-size:68px;margin:44px 0 18px}
 body.og .sub{font-size:15px}body.og .acts,body.og footer,body.og nav a:last-child{display:none}
@@ -92,7 +143,7 @@ body.og .ph .who b{color:#f3f0e8}` : ''}
 <header><nav><a class="hud brand" href="./"><img src="icon.png" alt="" width="22" height="22">Agent Wrapped</a><a class="hud" href="https://github.com/LeonardoDaviti/agent-wrapped"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>GitHub</a></nav>
 <h1>Leaderboard <em>${board.year}</em></h1><div class="stripe" aria-hidden="true"><i style="background:#d6ff3d"></i><i style="background:#ff4fb4"></i><i style="background:#c9b8ff"></i><i style="background:#ff6a1f"></i><i style="background:#2f3bff"></i><i style="background:#35e06a"></i></div>
 <div class="sub hud"><span>${og ? "Who burned the most tokens? · " : ""}${players.length} player${players.length === 1 ? '' : 's'}</span><span>trophies = tokens</span><span class="acts"><button class="join alt" id="share"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share</button><button class="join" id="join">Get on the board</button></span></div>${og ? '<div class="ogcmd">› wrap my ' + board.year + ' with npx wrapped-agents</div>' : ''}</header>
-<main><div class="list">${(og ? ogRows(players) : players).length ? (og ? ogRows(players) : players).map(row).join('') : '<div class="empty hud">No one yet. Be the first.</div>'}</div></main>
+${og ? '' : ART}<main><div class="list">${(og ? ogRows(players) : players).length ? (og ? ogRows(players) : players).map(row).join('') : '<div class="empty hud">No one yet. Be the first.</div>'}</div></main>
 <footer class="hud">Open your wrap · last slide · Join the leaderboard</footer>
 <script>
 const j=document.getElementById('join'),t='wrap my ${board.year} with npx wrapped-agents and add me on the leaderboard';
