@@ -19,51 +19,105 @@ const THEME = `
 .r.cursor{--bg:radial-gradient(70% 120% at 85% 20%,#ffffff12,transparent),#0a0a0a;--fg:#ededed;--dim:#8f8f8f;--acc:#ededed;--sf:#1c1c1c;--fd:'Mona Sans',system-ui,sans-serif}
 .r.gemini-cli,.r.qwen-code,.r.antigravity{--bg:radial-gradient(60% 140% at 8% 0%,#4285f43a,transparent),radial-gradient(50% 140% at 96% 40%,#9b72cb36,transparent),#131314;--fg:#e3e3e3;--dim:#9aa0a6;--acc:#8ab4f8;--sf:#1e1f20;--fd:'Mona Sans',system-ui,sans-serif}`;
 
-// background: a few hand-made ASCII sprites in the empty side margins (static text, brand colours, one fade-in; no script)
+// background: hand-drawn pixel sprites in the empty side margins (one SVG path each, brand colours, one fade-in; no script)
+const PIX = {
+  bot: `.....#.....
+.....#.....
+...#####...
+.#########.
+.##..#..##.
+.##..#..##.
+.#########.
+.###...###.
+..#######..
+....###....
+..#######..
+.##.###.##.
+.##.###.##.
+....#.#....
+...##.##...`,
+  trophy: `.###########.
+#.#########.#
+#.####.####.#
+#.###..####.#
+.#.###.###.#.
+..#.##.##.#..
+...#######...
+.....###.....
+.....###.....
+....#####....
+...#######...
+...#######...`,
+  term: `######################
+#.#.#.################
+######################
+#....................#
+#.#..................#
+#..#..#####..###.....#
+#.#..................#
+#....................#
+#..#######...........#
+#....................#
+#.####...............#
+######################`,
+  coins: `..#####.....#####..
+.#######...#######.
+##.....##.##.....##
+####.#########.####
+####.#########.####
+.###.###...###.###.
+..#####.....#####..
+.......#####.......
+......#######......
+.....##.....##.....
+.....####.####.....
+.....####.####.....
+......###.###......
+.......#####.......`,
+  rocket: `....#....
+...###...
+..#####..
+..##.##..
+..#####..
+..#####..
+..#####..
+.#######.
+##.###.##
+#..#.#..#
+...#.#...
+....#....`,
+  heart: `.##...##.
+####.####
+#########
+#########
+.#######.
+..#####..
+...###...
+....#....`,
+  swarm: `.###...###...###.
+#.#.#.#.#.#.#.#.#
+#####.#####.#####
+.#.#...#.#...#.#.`,
+  limit: `########################
+##########.............#
+##########.............#
+########################`,
+};
+/** a pixel grid → crisp SVG, one path (each row's runs as rectangles) */
+const pix = (g, c, s) => {
+  const rows = g.split('\n'), w = Math.max(...rows.map(r => r.length)), h = rows.length;
+  let d = '';
+  rows.forEach((r, y) => r.replace(/#+/g, (m, x) => { d += `M${x} ${y}h${m.length}v1h-${m.length}z`; return m; }));
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w * s}" height="${h * s}" shape-rendering="crispEdges"><path fill="${c}" d="${d}"/></svg>`;
+};
 const SPRITES = [
-  ['l', 6, 4, '#d6ff3d', `  .-------.
- |  o   o  |
- |   ___   |
-  '-------'
-   /|   |\\
-    agent`],
-  ['r', 6, 10, '#ff4fb4', ` _.-------._
-|   \\ # /   |
- \\   \\1/   /
-  '-.___.-'
-     | |
-   __|_|__
-  [_______]`],
-  ['l', 2, 38, '#7d86ff', `$ npx wrapped-agents
-> reading logs...
-> tokens++
-> tokens++
-> you're absolutely right
-> _`],
-  ['r', 4, 42, '#35e06a', `  ___    ___
- (tok)  (tok)
-  ---    ---
-     ___
-    (tok)
-     ---`],
-  ['l', 7, 70, '#ff6a1f', `   /\\
-  |==|
-  |  |
- /|##|\\
-   ''
- to the top`],
-  ['r', 7, 74, '#c9b8ff', ` ## ##
-#######
- #####
-  ###
-   #`],
-  ['l', 3, 92, '#c9b8ff', `o_o  o_o  o_o
- agents at once`, 'w'],
-  ['r', 2, 93, '#d6ff3d', `[####------] 42%
-rate limit hit`, 'w'],
+  ['l', 7, 5, '#d6ff3d', 'bot', 7], ['r', 7, 9, '#ff4fb4', 'trophy', 7],
+  ['l', 3, 38, '#7d86ff', 'term', 6], ['r', 5, 40, '#35e06a', 'coins', 6],
+  ['l', 8, 68, '#ff6a1f', 'rocket', 7], ['r', 8, 72, '#c9b8ff', 'heart', 8],
+  ['l', 3, 90, '#c9b8ff', 'swarm', 6, 'w'], ['r', 3, 91, '#d6ff3d', 'limit', 5, 'w'],
 ];
-const ART = `<div class="art" aria-hidden="true">${SPRITES.map(([side, x, y, c, t, cls], i) =>
-  `<pre class="${cls || ''}" style="${side === 'l' ? 'left' : 'right'}:${x}vw;top:${y}vh;color:${c};--d:${i}">${esc(t)}</pre>`).join('')}</div>`;
+const ART = `<div class="art" aria-hidden="true">${SPRITES.map(([side, x, y, c, k, sz, cls], i) =>
+  `<i class="${cls || ''}" style="${side === 'l' ? 'left' : 'right'}:${x}vw;top:${y}vh;--d:${i}">${pix(PIX[k], c, sz)}</i>`).join('')}</div>`;
 
 // the og card shows the top 4; open places become "@you?" rows so a small board still invites people in
 const PH = ['codex', 'cursor', 'openclaw', 'gemini-cli'];
@@ -105,9 +159,9 @@ h1{font:900 clamp(44px,9vw,84px)/.86 'Mona Sans',Inter,sans-serif;letter-spacing
 .join:active{transform:scale(.97)}.join svg{width:15px;height:15px}.join.alt{background:#1b1b1b;color:#f3f0e8;box-shadow:inset 0 0 0 1px #f3f0e81f}.acts{margin-left:auto;display:inline-flex;gap:8px}.acts .join{margin-left:0}
 main{flex:1}html{scroll-padding-top:24px}
 .art{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.art pre{position:absolute;margin:0;font:400 13px/1.15 'Commit Mono',ui-monospace,monospace;opacity:.42;white-space:pre;animation:art .9s cubic-bezier(.23,1,.32,1) both;animation-delay:calc(var(--d) * 90ms + 200ms)}
+.art i{position:absolute;display:block;opacity:.34;animation:art .9s cubic-bezier(.23,1,.32,1) both;animation-delay:calc(var(--d) * 90ms + 200ms)}
 @keyframes art{from{opacity:0;transform:translateY(8px)}}
-@media (max-width:1240px){.art pre{opacity:.22}.art .w{display:none}}@media (max-width:820px){.art{display:none}}
+@media (max-width:1240px){.art i{opacity:.18}.art .w{display:none}}@media (max-width:820px){.art{display:none}}
 body.og .art{display:none}
 .list{max-width:760px;margin:0 auto;padding:12px 20px 40px;display:flex;flex-direction:column;gap:10px}
 ${THEME}
@@ -130,7 +184,7 @@ ${THEME}
 .empty{text-align:center;color:#8f8c84;padding:60px 0}
 footer{flex:none;text-align:center;padding:14px;color:#8f8c84}footer a{color:inherit}
 @media (max-width:560px){.sub .acts{margin-left:0;width:100%}.acts .join{flex:1;justify-content:center}.r{grid-template-columns:30px 40px 1fr auto auto;gap:10px;padding:12px 12px}.lg{width:28px;height:28px;border-radius:8px}.lg svg{width:18px;height:18px}.who small{display:none}.sub .join{margin-left:0}.av{width:40px;height:40px}.n{font-size:22px}.top .n{font-size:28px}.who b{font-size:17px}.tr{font-size:19px;min-width:0}}
-@media (prefers-reduced-motion:reduce){.r,.art pre{animation:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.r,.art i{animation:none;transition:none}}
 ${og ? `body.og{width:1200px;height:630px;overflow:hidden;display:grid;grid-template-columns:520px 1fr;gap:40px;padding:56px 60px;box-sizing:border-box;background:radial-gradient(55% 70% at 100% 0%,#2f3bff2e,transparent),radial-gradient(45% 60% at 0% 100%,#ff4fb41f,transparent),#0b0b0b}
 body.og header{padding:0;max-width:none;display:flex;flex-direction:column;min-width:0}body.og h1{font-size:68px;margin:44px 0 18px}
 body.og .sub{font-size:15px}body.og .acts,body.og footer,body.og nav a:last-child{display:none}
