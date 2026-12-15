@@ -133,6 +133,23 @@
    "updated": "2026-12-12"
   },
   {
+   "github": "NiniMerabishvili",
+   "tokens": 1051000000,
+   "harness": "claude-code",
+   "harnesses": [
+    "claude-code",
+    "cursor",
+    "antigravity"
+   ],
+   "prompts": 2067,
+   "days": 80,
+   "streak": 11,
+   "cls": "Agentic Engineer",
+   "year": 2026,
+   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiIiwicyI6ImNsYXVkZS1jb2RlIiwidCI6WzIwNjcsOTQsODAsMTEsMTA1MSw5NywyOV0sIkgiOltbImNsYXVkZS1jb2RlIiw2Nl0sWyJjdXJzb3IiLDI3XSxbImFudGlncmF2aXR5Iiw2XV0sIk0iOltbIk9wdXMgNS41Iiw5MV0sWyJHUFQtNS41Iiw5XSxbIkhhaWt1IDUuNSIsMF1dLCJUIjpbIlRvcCAxMCUiLCJBZ2VudGljIEVuZ2luZWVyIl0sIkEiOjIwLCJYIjpbIlRoZSBOaWdodCBBcmNoaXRlY3QiLDY2XSwicSI6WyJPcHVzIDUuNSIsIkdQVC01LjUiLCJIYWlrdSA1LjUiLDBdLCJiIjpbIjIwMjYtMTItMTIiLDE0OCwxNl0sImMiOiJUaGF04oCZcyBDcmltZSBhbmQgUHVuaXNobWVudCwgNDQgdGltZXMuIiwidSI6WzM2OCwxXSwiYSI6eyJyYXRlTGltaXRzIjoiNSBoaXRzIiwiYXRPbmNlIjoiNSIsInNraWxsIjoiZG9jcyIsInBlYWtIb3VyIjoiMTY6MDAifX0",
+   "updated": "2026-12-15"
+  },
+  {
    "github": "Badonix",
    "tokens": 523000000,
    "harness": "codex",
