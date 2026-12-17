@@ -19,14 +19,14 @@
   },
   {
    "github": "LeonardoDaviti",
-   "tokens": 82110000000,
+   "tokens": 82187000000,
    "harness": "claude-code",
    "harnesses": [
     "claude-code",
     "pi",
     "mistral-vibe"
    ],
-   "prompts": 9721,
+   "prompts": 9725,
    "days": 231,
    "streak": 35,
    "cls": "Tokenmaxxer",
@@ -42,13 +42,13 @@
     13064000000,
     14526000000,
     27501000000,
-    18419000000
+    18495000000
    ],
    "year": 2026,
-   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiTGVvbmFyZG9EYXZpdGkiLCJzIjoiY2xhdWRlLWNvZGUiLCJ0IjpbOTcyMSw2NDEsMjMxLDM1LDgyMTEwLDk3LDY1MjRdLCJtIjpbMCwwLDAsMTc5LDQ2NiwxMzMzLDE0NDgsNTE3MywxMzA2NCwxNDUyNiwyNzUwMSwxODQxOV0sIkgiOltbImNsYXVkZS1jb2RlIiw3Ml0sWyJwaSIsMjJdLFsibWlzdHJhbC12aWJlIiwzXV0sIk0iOltbIk9wdXMgNS41Iiw3Ml0sWyJPcHVzIDUiLDE0XSxbIkdQVC02IEFzdHJhIiw2XV0sIlQiOlsiVG9wIDElIiwiVG9rZW5tYXh4ZXIiXSwiQSI6MzcsIlgiOlsiVGhlIE1hcmF0aG9uZXIiLDkxXSwicSI6WyJHUFQtNiBBc3RyYSIsIk9wdXMgNSIsIk9wdXMgNS41IiwyXSwiYiI6WyIyMDI2LTEwLTI5IiwxNzksMThdLCJyIjoiODIgYmlsbGlvbiB0b2tlbnMsIDIzMSw3ODEgQmFzaCBjYWxscywgYW5kIHN0aWxsIHNlY29uZCBwbGFjZS4ifQ",
+   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiTGVvbmFyZG9EYXZpdGkiLCJzIjoiY2xhdWRlLWNvZGUiLCJ0IjpbOTcyNSw2NDEsMjMxLDM1LDgyMTg3LDk3LDY1NjNdLCJtIjpbMCwwLDAsMTc5LDQ2NiwxMzMzLDE0NDgsNTE3MywxMzA2NCwxNDUyNiwyNzUwMSwxODQ5NV0sIkgiOltbImNsYXVkZS1jb2RlIiw3Ml0sWyJwaSIsMjJdLFsibWlzdHJhbC12aWJlIiwzXV0sIk0iOltbIk9wdXMgNS41Iiw3Ml0sWyJPcHVzIDUiLDE0XSxbIkdQVC02IEFzdHJhIiw2XV0sIlQiOlsiVG9wIDElIiwiVG9rZW5tYXh4ZXIiXSwiQSI6MzcsIlgiOlsiVGhlIE1hcmF0aG9uZXIiLDkxXSwicSI6WyJPcHVzIDUuNSIsIkdQVC02IEFzdHJhIiwiT3B1cyA1IiwwXSwiYiI6WyIyMDI2LTEwLTI5IiwxNzksMThdLCJyIjoiODIgYmlsbGlvbiB0b2tlbnMsIDIzMSw3ODEgQmFzaCBjYWxscywgYW5kIHN0aWxsIHNlY29uZCBwbGFjZS4ifQ",
    "updated": "2026-12-17",
    "move": {
-    "tokens": 3721000000,
+    "tokens": 3798000000,
     "rank": 0,
     "since": "2026-12-13"
    },
@@ -59,7 +59,7 @@
     ],
     [
      "2026-12-17",
-     82110000000
+     82187000000
     ]
    ]
   },
