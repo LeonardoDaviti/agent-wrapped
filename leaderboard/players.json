@@ -19,20 +19,49 @@
   },
   {
    "github": "LeonardoDaviti",
-   "tokens": 78389000000,
+   "tokens": 82110000000,
    "harness": "claude-code",
    "harnesses": [
     "claude-code",
     "pi",
     "mistral-vibe"
    ],
-   "prompts": 9760,
-   "days": 227,
+   "prompts": 9721,
+   "days": 231,
    "streak": 35,
    "cls": "Tokenmaxxer",
+   "months": [
+    0,
+    0,
+    0,
+    179000000,
+    466000000,
+    1333000000,
+    1448000000,
+    5173000000,
+    13064000000,
+    14526000000,
+    27501000000,
+    18419000000
+   ],
    "year": 2026,
-   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiTGVvbmFyZG9EYXZpdGkiLCJzIjoiY2xhdWRlLWNvZGUiLCJ0IjpbOTc2MCw5MzgsMjI3LDM1LDc4Mzg5LDk3LDU1MzNdLCJIIjpbWyJjbGF1ZGUtY29kZSIsNjldLFsicGkiLDIyXSxbIm1pc3RyYWwtdmliZSIsNl1dLCJNIjpbWyJPcHVzIDUuNSIsNzJdLFsiT3B1cyA1IiwxNF0sWyJHUFQtNiBBc3RyYSIsNl1dLCJUIjpbIlRvcCAxJSIsIlRva2VubWF4eGVyIl0sIkEiOjM3LCJYIjpbIlRoZSBNYXJhdGhvbmVyIiw5MV0sInEiOlsiR1BULTYgQXN0cmEiLCJPcHVzIDUuNSIsIk9wdXMgNSIsMV0sImIiOlsiMjAyNi0xMi0xMiIsMjE4LDE4XSwiciI6IjQxNSBFc2NzLCAyNDMg4oCceW914oCZcmUgcmlnaHTigJ1zLiBOb3QgYSBtYW5hZ2VyOiBhIGhvc3RhZ2UgbmVnb3RpYXRvci4iLCJ3IjoiQ2xhdWRlIENvZGUiLCJ1IjpbNDA4NTMsMTE4XSwiYSI6eyJjYXBzIjoiNcOXIn19",
-   "updated": "2026-12-13"
+   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiTGVvbmFyZG9EYXZpdGkiLCJzIjoiY2xhdWRlLWNvZGUiLCJ0IjpbOTcyMSw2NDEsMjMxLDM1LDgyMTEwLDk3LDY1MjRdLCJtIjpbMCwwLDAsMTc5LDQ2NiwxMzMzLDE0NDgsNTE3MywxMzA2NCwxNDUyNiwyNzUwMSwxODQxOV0sIkgiOltbImNsYXVkZS1jb2RlIiw3Ml0sWyJwaSIsMjJdLFsibWlzdHJhbC12aWJlIiwzXV0sIk0iOltbIk9wdXMgNS41Iiw3Ml0sWyJPcHVzIDUiLDE0XSxbIkdQVC02IEFzdHJhIiw2XV0sIlQiOlsiVG9wIDElIiwiVG9rZW5tYXh4ZXIiXSwiQSI6MzcsIlgiOlsiVGhlIE1hcmF0aG9uZXIiLDkxXSwicSI6WyJHUFQtNiBBc3RyYSIsIk9wdXMgNSIsIk9wdXMgNS41IiwyXSwiYiI6WyIyMDI2LTEwLTI5IiwxNzksMThdLCJyIjoiODIgYmlsbGlvbiB0b2tlbnMsIDIzMSw3ODEgQmFzaCBjYWxscywgYW5kIHN0aWxsIHNlY29uZCBwbGFjZS4ifQ",
+   "updated": "2026-12-17",
+   "move": {
+    "tokens": 3721000000,
+    "rank": 0,
+    "since": "2026-12-13"
+   },
+   "hist": [
+    [
+     "2026-12-13",
+     78389000000
+    ],
+    [
+     "2026-12-17",
+     82110000000
+    ]
+   ]
   },
   {
    "github": "ajikia15",
