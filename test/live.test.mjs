@@ -105,3 +105,60 @@ test('review fixes: other-year wraps, shrinking syncs, month rounding of small p
   r = apply(b, { user: { login: 's' }, body: body(pay(6, { m: Array(12).fill(1) })) }, new Date('2026-12-31T10:00Z'));
   assert.equal(r.board.players.find(p => p.github === 's').months.length, 12);
 });
+
+test('Repo Wrapped: facts from GitHub + npm data; page renders; empty data degrades', async () => {
+  const { repoFacts, repoWrappedHTML } = await import('../src/repo-wrapped.mjs');
+  const D = { year: 2026, repo: 'o/r', pkg: 'p', created: '2026-12-04T10:00:00Z', fetched: '2026-12-06T12:00:00Z', stars: 3, forks: 1,
+    starDates: [], stargazers: ['x', 'y', 'z'],
+    commits: [{ date: '2026-12-04T07:00:00Z', login: 'o' }, { date: '2026-12-04T07:30:00Z', login: 'o' }, { date: '2026-12-05T09:00:00Z', login: 'o' }, { date: '2026-12-05T09:00:00Z', login: 'github-actions[bot]', bot: true }],
+    issues: [{ n: 1, pr: false, login: 'a', title: 'Leaderboard: @a' }, { n: 2, pr: false, login: 'b', title: 'bug' }, { n: 3, pr: true, login: 'c', title: 'Add X', merged: '2026-12-05' }, { n: 4, pr: true, login: 'o', title: 'mine', merged: '2026-12-05' }],
+    releases: [{ tag: 'v1.0.0', date: '2026-12-04T12:00:00Z' }, { tag: 'v1.0.1', date: '2026-12-06T12:00:00Z' }], npm: [['2026-12-04', 10], ['2026-12-05', 30]] };
+  const F = repoFacts(D);
+  assert.equal(F.age, 3); assert.equal(F.commits, 3); assert.equal(F.botCommits, 1);
+  assert.deepEqual(F.busiest, ['2026-12-04', 2]); assert.equal(F.peakHour, 7);
+  assert.equal(F.downloads, 40); assert.deepEqual(F.bestNpm, ['2026-12-05', 30]);
+  assert.deepEqual([F.issues, F.joins, F.otherIssues], [2, 1, 1]);
+  assert.deepEqual(F.contributors, [{ login: 'c', titles: ['Add X'] }]);
+  const html = repoWrappedHTML(D);
+  assert.match(html, /3 days old/); assert.match(html, /v1\.0\.1/); assert.match(html, /@c/);
+  assert.doesNotMatch(repoWrappedHTML({ ...D, npm: [], stars: 0, stargazers: [], releases: [], issues: [] }), /downloads<\/p>/);
+});
+
+test('second review: year rollover archives, edits never re-join, banned edits are quiet, same-day movement keeps the day', () => {
+  const ed = login => ({ action: 'edited', sender: { login } });
+  let b = apply({ year: 2026, players: [] }, { user: { login: 'a' }, body: body(pay(8000)) }, new Date('2026-12-30T10:00Z')).board;
+  // January still finishes 2026: a 2026 sync is accepted, a 2027 wrap is not
+  assert.equal(apply(b, { user: { login: 'a' }, body: body(pay(9000)) }, new Date('2027-01-20T10:00Z'), [], ed('a')).verdict.ok, true);
+  const y27 = (tokM, extra = {}) => Buffer.from(JSON.stringify({ v: 1, y: 2027, t: [1, 1, 3, 1, tokM, 0, 0], ...extra })).toString('base64url');
+  assert.equal(apply(b, { user: { login: 'n' }, body: body(y27(50)) }, new Date('2027-01-20T10:00Z')).verdict.ok, false);
+  // February: the first 2027 wrap archives 2026 and starts a fresh board; a sync stays quiet
+  let r = apply(b, { user: { login: 'a' }, body: body(y27(50)) }, new Date('2027-02-01T10:00Z'), [], ed('a'));
+  assert.equal(r.verdict.ok, true); assert.equal(r.verdict.quiet, true);
+  assert.equal(r.archive.year, 2026); assert.equal(r.board.year, 2027); assert.deepEqual(r.board.players.map(p => p.tokens), [50e6]);
+  // a removed player's daily edit doesn't bring them back; a banned player's edit gets no comment
+  assert.equal(apply({ year: 2026, players: [] }, { user: { login: 'gone' }, body: body(pay(10)) }, new Date('2026-12-30T10:00Z'), [], ed('gone')).verdict.quiet, true);
+  assert.equal(apply(b, { user: { login: 'a' }, body: body(pay(9000)) }, new Date('2026-12-31T10:00Z'), ['a'], ed('a')).verdict.quiet, true);
+  // two updates on one day: movement stays measured from the previous day
+  b = apply(b, { user: { login: 'a' }, body: body(pay(9000)) }, new Date('2026-12-31T09:00Z'), [], ed('a')).board;
+  b = apply(b, { user: { login: 'a' }, body: body(pay(9500)) }, new Date('2026-12-31T20:00Z'), [], ed('a')).board;
+  assert.deepEqual(b.players[0].move, { tokens: 1.5e9, rank: 0, since: '2026-12-30' });
+});
+
+test('share slides: visible to everyone, four sizes, captions; New Year carries players over', async () => {
+  const { boardWrappedHTML } = await import('../src/board-wrapped.mjs');
+  const board = { year: 2026, players: [{ github: 'LeonardoDaviti', tokens: 8e9, harness: 'claude-code', year: 2026 }, { github: 'k', tokens: 9e9, harness: 'codex', year: 2026 }] };
+  const html = boardWrappedHTML(board, { now: new Date('2026-12-17T12:00Z'), base: 'https://x/' });
+  assert.match(html, /<section class="s share" data-kind="lb">/);
+  for (const f of ['story', 'portrait', 'square', 'wide']) assert.match(html, new RegExp(`data-f="${f}"`));
+  assert.match(html, /#{rank} on the Agent Wrapped leaderboard 2026/);
+  assert.match(html, /data-login="leonardodaviti" data-rank="2"/);
+  // February 2027: after the first sync archived 2026, the others' syncs still carry them over (from the archive)
+  const ed = login => ({ action: 'edited', sender: { login } });
+  const b26 = { year: 2026, players: [{ github: 'a', tokens: 5e9, year: 2026 }, { github: 'b', tokens: 4e9, year: 2026 }] };
+  const y27 = Buffer.from(JSON.stringify({ v: 1, y: 2027, t: [1, 1, 3, 1, 40, 0, 0] })).toString('base64url');
+  let r = apply(b26, { user: { login: 'a' }, body: body(y27) }, new Date('2027-02-01T10:00Z'), [], ed('a'));
+  r = apply(r.board, { user: { login: 'b' }, body: body(y27) }, new Date('2027-02-01T11:00Z'), [], ed('b'), r.archive);
+  assert.equal(r.verdict.ok, true); assert.deepEqual(r.board.players.map(p => p.github).sort(), ['a', 'b']);
+  // a stranger's edit still doesn't join
+  assert.equal(apply(r.board, { user: { login: 'z' }, body: body(y27) }, new Date('2027-02-02T11:00Z'), [], ed('z'), b26).verdict.ok, false);
+});

@@ -13,6 +13,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      # Repo Wrapped data: fetched fresh on pushes and the daily run; leaderboard redeploys (workflow_dispatch) and any
+      # failed fetch reuse the copy the live site already has, so the page never disappears
+      - run: |
+          if [ "${{ github.event_name }}" = workflow_dispatch ] || ! node scripts/repo-data.mjs > repo.json; then
+            curl -sfL https://leonardodaviti.github.io/agent-wrapped/repo.json -o repo.json || rm -f repo.json
+          fi
+        env: { GITHUB_TOKEN: '${{ github.token }}' }
       - run: node src/site.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

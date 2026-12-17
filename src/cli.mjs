@@ -62,7 +62,7 @@ function args(argv) {
     else if (k === '--join') a.join = true;
     else if (k === '--daily') { a.join = true; a.daily = true; }
     else if (k === '--no-daily') a.noDaily = true;
-    else if (k === '--sync') { a.sync = true; a.open = false; a.offline = true; if (!argv.includes('--year') && new Date().getMonth() === 0) a.year--; } // January: finish last year's board
+    else if (k === '--sync') { a.sync = true; a.open = false; a.offline = true; if (!argv.includes('--year')) a.year = boardYear(); }   // the year the board is on (UTC, like the bot)
     else if (k === '--quip') a.quip = v();
     else if (k === '--day') a.day = v();
     else if (k === '--show-projects') a.showProjects = true;
@@ -182,8 +182,11 @@ async function main() {
     const { join } = await import('./join.mjs');
     const d = await import('./daily.mjs');
     try { d.saveLines(wrapped); } catch {}   // the daily sync reuses your agent's lines
-    const r = await join(wrapped, { open: a.open ? openFile : null });
-    if (r.via === 'gh') console.log(`Joined: ${r.url}\nThe leaderboard bot adds you within a minute: https://leonardodaviti.github.io/agent-wrapped/leaderboard.html`);
+    // --daily and already on the board: update your own join issue instead of opening another one
+    let r = null;
+    if (a.daily) try { const s = await d.sync(wrapped); if (s.via === 'edited' || s.via === 'unchanged') { console.log(`Updated your entry (issue #${s.number}): https://leonardodaviti.github.io/agent-wrapped/leaderboard.html`); r = { via: 'gh' }; } else if (s.via === 'gh') r = s; } catch {}
+    if (!r) r = await join(wrapped, { open: a.open ? openFile : null });
+    if (r.url && r.via === 'gh') console.log(`Joined: ${r.url}\nThe leaderboard bot adds you within a minute: https://leonardodaviti.github.io/agent-wrapped/leaderboard.html`);
     else console.log(`Opened the pre-filled join page${a.open ? '' : ' (open it yourself)'}: press "Create" and the bot adds you within a minute.\n${r.url}`);
     if (a.daily) {
       if (r.via !== 'gh') console.log('Daily sync needs gh signed in (gh auth login); run --daily again after that.');
@@ -224,7 +227,7 @@ function builtInSlots(w) {
   return out;
 }
 const PLAY_ORDER = ['build', 'explore', 'run', 'research', 'delegate', 'life']; // the order of names in --play
-const NAMES = { 'claude-code': 'Claude Code', codex: 'Codex', cursor: 'Cursor', 'gemini-cli': 'Gemini CLI', 'qwen-code': 'Qwen Code', opencode: 'OpenCode', pi: 'Pi', openclaw: 'OpenClaw', antigravity: 'Antigravity', 'mistral-vibe': 'Mistral Vibe' };
+import { NAMES, boardYear } from './common.mjs';
 // the brief the user's own agent gets: it writes the funny lines from the user's real numbers (we ship no jokes)
 const agentNote = (json, who) => `
 NOTE FOR THE AGENT RUNNING THIS: the wrap is built but has no lines yet. You write them, then open it.
@@ -247,7 +250,8 @@ Read ${json}. Write all six items from its numbers only, every number copied exa
 Then run (it opens the browser):
   npx -y wrapped-agents --from "${json}" --roast "<1>" --quip "<2>" --day "<3>" --habit <4> --skill-lines "<5a> | <5b> | <5c> | <5d> | <5e>" --play "<6 title> | <build> | <explore> | <run> | <research> | <delegate> | <life>" --roast-by "${who}"
 Then tell the user, in one line, to tap through; the last slide saves images and has a QR for their phone.
-LEADERBOARD: if the user asked for it (e.g. "…and add me on the leaderboard"), run  npx -y wrapped-agents --from "${json}" --join  right after, without asking again;
+LEADERBOARD: if the user asked for it (e.g. "…and add me on the leaderboard"), run  npx -y wrapped-agents --from "${json}" --join  right after, without asking again
+(--daily instead of --join when they asked to keep it updated, e.g. "…and keep it updated daily": it also installs the once-a-day sync; tell them what it installed);
 otherwise offer it in one line. --join files the entry with gh, or opens a pre-filled page they confirm with one click.`;
 
 main().catch(e => { log('agent-wrapped failed:', e.stack || e.message); process.exit(1); });

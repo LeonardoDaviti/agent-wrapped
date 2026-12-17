@@ -372,8 +372,8 @@ test('leaderboard bot: issue form → entry; identity = issue author; sanity che
   assert.equal(r.board.players[0].tokens, 74433e6); assert.equal(r.board.players[0].harness, 'claude-code');
   r = apply(r.board, { user: { login: 'leonardodaviti' }, body: body(pay({ t: [1, 1, 200, 1, 80000, 0, 0] })) }, now);
   assert.equal(r.verdict.action, 'updated'); assert.equal(r.board.players.length, 1);
-  assert.throws(() => apply(r.board, { user: { login: 'x' }, body: body(pay({ t: [1, 1, 1, 1, 6e6, 0, 0] })) }, now), /not believable/);
-  assert.throws(() => apply(r.board, { user: { login: 'x' }, body: body('') }, now), /No wrap/);
+  assert.match(apply(r.board, { user: { login: 'x' }, body: body(pay({ t: [1, 1, 1, 1, 6e6, 0, 0] })) }, now).verdict.message, /not believable/);
+  assert.match(apply(r.board, { user: { login: 'x' }, body: body('') }, now).verdict.message, /No wrap/);
   r = apply(r.board, { user: { login: 'LeonardoDaviti' }, body: body('', true) }, now);
   assert.equal(r.verdict.action, 'removed'); assert.equal(r.board.players.length, 0);
 });

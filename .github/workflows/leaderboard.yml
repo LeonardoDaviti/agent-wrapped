@@ -19,17 +19,21 @@ jobs:
         run: |
           git config user.name "agent-wrapped-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          pushed=false
+          pushed=false; saved=false
+          echo '{"ok":false,"message":"Could not reach the repository. Edit this issue to retry."}' > verdict.json
           for i in 1 2 3 4 5 6; do
-            git fetch -q origin main && git reset -q --hard origin/main
+            git fetch -q origin main || { sleep 3; continue; }
+            git reset -q --hard origin/main
             node scripts/leaderboard.mjs "$GITHUB_EVENT_PATH" > verdict.json
             [ "$(node -p "require('./verdict.json').ok")" = true ] || break
-            git add leaderboard/players.json
-            git diff --cached --quiet && break
+            git add leaderboard/
+            if git diff --cached --quiet; then saved=true; break; fi
             git commit -qm "leaderboard: @${{ github.event.issue.user.login }} (#${{ github.event.issue.number }}${{ github.event.action == 'edited' && ', sync' || '' }})"
-            if git push -q; then pushed=true; break; fi
+            if git push -q; then pushed=true; saved=true; break; fi
             sleep $((RANDOM % 6 + 2))
           done
+          # never report success for a change that didn't reach main
+          if [ "$saved" != true ] && [ "$(node -p "require('./verdict.json').ok")" = true ]; then echo '{"ok":false,"message":"The board was busy and your update could not be saved. Edit this issue (or run the command again) to retry."}' > verdict.json; fi
           node -e "const v=require('./verdict.json');require('fs').writeFileSync('reply.md',v.message||'Something went wrong.');console.log('ok='+!!v.ok+'\\nquiet='+!!v.quiet)" >> "$GITHUB_OUTPUT"
           echo "pushed=$pushed" >> "$GITHUB_OUTPUT"
       - if: steps.v.outputs.pushed == 'true'

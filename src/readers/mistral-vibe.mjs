@@ -93,7 +93,7 @@ export async function read(env, opts = {}) {
 
   const sessions = new Map(); const bySession = new Map(); const concEv = [];
   const undos = emptyUndos(); const assistant = emptyAssistant(); const lines = { added: 0, removed: 0 };
-  const modelOf = new Map(), pending = [];
+  const modelOf = new Map(), parentOf = new Map(), pending = [];
   const addUse = (model, inp, cached, out, created) => {
     const b = f.models[model] ||= tokBucket();
     b.input += inp - cached; b.cacheRead += cached; b.output += out; inc(b.byMonth, localMonth(created), inp + out);
@@ -107,6 +107,7 @@ export async function read(env, opts = {}) {
     const isChild = ix ? (ix.identity && ix.identity.depth > 0) : !!parent;
     const model = md.active_model || (r.meta && r.meta.model) || null;
     if (model) modelOf.set(r.id, model);
+    if (parent) parentOf.set(r.id, parent);
     const proj = basename(md.cwd || (r.meta && r.meta.cwd));
     // benchmark / batch runs (vibe-bench-*) are not the user's sessions
     if (/bench/i.test(String(r.id)) || /bench/i.test(String(proj || '')) || /bench/i.test(String((r.meta && r.meta.title) || ''))) { benchSkipped++; return; }
@@ -136,7 +137,9 @@ export async function read(env, opts = {}) {
     if (!isChild && times.length) sessions.set(r.id, { t: times, project: proj });
   }, { onProgress: m => progress('Mistral Vibe: ' + m) });
 
-  for (const [par, inp, cached, out, created] of pending) addUse((par && ((idx.get(par) || {}).metadata || {}).active_model) || modelOf.get(par) || '?', inp, cached, out, created);
+  // a subagent's model = the nearest ancestor's (subagents can spawn subagents)
+  const modelUp = id => { for (let i = 0; id && i < 12; i++, id = parentOf.get(id)) { const m = ((idx.get(id) || {}).metadata || {}).active_model || modelOf.get(id); if (m) return m; } return '?'; };
+  for (const [par, inp, cached, out, created] of pending) addUse(modelUp(par), inp, cached, out, created);
 
   for (const [, s] of sessions) {
     let mn = Infinity; for (const t of s.t) { if (t < mn) mn = t; day(f, localDate(t)); }

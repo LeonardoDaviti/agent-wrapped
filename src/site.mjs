@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { render } from './render.mjs';
 import { leaderboardHTML } from './leaderboard-page.mjs';
 import { boardWrappedHTML } from './board-wrapped.mjs';
+import { repoWrappedHTML } from './repo-wrapped.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = path.join(ROOT, 'site');
@@ -71,7 +72,16 @@ const board = JSON.parse(fs.readFileSync(process.env.AW_BOARD || path.join(ROOT,
 const OGV = board.players.map(p => p.github + p.tokens).join('').length + '-' + board.players.length; // changes when the top changes → fresh previews
 fs.writeFileSync(path.join(SITE, 'leaderboard.html'), leaderboardHTML(board, { base: BASE, ogVersion: OGV }));
 fs.writeFileSync(path.join(SITE, 'og-leaderboard.html'), leaderboardHTML(board, { base: BASE, og: true })); // rendered to og-leaderboard.png by scripts/og.mjs
-fs.writeFileSync(path.join(SITE, 'leaderboard-wrapped.html'), boardWrappedHTML(board, { base: BASE }));
+// Leaderboard Wrapped: one page per archived year (leaderboard/players-<year>.json), and leaderboard-wrapped.html shows the
+// year just finished until the new board has at least as many players, then the running year
+const archives = fs.readdirSync(path.join(ROOT, 'leaderboard')).map(f => /^players-(\d{4})\.json$/.exec(f)).filter(Boolean)
+  .map(m => JSON.parse(fs.readFileSync(path.join(ROOT, 'leaderboard', m[0]), 'utf8')));
+for (const a of archives) fs.writeFileSync(path.join(SITE, `leaderboard-wrapped-${a.year}.html`), boardWrappedHTML(a, { base: BASE }));
+const lastArchive = archives.filter(a => a.year < board.year).sort((x, y) => y.year - x.year)[0];
+fs.writeFileSync(path.join(SITE, 'leaderboard-wrapped.html'), boardWrappedHTML(lastArchive && lastArchive.players.length > board.players.length ? lastArchive : board, { base: BASE }));
+// Repo Wrapped: only when the deploy fetched the repo's data (scripts/repo-data.mjs → repo.json); the page is skipped otherwise
+const repoFile = process.env.AW_REPO || path.join(ROOT, 'repo.json');
+if (fs.existsSync(repoFile)) try { const raw = fs.readFileSync(repoFile, 'utf8'); fs.writeFileSync(path.join(SITE, 'repo-wrapped.html'), repoWrappedHTML(JSON.parse(raw), { base: BASE })); fs.writeFileSync(path.join(SITE, 'repo.json'), raw); } catch (e) { console.error('repo-wrapped skipped: ' + e.message); }
 fs.writeFileSync(path.join(SITE, 'leaderboard.json'), JSON.stringify({ year: board.year, players: board.players.map(({ wrap, hist, ...p }) => p) }));
 fs.writeFileSync(path.join(SITE, '.nojekyll'), '');
 console.log('site built:', fs.readdirSync(SITE).join(' '));

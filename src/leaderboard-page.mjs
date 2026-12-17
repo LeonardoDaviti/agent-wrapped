@@ -6,7 +6,7 @@ import { logos } from './render.mjs';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const big = n => n >= 1e12 ? (n / 1e12).toFixed(2) + 'T' : n >= 1e9 ? (n / 1e9).toFixed(1) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : Math.round(n).toLocaleString('en-US');
-const NAMES = { 'claude-code': 'Claude Code', codex: 'Codex', cursor: 'Cursor', 'gemini-cli': 'Gemini CLI', 'qwen-code': 'Qwen Code', opencode: 'OpenCode', pi: 'Pi', openclaw: 'OpenClaw', antigravity: 'Antigravity', 'mistral-vibe': 'Mistral Vibe' };
+import { NAMES, logoOf } from './common.mjs';
 // row themes = the landing's harness palettes (site/index.html), so a row reads as "that harness" at a glance
 const THEME = `
 .r{--bg:#0b0b0b;--fg:#f3f0e8;--dim:#8f8c84;--acc:#d6ff3d;--sf:#1b1b1b;--line:#f3f0e81f;--fd:'Mona Sans',Inter,system-ui,sans-serif;--fwt:900;--fs:normal;--fl:-.045em;--tt:none}
@@ -20,7 +20,7 @@ const THEME = `
 .r.gemini-cli,.r.qwen-code,.r.antigravity{--bg:radial-gradient(60% 140% at 8% 0%,#4285f43a,transparent),radial-gradient(50% 140% at 96% 40%,#9b72cb36,transparent),#131314;--fg:#e3e3e3;--dim:#9aa0a6;--acc:#8ab4f8;--sf:#1e1f20;--fd:'Mona Sans',system-ui,sans-serif}`;
 
 // background: hand-drawn pixel sprites in the empty side margins (one SVG path each, brand colours, one fade-in; no script)
-const PIX = {
+export const PIX = {
   bot: `.....#.....
 .....#.....
 ...#####...
@@ -104,7 +104,7 @@ const PIX = {
 ########################`,
 };
 /** a pixel grid → crisp SVG, one path (each row's runs as rectangles) */
-const pix = (g, c, s) => {
+export const pix = (g, c, s) => {
   const rows = g.split('\n'), w = Math.max(...rows.map(r => r.length)), h = rows.length;
   let d = '';
   rows.forEach((r, y) => r.replace(/#+/g, (m, x) => { d += `M${x} ${y}h${m.length}v1h-${m.length}z`; return m; }));
@@ -149,12 +149,12 @@ export function leaderboardHTML(board, { base = '', og = false, ogVersion = '', 
   };
   const row = (p, i) => {
     if (p.ph) return `<div class="r ph ${p.harness}"><span class="n">${i + 1}</span><span class="av"><i>?</i></span><span class="who"><b>${esc(p.github)}</b><small>wrap yours · npx wrapped-agents</small></span><span class="lg">${L[p.harness] || ''}</span><span class="tr">🏆 ?</span></div>`;
-    const h = NAMES[p.harness] ? p.harness : 'wrapped', logo = L[h] || (h === 'antigravity' || h === 'qwen-code' ? L['gemini-cli'] : '') || '';
+    const h = NAMES[p.harness] ? p.harness : 'wrapped', logo = logoOf(L, h);
     return `<a class="r ${h}${i < 3 ? ' top' : ''}"${p.season ? '' : ` id="${esc(p.github.toLowerCase())}"`} href="w.html#d=${esc(p.wrap)}" style="--i:${Math.min(i, 20)}">
   <span class="n">${i + 1}</span>
   <span class="av"><img src="https://github.com/${encodeURIComponent(p.github)}.png?size=96" alt="" loading="lazy" width="48" height="48" onerror="this.remove()"><i>${esc(p.github[0].toUpperCase())}</i></span>
-  <span class="who"><b>@${esc(p.github)}</b><small>${esc(p.cls || '')}${p.cls ? ' · ' : ''}${esc(NAMES[h])}</small></span>
-  <span class="lg" title="${esc(NAMES[h])}">${logo}</span>
+  <span class="who"><b>@${esc(p.github)}</b><small>${esc([p.cls, NAMES[h]].filter(Boolean).join(' · '))}</small></span>
+  <span class="lg" title="${esc(NAMES[h] || 'Agent Wrapped')}">${logo}</span>
   <span class="tc"><span class="tr">${TROPHY}${big(p.tokens)}</span>${moveOf(p)}</span>
 </a>`;
   };
@@ -241,7 +241,7 @@ ${champs.length ? `<div class="champs">${champs.map(([m, p]) => `<a class="ch" h
 ${sp.length ? sp.map(row).join('') : `<div class="empty hud">The ${MONTHS[mi]} season is open. Update your wrap to enter.</div>`}</div>`}</main>
 <footer class="hud">Open your wrap · last slide · Join the leaderboard</footer>
 <script>
-const j=document.getElementById('join'),t='wrap my ${board.year} with npx wrapped-agents and add me on the leaderboard';
+const j=document.getElementById('join'),t='wrap my ${board.year} with npx wrapped-agents, add me on the leaderboard and keep it updated daily';
 j.onclick=async()=>{try{await navigator.clipboard.writeText(t);j.textContent='Copied: paste it into your agent'}catch{j.textContent=t}};
 const tabs=[...document.querySelectorAll('.tabs button')],lists=[...document.querySelectorAll('.list[data-view]')];
 const show=v=>{tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));lists.forEach(l=>{l.hidden=l.dataset.view!==v;if(!l.hidden)[...l.querySelectorAll('.r,.mv')].forEach(x=>{x.style.animation='none';x.offsetWidth;x.style.animation=''})})};

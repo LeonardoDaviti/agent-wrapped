@@ -16,3 +16,4 @@ site/.nojekyll
 site/leaderboard.html
 site/leaderboard.json
 site/og-leaderboard.html
+repo.json
