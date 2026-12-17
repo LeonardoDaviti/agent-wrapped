@@ -69,7 +69,8 @@ const urls = ['', 'leaderboard.html', 'leaderboard-wrapped.html', ...HARNESS.map
 fs.writeFileSync(path.join(SITE, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${BASE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 // leaderboard: the page (static HTML) + the board as JSON for the CLI's private "where you'd land" card
 const board = JSON.parse(fs.readFileSync(process.env.AW_BOARD || path.join(ROOT, 'leaderboard', 'players.json'), 'utf8'));
-const OGV = board.players.map(p => p.github + p.tokens).join('').length + '-' + board.players.length; // changes when the top changes → fresh previews
+// changes whenever the board changes → link previews (LinkedIn, X) fetch the new image instead of a cached one
+const OGV = [...board.players.map(p => p.github + p.tokens).join('|')].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36);
 fs.writeFileSync(path.join(SITE, 'leaderboard.html'), leaderboardHTML(board, { base: BASE, ogVersion: OGV }));
 fs.writeFileSync(path.join(SITE, 'og-leaderboard.html'), leaderboardHTML(board, { base: BASE, og: true })); // rendered to og-leaderboard.png by scripts/og.mjs
 // Leaderboard Wrapped: one page per archived year (leaderboard/players-<year>.json), and leaderboard-wrapped.html shows the

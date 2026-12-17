@@ -15,7 +15,8 @@ if (!CHROME || !fs.existsSync(CHROME)) { console.error('No Chromium found: set C
 
 for (const name of ['og-leaderboard']) {
   const html = path.join(ROOT, 'site', name + '.html'), png = path.join(ROOT, 'site', name + '.png');
-  execFileSync(CHROME, ['--headless', '--disable-gpu', '--hide-scrollbars', '--window-size=1200,630', '--virtual-time-budget=8000',
+  // OG_SCALE=2 → 2400×1260: sharp on retina feeds (LinkedIn, X and Slack scale it down to their 1.91:1 card)
+  execFileSync(CHROME, ['--headless', '--disable-gpu', '--hide-scrollbars', '--window-size=1200,630', '--virtual-time-budget=8000', `--force-device-scale-factor=${process.env.OG_SCALE || 2}`,
     `--screenshot=${png}`, pathToFileURL(html).href], { stdio: 'ignore' });
   console.log(png, fs.statSync(png).size, 'bytes');
 }

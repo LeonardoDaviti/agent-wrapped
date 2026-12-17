@@ -21,6 +21,8 @@ jobs:
           fi
         env: { GITHUB_TOKEN: '${{ github.token }}' }
       - run: node src/site.mjs
+      # the leaderboard link preview (og-leaderboard.png) shows the live top 4: re-render it on every deploy (the runner has Chrome)
+      - run: CHROME="$(command -v google-chrome || command -v chromium)" node scripts/og.mjs || echo "og image not re-rendered; keeping the committed one"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
