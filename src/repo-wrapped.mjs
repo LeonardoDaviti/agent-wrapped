@@ -37,7 +37,8 @@ export function repoFacts(D) {
     releases: D.releases, first: D.releases[0] || null, last: D.releases.at(-1) || null,
     grid, commits: human.length, botCommits: D.commits.length - human.length, commitDays, busiest, peakHour: hours.indexOf(Math.max(...hours)),
     downloads, npmDays, bestNpm, perDay: downloads / Math.max(1, D.npm.length),
-    stars: (D.starDates || []).length, starsAll: D.stars, stargazers: D.stargazers || [], forks: D.forks,   // stars this year
+    // stars this year; when the stargazer list couldn't be read (it needs a signed-in user), a repo born this year counts them all
+    stars: (D.starDates || []).length || ((D.created || '').startsWith(String(D.year)) ? D.stars || 0 : 0), starsAll: D.stars, stargazers: D.stargazers || [], forks: D.forks,   // stars this year
     issues: issues.length, joins: joins.length, otherIssues: issues.length - joins.length,
     contributors: Object.entries(people).map(([login, titles]) => ({ login, titles })), harnesses: HARNESSES,
   };

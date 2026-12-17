@@ -9,7 +9,10 @@ let token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
 if (!token) try { token = execFileSync('gh', ['auth', 'token'], { encoding: 'utf8' }).trim(); } catch {}
 
 async function gh(url, accept = 'application/vnd.github+json') {
-  const r = await fetch(url.startsWith('http') ? url : `https://api.github.com/${url}`, { headers: { accept, 'user-agent': 'agent-wrapped-site', ...(token ? { authorization: `Bearer ${token}` } : {}) } });
+  const u = url.startsWith('http') ? url : `https://api.github.com/${url}`, h = { accept, 'user-agent': 'agent-wrapped-site' };
+  let r = await fetch(u, { headers: { ...h, ...(token ? { authorization: `Bearer ${token}` } : {}) } });
+  // the Actions token is refused on some public endpoints (stargazers: 403): the data is public, so ask without it
+  if ((r.status === 401 || r.status === 403) && token) r = await fetch(u, { headers: h });
   if (!r.ok) throw new Error(`${r.status} ${url}`);
   return { json: await r.json(), next: (/<([^>]+)>;\s*rel="next"/.exec(r.headers.get('link') || '') || [])[1] };
 }
@@ -18,7 +21,7 @@ async function all(url, accept) { const out = []; let u = url; for (let i = 0; u
 const inYear = d => d && d.startsWith(String(year));
 const [repo, stars, commits, issues, releases] = await Promise.all([
   gh(`repos/${REPO}`).then(r => r.json),
-  all(`repos/${REPO}/stargazers?per_page=100`, 'application/vnd.github.star+json'),
+  all(`repos/${REPO}/stargazers?per_page=100`, 'application/vnd.github.star+json').catch(e => (console.error('stargazers skipped: ' + e.message), [])),
   all(`repos/${REPO}/commits?per_page=100&since=${year}-01-01T00:00:00Z&until=${year + 1}-01-01T00:00:00Z`),
   all(`repos/${REPO}/issues?state=all&per_page=100&since=${year}-01-01T00:00:00Z`),
   all(`repos/${REPO}/releases?per_page=100`),
