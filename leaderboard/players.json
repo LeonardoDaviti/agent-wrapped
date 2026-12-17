@@ -64,6 +64,29 @@
    ]
   },
   {
+   "github": "gassannov",
+   "tokens": 29244000000,
+   "harness": "codex",
+   "harnesses": [
+    "codex",
+    "claude-code",
+    "pi"
+   ],
+   "prompts": 8610,
+   "days": 244,
+   "streak": 51,
+   "cls": "Tokenmaxxer",
+   "year": 2026,
+   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiZ2Fzc2Fubm92IiwicyI6ImNvZGV4IiwidCI6Wzg2MTAsMTczNywyNDQsNTEsMjkyNDQsOTcsMTk0OV0sIkgiOltbImNvZGV4Iiw3NF0sWyJjbGF1ZGUtY29kZSIsMjJdLFsicGkiLDRdXSwiTSI6W1siR1BULTYuMiBTb2wiLDM1XSxbIk9wdXMgNS41IiwxNl0sWyJHUFQtNi4xIFNvbCIsMTFdXSwiVCI6WyJUb3AgMSUiLCJUb2tlbm1heHhlciJdLCJBIjoyOCwiWCI6WyJUaGUgTmlnaHQgQXJjaGl0ZWN0Iiw2MF0sInEiOlsiR1BULTYuMSBTb2wiLCJPcHVzIDUuNSIsIkdQVC02LjIgU29sIiwyXSwiYiI6WyIyMDI2LTA5LTI4IiwyNDUsMjNdLCJyIjoiQWZ0ZXIgMjg5IHNjcmVlbnNob3RzLCBwYXN0ZSBpcyBvZmZpY2lhbGx5IHlvdXIgYnVnIHRyYWNrZXIuIiwidyI6IkNvZGV4IiwidSI6WzQ4OTgsMTRdLCJhIjp7InJhdGVMaW1pdHMiOiIxMzEgaGl0cyJ9fQ",
+   "updated": "2026-12-17",
+   "hist": [
+    [
+     "2026-12-17",
+     29244000000
+    ]
+   ]
+  },
+  {
    "github": "ajikia15",
    "tokens": 13211000000,
    "harness": "claude-code",
