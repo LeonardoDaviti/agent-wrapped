@@ -39,31 +39,15 @@
    ]
   },
   {
-   "github": "kadaprius",
-   "tokens": 82656000000,
-   "harness": "codex",
-   "harnesses": [
-    "codex",
-    "claude-code"
-   ],
-   "prompts": 977,
-   "days": 68,
-   "streak": 52,
-   "cls": "Vibecoder",
-   "year": 2026,
-   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoia2FkYXByaXVzIiwicyI6ImNsYXVkZS1jb2RlIiwidCI6Wzk3NywxMjg5LDY4LDUyLDgyNjU2LDk5LDUzMl0sIkgiOltbImNvZGV4IiwxMDBdLFsiY2xhdWRlLWNvZGUiLDBdXSwiTSI6W1siT3B1cyA1LjUiLDkyXSxbIkdQVC02LjIgQXN0cmEiLDNdLFsiU29ubmV0IDUuNSIsMl1dLCJUIjpbIlRvcCAyNSUiLCJWaWJlY29kZXIiXSwiQSI6MzgsIlgiOlsiVGhlIE5pZ2h0IEFyY2hpdGVjdCIsNjRdLCJxIjpbIlNvbm5ldCA1LjUiLCJHUFQtNi4yIEFzdHJhIiwiT3B1cyA1LjUiLDJdLCJiIjpbIjIwMjYtMTEtMTgiLDEzNSwyMV0sInIiOiIzNiBhZ2VudHMgYXQgb25jZSwgOTggRXNjcy4gQWlyIHRyYWZmaWMgY29udHJvbCwgaWYgZXZlcnkgcGxhbmUgd2VyZSBncm91bmRlZC4iLCJ3IjoiQ2xhdWRlIENvZGUiLCJ1IjpbMjUxMDUsNzNdLCJhIjp7ImF0T25jZSI6IjM2In19",
-   "updated": "2026-12-12"
-  },
-  {
    "github": "LeonardoDaviti",
-   "tokens": 82187000000,
+   "tokens": 84615000000,
    "harness": "claude-code",
    "harnesses": [
     "claude-code",
     "pi",
     "mistral-vibe"
    ],
-   "prompts": 9725,
+   "prompts": 9779,
    "days": 231,
    "streak": 35,
    "cls": "Tokenmaxxer",
@@ -79,14 +63,14 @@
     13064000000,
     14526000000,
     27501000000,
-    18495000000
+    20923000000
    ],
    "year": 2026,
-   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiTGVvbmFyZG9EYXZpdGkiLCJzIjoiY2xhdWRlLWNvZGUiLCJ0IjpbOTcyNSw2NDEsMjMxLDM1LDgyMTg3LDk3LDY1NjNdLCJtIjpbMCwwLDAsMTc5LDQ2NiwxMzMzLDE0NDgsNTE3MywxMzA2NCwxNDUyNiwyNzUwMSwxODQ5NV0sIkgiOltbImNsYXVkZS1jb2RlIiw3Ml0sWyJwaSIsMjJdLFsibWlzdHJhbC12aWJlIiwzXV0sIk0iOltbIk9wdXMgNS41Iiw3Ml0sWyJPcHVzIDUiLDE0XSxbIkdQVC02IEFzdHJhIiw2XV0sIlQiOlsiVG9wIDElIiwiVG9rZW5tYXh4ZXIiXSwiQSI6MzcsIlgiOlsiVGhlIE1hcmF0aG9uZXIiLDkxXSwicSI6WyJPcHVzIDUuNSIsIkdQVC02IEFzdHJhIiwiT3B1cyA1IiwwXSwiYiI6WyIyMDI2LTEwLTI5IiwxNzksMThdLCJyIjoiODIgYmlsbGlvbiB0b2tlbnMsIDIzMSw3ODEgQmFzaCBjYWxscywgYW5kIHN0aWxsIHNlY29uZCBwbGFjZS4ifQ",
+   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiTGVvbmFyZG9EYXZpdGkiLCJzIjoiY2xhdWRlLWNvZGUiLCJ0IjpbOTc3OSw2NDEsMjMxLDM1LDg0NjE1LDk3LDg1NzRdLCJtIjpbMCwwLDAsMTc5LDQ2NiwxMzMzLDE0NDgsNTE3MywxMzA2NCwxNDUyNiwyNzUwMSwyMDkyM10sIkgiOltbImNsYXVkZS1jb2RlIiw3M10sWyJwaSIsMjJdLFsibWlzdHJhbC12aWJlIiwzXV0sIk0iOltbIk9wdXMgNS41Iiw3MV0sWyJPcHVzIDUiLDEzXSxbIkdQVC02IEFzdHJhIiw2XV0sIlQiOlsiVG9wIDElIiwiVG9rZW5tYXh4ZXIiXSwiQSI6MzcsIlgiOlsiVGhlIE1hcmF0aG9uZXIiLDkxXSwicSI6WyJPcHVzIDUiLCJPcHVzIDUuNSIsIkdQVC02IEFzdHJhIiwxXSwiYiI6WyIyMDI2LTEwLTI5IiwxNzksMThdLCJyIjoiODIgYmlsbGlvbiB0b2tlbnMsIDIzMSw3ODEgQmFzaCBjYWxscywgYW5kIHN0aWxsIHNlY29uZCBwbGFjZS4ifQ",
    "updated": "2026-12-17",
    "move": {
-    "tokens": 3798000000,
-    "rank": 0,
+    "tokens": 6226000000,
+    "rank": 1,
     "since": "2026-12-13"
    },
    "hist": [
@@ -96,9 +80,25 @@
     ],
     [
      "2026-12-17",
-     82187000000
+     84615000000
     ]
    ]
+  },
+  {
+   "github": "kadaprius",
+   "tokens": 82656000000,
+   "harness": "codex",
+   "harnesses": [
+    "codex",
+    "claude-code"
+   ],
+   "prompts": 977,
+   "days": 68,
+   "streak": 52,
+   "cls": "Vibecoder",
+   "year": 2026,
+   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoia2FkYXByaXVzIiwicyI6ImNsYXVkZS1jb2RlIiwidCI6Wzk3NywxMjg5LDY4LDUyLDgyNjU2LDk5LDUzMl0sIkgiOltbImNvZGV4IiwxMDBdLFsiY2xhdWRlLWNvZGUiLDBdXSwiTSI6W1siT3B1cyA1LjUiLDkyXSxbIkdQVC02LjIgQXN0cmEiLDNdLFsiU29ubmV0IDUuNSIsMl1dLCJUIjpbIlRvcCAyNSUiLCJWaWJlY29kZXIiXSwiQSI6MzgsIlgiOlsiVGhlIE5pZ2h0IEFyY2hpdGVjdCIsNjRdLCJxIjpbIlNvbm5ldCA1LjUiLCJHUFQtNi4yIEFzdHJhIiwiT3B1cyA1LjUiLDJdLCJiIjpbIjIwMjYtMTEtMTgiLDEzNSwyMV0sInIiOiIzNiBhZ2VudHMgYXQgb25jZSwgOTggRXNjcy4gQWlyIHRyYWZmaWMgY29udHJvbCwgaWYgZXZlcnkgcGxhbmUgd2VyZSBncm91bmRlZC4iLCJ3IjoiQ2xhdWRlIENvZGUiLCJ1IjpbMjUxMDUsNzNdLCJhIjp7ImF0T25jZSI6IjM2In19",
+   "updated": "2026-12-12"
   },
   {
    "github": "gassannov",
