@@ -2,6 +2,7 @@ name: pages
 on:
   push: { branches: [main] }
   workflow_dispatch:
+  schedule: [{ cron: '17 0 * * *' }]   # daily: a new season starts on the 1st even if nobody synced yet
 permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: true }
 jobs:

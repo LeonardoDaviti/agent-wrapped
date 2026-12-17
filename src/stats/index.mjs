@@ -204,6 +204,7 @@ export function buildWrapped(facts, { year, extras = null, handle = null, now = 
     months: m.months || Array(12).fill(0), hours: m.hours || Array(24).fill(0), weekdays: m.weekdays || Array(7).fill(0),
     days: Object.fromEntries(Object.entries(m.days).filter(([, v]) => v.prompts > 0).sort().map(([d, v]) => [d, v.prompts])),
     race: modelRace(m.byMonth, year),
+    tokenMonths: tokenMonths(m.byMonth, year),   // all tokens per calendar month (Jan..Dec): the leaderboard's seasons
   };
   const raceWinners = raceWinnersOf(series.race);
 
@@ -287,6 +288,13 @@ export function buildWrapped(facts, { year, extras = null, handle = null, now = 
 }
 
 /** months from the first month with tokens to the last; top 5 models by tokens; values = tokens per month */
+/** tokens per month of the year, all models summed → [12] */
+export function tokenMonths(byMonth, year) {
+  const out = Array(12).fill(0), pre = year + '-';
+  for (const bm of Object.values(byMonth || {})) for (const [mo, v] of Object.entries(bm)) if (mo.startsWith(pre)) out[+mo.slice(5, 7) - 1] += v || 0;
+  return out;
+}
+
 export function modelRace(byMonth, year) {
   const months = new Set();
   for (const bm of Object.values(byMonth)) for (const [mo, v] of Object.entries(bm)) if (v > 0) months.add(mo);

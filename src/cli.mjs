@@ -28,6 +28,8 @@ usage: npx wrapped-agents [options]
   --quip "<line>"     your agent's funny line for the tokens slide (numbers from compare.options)
   --day "<line>"       your agent's guess at what happened on your busiest day
   --join               put this wrap on the public leaderboard (gh if signed in, else opens the pre-filled page)
+  --daily              --join, then keep your entry fresh: a daily job on this machine re-reads your logs and
+                       updates your entry (board numbers only; needs gh). --no-daily removes the job
   --play "title | build | explore | run | research | delegate | life"  your agent's names for the playstyle radar
   --skill-lines "a | b | …"  one short line per top skill, in order (written by your agent; else "N runs")
   --offline            don't download the public leaderboard (the private "where you'd land" card shows only you)
@@ -58,6 +60,9 @@ function args(argv) {
     else if (k === '--skill-lines') a.skillLines = v();
     else if (k === '--play') a.play = v();
     else if (k === '--join') a.join = true;
+    else if (k === '--daily') { a.join = true; a.daily = true; }
+    else if (k === '--no-daily') a.noDaily = true;
+    else if (k === '--sync') { a.sync = true; a.open = false; a.offline = true; if (!argv.includes('--year') && new Date().getMonth() === 0) a.year--; } // January: finish last year's board
     else if (k === '--quip') a.quip = v();
     else if (k === '--day') a.day = v();
     else if (k === '--show-projects') a.showProjects = true;
@@ -92,6 +97,12 @@ function cleanRoast(s, max = 14) {
 async function main() {
   const a = args(process.argv.slice(2));
   if (a.help) return console.log(HELP);
+  if (a.noDaily) {
+    const { uninstall } = await import('./daily.mjs');
+    const gone = await uninstall();
+    console.log(gone.length ? `Removed the daily leaderboard sync (${gone.join(', ')}). Your entry stays as it is; to leave the board, use "Remove me" on your join issue.` : 'No daily sync was installed.');
+    return;
+  }
   const env = { home: os.homedir(), platform: process.platform, now: new Date(), year: a.year };
   let wrapped;
   // ask GitHub who you are right away, in parallel with reading (asking afterwards, under load, could time out → no name)
@@ -157,14 +168,27 @@ async function main() {
   const json = path.join(a.out, `wrapped-${wrapped.year}.json`);
   fs.writeFileSync(json, JSON.stringify(wrapped, null, 1));
   if (a.json) { console.log(json); return; }
+  if (a.sync) {   // the daily job: same numbers as a fresh wrap, your agent's last lines, edit your join issue
+    const d = await import('./daily.mjs');
+    d.applyLines(wrapped);
+    try { const r = await d.sync(wrapped); const line = r.via === 'left' ? `you left the board (#${r.number}); not syncing. Remove the job: npx wrapped-agents --no-daily` : `${r.via} ${r.number ? '#' + r.number : r.url || ''} · ${Math.round(wrapped.totals.tokens / 1e6)}M tokens`; d.logSync(line); console.log('sync: ' + line); }
+    catch (e) { d.logSync('failed: ' + e.message); console.error('sync failed: ' + e.message); process.exitCode = 1; }
+    return;
+  }
 
   // the public leaderboard, downloaded once (nothing about you is sent) → the private "where you'd land" card
   if (!a.json && !a.offline && !process.env.AW_OFFLINE) wrapped.board = await fetchBoard(wrapped);
   if (a.join) {
     const { join } = await import('./join.mjs');
+    const d = await import('./daily.mjs');
+    try { d.saveLines(wrapped); } catch {}   // the daily sync reuses your agent's lines
     const r = await join(wrapped, { open: a.open ? openFile : null });
     if (r.via === 'gh') console.log(`Joined: ${r.url}\nThe leaderboard bot adds you within a minute: https://leonardodaviti.github.io/agent-wrapped/leaderboard.html`);
     else console.log(`Opened the pre-filled join page${a.open ? '' : ' (open it yourself)'}: press "Create" and the bot adds you within a minute.\n${r.url}`);
+    if (a.daily) {
+      if (r.via !== 'gh') console.log('Daily sync needs gh signed in (gh auth login); run --daily again after that.');
+      else try { console.log(`Daily sync on: ${await d.install()}. Undo with: npx wrapped-agents --no-daily\nRun it on one machine: the board keeps your highest total, so a smaller machine's sync is ignored.`); } catch (e) { console.error('Could not set up the daily sync: ' + e.message); }
+    }
     return;
   }
   const page = render(wrapped, { outDir: a.out });

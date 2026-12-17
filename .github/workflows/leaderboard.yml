@@ -1,10 +1,12 @@
 name: leaderboard
-# A "Join the leaderboard" issue → validate (scripts/leaderboard.mjs) → commit leaderboard/players.json → redeploy the site → reply + close.
+# A "Join the leaderboard" issue (opened, or edited by its author: the daily sync) → validate (scripts/leaderboard.mjs) → commit leaderboard/players.json → redeploy the site → reply + close.
 # The issue body is untrusted: it only ever reaches node through the event file, never a shell.
 on:
   issues: { types: [opened, edited] }
 permissions: { contents: write, issues: write, actions: write }
-concurrency: { group: leaderboard, cancel-in-progress: false }
+# per issue: a newer edit of the same issue replaces a pending one. Different players run in parallel and
+# retry on a push race (each try re-applies the request to the newest board), so no sync is dropped.
+concurrency: { group: 'leaderboard-${{ github.event.issue.number }}', cancel-in-progress: false }
 jobs:
   apply:
     if: contains(github.event.issue.labels.*.name, 'leaderboard') || startsWith(github.event.issue.title, 'Leaderboard')
@@ -15,19 +17,27 @@ jobs:
         with: { node-version: 22 }
       - id: v
         run: |
-          node scripts/leaderboard.mjs "$GITHUB_EVENT_PATH" > verdict.json
-          node -e "const v=require('./verdict.json');require('fs').writeFileSync('reply.md',v.message||'Something went wrong.');console.log('ok='+!!v.ok)" >> "$GITHUB_OUTPUT"
-      - if: steps.v.outputs.ok == 'true'
-        run: |
           git config user.name "agent-wrapped-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add leaderboard/players.json
-          git diff --cached --quiet && exit 0
-          git commit -m "leaderboard: @${{ github.event.issue.user.login }} (#${{ github.event.issue.number }})"
-          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
-          gh workflow run pages.yml
+          pushed=false
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            node scripts/leaderboard.mjs "$GITHUB_EVENT_PATH" > verdict.json
+            [ "$(node -p "require('./verdict.json').ok")" = true ] || break
+            git add leaderboard/players.json
+            git diff --cached --quiet && break
+            git commit -qm "leaderboard: @${{ github.event.issue.user.login }} (#${{ github.event.issue.number }}${{ github.event.action == 'edited' && ', sync' || '' }})"
+            if git push -q; then pushed=true; break; fi
+            sleep $((RANDOM % 6 + 2))
+          done
+          node -e "const v=require('./verdict.json');require('fs').writeFileSync('reply.md',v.message||'Something went wrong.');console.log('ok='+!!v.ok+'\\nquiet='+!!v.quiet)" >> "$GITHUB_OUTPUT"
+          echo "pushed=$pushed" >> "$GITHUB_OUTPUT"
+      - if: steps.v.outputs.pushed == 'true'
+        run: gh workflow run pages.yml
         env: { GH_TOKEN: '${{ github.token }}' }
-      - run: |
+      # daily syncs edit the same issue: no comment (no notification) unless something went wrong
+      - if: steps.v.outputs.quiet != 'true'
+        run: |
           gh issue comment "${{ github.event.issue.number }}" --body-file reply.md
           if [ "${{ steps.v.outputs.ok }}" = "true" ]; then gh issue close "${{ github.event.issue.number }}"; fi
         env: { GH_TOKEN: '${{ github.token }}' }

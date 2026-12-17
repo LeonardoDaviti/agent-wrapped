@@ -71,6 +71,11 @@ export async function scanDir(dir, ctx) {
   }
   const meta = await readJSON(path.join(dir, 'meta.json'));
   if (meta) r.meta = { model: (meta.config || {}).active_model || null, cwd: (meta.environment || {}).working_directory || null, start: meta.start_time || null, parent: meta.parent_session_id || null };
+  // subagent sessions (child-*) have no meta.json and aren't in the index; their listing summary names the parent
+  const ls = await readJSON(path.join(dir, 'listing-summary.json'));
+  const lss = ls && ls.entry && ls.entry.session;
+  // a main session's own summary names itself as root: only a different id makes it a child
+  if (lss) { const p = [lss.parentSessionId, lss.rootSessionId].find(x => x && x !== r.id); r.parent = p || null; }
   return r;
 }
 const lineCount = s => (s ? String(s).split('\n').length : 0);
@@ -88,12 +93,20 @@ export async function read(env, opts = {}) {
 
   const sessions = new Map(); const bySession = new Map(); const concEv = [];
   const undos = emptyUndos(); const assistant = emptyAssistant(); const lines = { added: 0, removed: 0 };
+  const modelOf = new Map(), pending = [];
+  const addUse = (model, inp, cached, out, created) => {
+    const b = f.models[model] ||= tokBucket();
+    b.input += inp - cached; b.cacheRead += cached; b.output += out; inc(b.byMonth, localMonth(created), inp + out);
+    day(f, localDate(created)).tokens += inp + out;
+  };
   let interrupts = 0, compactions = 0, rewinds = 0, subagents = 0, roots = 0, benchSkipped = 0;
   progress(`Mistral Vibe: ${dirs.length} sessions`);
   await mapFiles(import.meta.url, 'scanDir', dirs, { start: w.start, end: w.end }, r => {
     const ix = idx.get(r.id); const md = (ix && ix.metadata) || {}; const ss = (ix && ix.session) || {};
-    const isChild = ix ? (ix.identity && ix.identity.depth > 0) : !!(r.meta && r.meta.parent);
-    const model = md.active_model || (r.meta && r.meta.model) || '?';
+    const parent = (r.meta && r.meta.parent) || r.parent || null;
+    const isChild = ix ? (ix.identity && ix.identity.depth > 0) : !!parent;
+    const model = md.active_model || (r.meta && r.meta.model) || null;
+    if (model) modelOf.set(r.id, model);
     const proj = basename(md.cwd || (r.meta && r.meta.cwd));
     // benchmark / batch runs (vibe-bench-*) are not the user's sessions
     if (/bench/i.test(String(r.id)) || /bench/i.test(String(proj || '')) || /bench/i.test(String((r.meta && r.meta.title) || ''))) { benchSkipped++; return; }
@@ -102,9 +115,8 @@ export async function read(env, opts = {}) {
     const tu = ss.tokenUsage || (r.usage && r.usage.tokenUsage);
     if (tu && created >= w.start && created < w.end) {
       const inp = tu.inputTokens || 0, cached = Math.min(inp, tu.cachedInputTokens || 0), out = tu.outputTokens || 0;
-      const b = f.models[model] ||= tokBucket();
-      b.input += inp - cached; b.cacheRead += cached; b.output += out; inc(b.byMonth, localMonth(created), inp + out);
-      day(f, localDate(created)).tokens += inp + out;
+      // a subagent runs on its parent's model: resolved after every session is read
+      if (model) addUse(model, inp, cached, out, created); else pending.push([parent, inp, cached, out, created]);
     }
     if (isChild) subagents++; else roots++;
     const times = [];
@@ -123,6 +135,8 @@ export async function read(env, opts = {}) {
     for (const k in r.outcomes) if (r.outcomes[k] === 'cancelled') interrupts++;
     if (!isChild && times.length) sessions.set(r.id, { t: times, project: proj });
   }, { onProgress: m => progress('Mistral Vibe: ' + m) });
+
+  for (const [par, inp, cached, out, created] of pending) addUse((par && ((idx.get(par) || {}).metadata || {}).active_model) || modelOf.get(par) || '?', inp, cached, out, created);
 
   for (const [, s] of sessions) {
     let mn = Infinity; for (const t of s.t) { if (t < mn) mn = t; day(f, localDate(t)); }

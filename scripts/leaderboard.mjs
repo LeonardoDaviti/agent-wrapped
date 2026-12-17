@@ -32,11 +32,17 @@ export function toEntry(login, payload, now = new Date()) {
   if (!(tokens > 0)) throw new Error('A wrap with no tokens.');
   if (tokens > LIMITS.maxTokens) throw new Error('More than 5 trillion tokens in a year is not believable.');
   if (days < 1 || days > 366 || tokens / days > LIMITS.maxPerActiveDay) throw new Error('Those tokens per active day are not believable.');
+  // tokens per month (Jan..Dec, millions) → the monthly seasons; ignored if they don't add up to the year
+  let months = null;
+  if (Array.isArray(c.m) && c.m.length === 12 && c.m.every(x => Number.isFinite(+x) && +x >= 0)) {
+    const mm = c.m.map(x => Math.round(+x * 1e6)), sum = mm.reduce((a, b) => a + b, 0);
+    if (sum <= tokens * 1.02 + 7e6) months = mm;   // + 12 × 0.5M rounding
+  }
   const H = Array.isArray(c.H) ? c.H.filter(h => Array.isArray(h) && HARNESSES.includes(h[0])) : [];
   return {
     github: login, tokens, harness: H[0]?.[0] || null, harnesses: H.slice(0, 3).map(h => h[0]),
     prompts: +t[0] || 0, days, streak: +t[3] || 0, cls: Array.isArray(c.T) ? c.T[1] || null : null,
-    year: c.y, wrap: payload, updated: now.toISOString().slice(0, 10),
+    ...(months ? { months } : {}), year: c.y, wrap: payload, updated: now.toISOString().slice(0, 10),
   };
 }
 
@@ -52,17 +58,36 @@ export function removePlayer(board, login, { ban = false, banned = [] } = {}) {
   return { board: { ...board, players }, banned: b, removed: board.players.length - players.length };
 }
 
-/** apply one request → { board, verdict } */
-export function apply(board, issue, now = new Date(), banned = []) {
+export const HIST_MAX = 400;
+/** the previous entry → this update's movement (tokens gained, places climbed) and the daily history (one point per day) */
+export function withHistory(e, prev, prevRank, rank) {
+  if (!prev) return { ...e, hist: [[e.updated, e.tokens]] };
+  const hist = (Array.isArray(prev.hist) && prev.hist.length ? prev.hist : [[prev.updated, prev.tokens]]).filter(h => h[0] !== e.updated);
+  hist.push([e.updated, e.tokens]);
+  return { ...e, move: { tokens: e.tokens - prev.tokens, rank: prevRank - rank, since: prev.updated }, hist: hist.slice(-HIST_MAX) };
+}
+
+/** apply one request → { board, verdict }. ev: { action, sender } of the issue event (daily syncs edit the join issue) */
+export function apply(board, issue, now = new Date(), banned = [], ev = {}) {
   const login = issue.user?.login; if (!login || issue.user?.type === 'Bot') return { board, verdict: { ok: false, message: 'Bots can’t join.' } };
+  // an edit counts only when the author made it (GitHub lets maintainers edit others' issues)
+  if (ev.action === 'edited' && ev.sender?.login && ev.sender.login.toLowerCase() !== login.toLowerCase()) return { board, verdict: { ok: false, quiet: true, message: 'Edited by someone else: ignored.' } };
   if (banned.some(b => b.toLowerCase() === login.toLowerCase())) return { board, verdict: { ok: false, message: `@${login}, this account can’t join the leaderboard.` } };
   const { wrap, remove } = parseBody(issue.body);
   const others = board.players.filter(p => p.github.toLowerCase() !== login.toLowerCase());
   if (remove) return { board: { ...board, players: sorted(others) }, verdict: { ok: true, action: 'removed', message: `@${login}, you're off the leaderboard.` } };
-  const e = toEntry(login, wrap, now);
+  const prev = board.players.find(p => p.github.toLowerCase() === login.toLowerCase());
+  const e0 = toEntry(login, wrap, now);
+  // one board = one year: a wrap of another year never replaces this year's entries (the January sync sends last year's)
+  if (board.players.length && board.year && e0.year !== board.year) return { board, verdict: { ok: false, quiet: ev.action === 'edited', message: `@${login}, this leaderboard is for ${board.year}; that wrap is ${e0.year}.` } };
+  // a daily sync never lowers an entry: a smaller total means another machine (or a wiped log), not a real loss
+  if (ev.action === 'edited' && prev && prev.year === e0.year && e0.tokens < prev.tokens) return { board, verdict: { ok: false, quiet: true, message: 'Lower than the entry: ignored.' } };
+  const prevRank = prev && prev.year === e0.year ? rankOf(board.players.filter(p => p !== prev), prev.tokens) : null;
+  const rank0 = rankOf(others, e0.tokens);
+  const e = withHistory(e0, prev && prev.year === e0.year ? prev : null, prevRank, rank0);
   const players = sorted([...others, e]), rank = rankOf(players, e.tokens);
-  const had = others.length !== board.players.length;
-  return { board: { year: e.year, players }, verdict: { ok: true, action: had ? 'updated' : 'joined', rank, message: `@${login}, you're **#${rank}** of ${players.length} on the leaderboard 🏆 https://leonardodaviti.github.io/agent-wrapped/leaderboard.html#${login}` } };
+  const had = !!prev;
+  return { board: { year: e.year, players }, verdict: { ok: true, action: had ? 'updated' : 'joined', rank, quiet: had && ev.action === 'edited', message: `@${login}, you're **#${rank}** of ${players.length} on the leaderboard 🏆 https://leonardodaviti.github.io/agent-wrapped/leaderboard.html#${login}` } };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '--remove') {
@@ -73,7 +98,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '-
 } else if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const ev = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
   let out;
-  try { const r = apply(load(), ev.issue, new Date(), loadBanned()); if (r.verdict.ok) fs.writeFileSync(FILE, JSON.stringify(r.board, null, 1) + '\n'); out = r.verdict; }
+  try { const r = apply(load(), ev.issue, new Date(), loadBanned(), { action: ev.action, sender: ev.sender }); if (r.verdict.ok) fs.writeFileSync(FILE, JSON.stringify(r.board, null, 1) + '\n'); out = r.verdict; }
   catch (e) { out = { ok: false, message: e.message }; }
   console.log(JSON.stringify(out));
 }

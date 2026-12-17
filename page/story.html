@@ -292,6 +292,7 @@ function compact(W, maxBytes = QR.capacity(20)) {
     t: [t.prompts || 0, t.sessions || 0, t.activeDays || 0, t.streak?.days || 0, Math.round((t.tokens || 0) / 1e6), Math.round((t.cacheShare || 0) * 100), t.subagents || 0] };
   const pc = x => Math.round((x || 0) * 100);
   const extras = [
+    o => W.series?.tokenMonths?.some(x => x > 0) && (o.m = W.series.tokenMonths.map(x => Math.round(x / 1e6))),
     o => W.harnesses?.length && (o.H = W.harnesses.slice(0, 2).map(h => [h.id, pc(h.share)])),
     o => W.models?.length && (o.M = W.models.slice(0, 1).map(m => [m.label, pc(m.share)])),
     o => W.tier && (o.T = [W.tier.label]),
@@ -327,7 +328,7 @@ function expand(c) {
     totals: { prompts: t[0], sessions: t[1], activeDays: t[2], streak: { days: t[3] }, tokens: (t[4] || 0) * 1e6, cacheShare: (t[5] || 0) / 100, subagents: t[6] },
     harnesses: (c.H || []).map(([id, s]) => ({ id, label: HARNESS[id] || id, share: s / 100 })),
     models: (c.M || []).map(([label, s]) => ({ label, share: s / 100 })),
-    series: {}, spendings: c.u ? { usd: c.u[0], perDay: c.u[1], byModel: [] } : null,
+    series: c.m ? { tokenMonths: c.m.map(x => x * 1e6) } : {}, spendings: c.u ? { usd: c.u[0], perDay: c.u[1], byModel: [] } : null,
     tier: c.T ? { label: c.T[0], power: c.T[1] || '' } : null, age: c.A != null ? { years: c.A, why: [] } : null,
     twin: c.X ? { name: c.X[0], match: c.X[1], why: c.X[2] || '' } : null, awards, roast: c.r || null, compare: c.c ? { text: c.c } : null,
     quiz: c.q ? { choices: c.q.slice(0, -1), answer: c.q[c.q.at(-1)], share: (c.M?.[0]?.[0] === c.q[c.q.at(-1)] ? c.M[0][1] : 0) / 100 } : null,
