@@ -2,6 +2,43 @@
  "year": 2026,
  "players": [
   {
+   "github": "l0rtk",
+   "tokens": 622800000000,
+   "harness": "claude-code",
+   "harnesses": [
+    "claude-code",
+    "codex",
+    "opencode"
+   ],
+   "prompts": 32296,
+   "days": 289,
+   "streak": 61,
+   "cls": "Tokenmaxxer",
+   "months": [
+    10000000,
+    348000000,
+    1827000000,
+    2184000000,
+    2284000000,
+    1576000000,
+    1738000000,
+    1594000000,
+    39500000000,
+    215052000000,
+    178904000000,
+    177784000000
+   ],
+   "year": 2026,
+   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoibDBydGsiLCJzIjoiY2xhdWRlLWNvZGUiLCJ0IjpbMzIyOTYsMjQ0ODgsMjg5LDYxLDYyMjgwMCw5NywxNzA5XSwibSI6WzEwLDM0OCwxODI3LDIxODQsMjI4NCwxNTc2LDE3MzgsMTU5NCwzOTUwMCwyMTUwNTIsMTc4OTA0LDE3Nzc4NF0sIkgiOltbImNsYXVkZS1jb2RlIiw5Nl0sWyJjb2RleCIsNF0sWyJvcGVuY29kZSIsMF1dLCJNIjpbWyJPcHVzIDUuNSIsNTFdLFsiRmFibGUgNS4yIiwzOF0sWyJHUFQtNiBBc3RyYSIsN11dLCJUIjpbIlRvcCAxJSIsIlRva2VubWF4eGVyIl0sIkEiOjMwLCJYIjpbIlRoZSBUaW5rZXJlciIsNjBdLCJxIjpbIk9wdXMgNS41IiwiRmFibGUgNS4yIiwiR1BULTYgQXN0cmEiLDBdLCJiIjpbIjIwMjYtMTItMDgiLDQzMiwxNV0sImMiOiJUaGF04oCZcyBBbGljZSBpbiBXb25kZXJsYW5kLCA4LDYwMCB0aW1lcy4iLCJ1IjpbMjg1NDczLDgxMV19",
+   "updated": "2026-12-17",
+   "hist": [
+    [
+     "2026-12-17",
+     622800000000
+    ]
+   ]
+  },
+  {
    "github": "kadaprius",
    "tokens": 82656000000,
    "harness": "codex",
