@@ -39,48 +39,6 @@
    ]
   },
   {
-   "github": "tornikegomareli",
-   "tokens": 91966000000,
-   "harness": "claude-code",
-   "harnesses": [
-    "claude-code",
-    "codex",
-    "pi"
-   ],
-   "prompts": 15454,
-   "days": 316,
-   "streak": 201,
-   "cls": null,
-   "months": [
-    0,
-    60000000,
-    460000000,
-    220000000,
-    853000000,
-    1214000000,
-    6273000000,
-    7502000000,
-    11558000000,
-    19320000000,
-    26000000000,
-    18508000000
-   ],
-   "year": 2026,
-   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoidG9ybmlrZWdvbWFyZWxpIiwicyI6ImNsYXVkZS1jb2RlIiwidCI6WzE1NDU0LDM1MTUsMzE2LDIwMSw5MTk2Niw5NywxMjMwXSwibSI6WzAsNjAsNDYwLDIyMCw4NTMsMTIxNCw2MjczLDc1MDIsMTE1NTgsMTkzMjAsMjYwMDAsMTg1MDhdLCJIIjpbWyJjbGF1ZGUtY29kZSIsODVdLFsiY29kZXgiLDEwXSxbInBpIiwzXV0sIk0iOltbIk9wdXMgNS41Iiw1Nl0sWyJGYWJsZSA1LjIiLDE0XSxbIk9wdXMgNSIsOV1dLCJUIjpbIlRvcCAxJSJdLCJBIjo0NSwiWCI6WyJUaGUgTWFyYXRob25lciIsOTldLCJxIjpbIk9wdXMgNSIsIkZhYmxlIDUuMiIsIk9wdXMgNS41IiwyXSwiYiI6WyIyMDI2LTA5LTIxIiwyNjgsMV0sInIiOiI3MDcgcGxlYXNlcywgNTI5IEVzY3MuIERpYWdub3NpczogY2hyb25pYyBwYXNzaXZlLWFnZ3Jlc3NpdmUgbWlkZGxlIG1hbmFnZW1lbnQuIn0",
-   "updated": "2026-12-17",
-   "move": {
-    "tokens": 2000000,
-    "rank": 0,
-    "since": "2026-12-17"
-   },
-   "hist": [
-    [
-     "2026-12-17",
-     91966000000
-    ]
-   ]
-  },
-  {
    "github": "LeonardoDaviti",
    "tokens": 84615000000,
    "harness": "claude-code",
