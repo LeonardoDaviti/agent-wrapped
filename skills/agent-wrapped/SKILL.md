@@ -12,12 +12,12 @@ Build the user's year with AI coding agents, wrapped. All numbers come from the 
 Run, in a terminal (read-only over the user's agent logs; writes only to the temp folder):
 
 ```bash
-npx -y wrapped-agents@1.7.0 --json --no-open
+npx -y wrapped-agents@1.7.1 --json --no-open
 ```
 
 It prints the path of `wrapped-<year>.json`. Before running, tell the user in one sentence: it reads their local agent logs (~/.claude, ~/.codex, Cursor, ~/.gemini, ~/.qwen, OpenCode, ~/.pi, Antigravity, ~/.vibe) read-only and nothing about their usage leaves the machine.
 
-No Node? Use the first that exists: `bunx wrapped-agents@1.7.0 --json --no-open` · `deno run -A npm:wrapped-agents@1.7.0 --json --no-open` · or `git clone --depth 1 --branch v1.7.0 https://github.com/LeonardoDaviti/agent-wrapped "$TMPDIR/agent-wrapped" && node "$TMPDIR/agent-wrapped/src/cli.mjs" --json --no-open`. If none works, say so and point to https://leonardodaviti.github.io/agent-wrapped.
+No Node? Use the first that exists: `bunx wrapped-agents@1.7.1 --json --no-open` · `deno run -A npm:wrapped-agents@1.7.1 --json --no-open` · or `git clone --depth 1 --branch v1.7.1 https://github.com/LeonardoDaviti/agent-wrapped "$TMPDIR/agent-wrapped" && node "$TMPDIR/agent-wrapped/src/cli.mjs" --json --no-open`. If none works, say so and point to https://leonardodaviti.github.io/agent-wrapped.
 
 If a sandbox blocks reading a folder, ask the user once for read access; otherwise continue and mention which harness was skipped.
 
@@ -37,7 +37,7 @@ From the printed `wrapped-<year>.json` only, write the six items below; every nu
 ## 3 · Render and open
 
 ```bash
-npx -y wrapped-agents@1.7.0 --from "<path to wrapped-<year>.json>" --roast "<your line>" --quip "<your tokens line>" --day "<your busiest-day guess>" --habit <habit id> --skill-lines "<line 1> | <line 2> | <line 3> | <line 4> | <line 5>" --play "<title> | <build> | <explore> | <run> | <research> | <delegate> | <life>" --roast-by "<your harness, e.g. Claude Code>"
+npx -y wrapped-agents@1.7.1 --from "<path to wrapped-<year>.json>" --roast "<your line>" --quip "<your tokens line>" --day "<your busiest-day guess>" --habit <habit id> --skill-lines "<line 1> | <line 2> | <line 3> | <line 4> | <line 5>" --play "<title> | <build> | <explore> | <run> | <research> | <delegate> | <life>" --roast-by "<your harness, e.g. Claude Code>"
 ```
 
 If `handle.github` in the file is null, ask the user for their GitHub username first and add `--handle <name>`. If they ask for a different look, add `--skin <wrapped|anthropic|claude-code|codex|opencode|pi|hermes|mistral-vibe|yours>` (default: the harness you are running in, with its own theme).
@@ -56,4 +56,11 @@ npx -y wrapped-agents --from "<path to wrapped-<year>.json>" --join
 
 It files the entry as a GitHub issue with `gh` when `gh` is signed in; otherwise it opens a pre-filled page where the user presses **Create**. A bot adds them within a minute: https://leonardodaviti.github.io/agent-wrapped/leaderboard.html. What goes public: their GitHub username, totals, top harnesses and models, and your lines. Never prompts or project names. To leave: run `--join` again and tick "Remove me" on the page.
 
-To keep the entry fresh every day, use `--daily` instead of `--join` when the user asked for it ("…and keep it updated daily" — the leaderboard's copy button puts this in the prompt — "keep me updated", "live", "every day"): it installs a once-a-day job on this machine (systemd timer, cron, launchd or Task Scheduler) that re-reads the logs and updates the entry with the same board numbers and your lines. It needs `gh` signed in. Tell the user what was installed; `npx wrapped-agents --no-daily` removes it. One machine only: the board keeps the highest total.
+**Keeping it updated daily** (only when the user asked, e.g. "…and keep it updated daily", which the leaderboard's copy button puts in the prompt; or "keep me updated", "live"). The program only does the update: `npx -y wrapped-agents@1.7.1 --sync` re-reads the logs and edits the user's own join issue with the new board numbers and your lines (it joins if they never did; if they are already on the board, run `--sync` instead of `--join` so no second issue is opened). **You set up the schedule**, with whatever fits this machine and harness:
+- a systemd user timer, cron, launchd or Task Scheduler entry, or the harness's own scheduler if it has one;
+- once a day, at a time of your choosing (not on the hour, so players don't all sync at once), catching up after the machine was off when the scheduler can;
+- pin the version you just ran (`wrapped-agents@1.7.1`, not `@latest`) so nothing new runs unattended;
+- make sure it can reach `node`/`npx` and `gh` non-interactively (PATH; on Linux cron, the session bus if `gh` keeps its token in the keyring), then run the command once to check it works;
+- one machine only: the board keeps the user's highest total, so a smaller machine's sync is ignored.
+
+Tell the user exactly what you installed, when it runs, where its output goes, and how to remove it.

@@ -28,8 +28,8 @@ usage: npx wrapped-agents [options]
   --quip "<line>"     your agent's funny line for the tokens slide (numbers from compare.options)
   --day "<line>"       your agent's guess at what happened on your busiest day
   --join               put this wrap on the public leaderboard (gh if signed in, else opens the pre-filled page)
-  --daily              --join, then keep your entry fresh: a daily job on this machine re-reads your logs and
-                       updates your entry (board numbers only; needs gh). --no-daily removes the job
+  --sync               update your leaderboard entry from fresh logs (edits your own join issue; joins if you
+                       never did; needs gh). For a daily scheduled job, which your agent sets up when you ask
   --play "title | build | explore | run | research | delegate | life"  your agent's names for the playstyle radar
   --skill-lines "a | b | …"  one short line per top skill, in order (written by your agent; else "N runs")
   --offline            don't download the public leaderboard (the private "where you'd land" card shows only you)
@@ -60,8 +60,6 @@ function args(argv) {
     else if (k === '--skill-lines') a.skillLines = v();
     else if (k === '--play') a.play = v();
     else if (k === '--join') a.join = true;
-    else if (k === '--daily') { a.join = true; a.daily = true; }
-    else if (k === '--no-daily') a.noDaily = true;
     else if (k === '--sync') { a.sync = true; a.open = false; a.offline = true; if (!argv.includes('--year')) a.year = boardYear(); }   // the year the board is on (UTC, like the bot)
     else if (k === '--quip') a.quip = v();
     else if (k === '--day') a.day = v();
@@ -97,12 +95,6 @@ function cleanRoast(s, max = 14) {
 async function main() {
   const a = args(process.argv.slice(2));
   if (a.help) return console.log(HELP);
-  if (a.noDaily) {
-    const { uninstall } = await import('./daily.mjs');
-    const gone = await uninstall();
-    console.log(gone.length ? `Removed the daily leaderboard sync (${gone.join(', ')}). Your entry stays as it is; to leave the board, use "Remove me" on your join issue.` : 'No daily sync was installed.');
-    return;
-  }
   const env = { home: os.homedir(), platform: process.platform, now: new Date(), year: a.year };
   let wrapped;
   // ask GitHub who you are right away, in parallel with reading (asking afterwards, under load, could time out → no name)
@@ -171,7 +163,7 @@ async function main() {
   if (a.sync) {   // the daily job: same numbers as a fresh wrap, your agent's last lines, edit your join issue
     const d = await import('./daily.mjs');
     d.applyLines(wrapped);
-    try { const r = await d.sync(wrapped); const line = r.via === 'left' ? `you left the board (#${r.number}); not syncing. Remove the job: npx wrapped-agents --no-daily` : `${r.via} ${r.number ? '#' + r.number : r.url || ''} · ${Math.round(wrapped.totals.tokens / 1e6)}M tokens`; d.logSync(line); console.log('sync: ' + line); }
+    try { const r = await d.sync(wrapped); const line = r.via === 'left' ? `you left the board (#${r.number}); not syncing (remove the scheduled job)` : `${r.via} ${r.number ? '#' + r.number : r.url || ''} · ${Math.round(wrapped.totals.tokens / 1e6)}M tokens`; d.logSync(line); console.log('sync: ' + line); }
     catch (e) { d.logSync('failed: ' + e.message); console.error('sync failed: ' + e.message); process.exitCode = 1; }
     return;
   }
@@ -182,16 +174,9 @@ async function main() {
     const { join } = await import('./join.mjs');
     const d = await import('./daily.mjs');
     try { d.saveLines(wrapped); } catch {}   // the daily sync reuses your agent's lines
-    // --daily and already on the board: update your own join issue instead of opening another one
-    let r = null;
-    if (a.daily) try { const s = await d.sync(wrapped); if (s.via === 'edited' || s.via === 'unchanged') { console.log(`Updated your entry (issue #${s.number}): https://leonardodaviti.github.io/agent-wrapped/leaderboard.html`); r = { via: 'gh', updated: true }; } else if (s.via === 'gh') r = s; } catch {}
-    if (!r) r = await join(wrapped, { open: a.open ? openFile : null });
-    if (r.url && r.via === 'gh') console.log(`Joined: ${r.url}\nThe leaderboard bot adds you within a minute: https://leonardodaviti.github.io/agent-wrapped/leaderboard.html`);
-    else if (!r.updated) console.log(`Opened the pre-filled join page${a.open ? '' : ' (open it yourself)'}: press "Create" and the bot adds you within a minute.\n${r.url}`);
-    if (a.daily) {
-      if (r.via !== 'gh') console.log('Daily sync needs gh signed in (gh auth login); run --daily again after that.');
-      else try { console.log(`Daily sync on: ${await d.install()}. Undo with: npx wrapped-agents --no-daily\nRun it on one machine: the board keeps your highest total, so a smaller machine's sync is ignored.`); } catch (e) { console.error('Could not set up the daily sync: ' + e.message); }
-    }
+    const r = await join(wrapped, { open: a.open ? openFile : null });
+    if (r.via === 'gh') console.log(`Joined: ${r.url}\nThe leaderboard bot adds you within a minute: https://leonardodaviti.github.io/agent-wrapped/leaderboard.html`);
+    else console.log(`Opened the pre-filled join page${a.open ? '' : ' (open it yourself)'}: press "Create" and the bot adds you within a minute.\n${r.url}`);
     return;
   }
   const page = render(wrapped, { outDir: a.out });
@@ -251,7 +236,7 @@ Then run (it opens the browser):
   npx -y wrapped-agents --from "${json}" --roast "<1>" --quip "<2>" --day "<3>" --habit <4> --skill-lines "<5a> | <5b> | <5c> | <5d> | <5e>" --play "<6 title> | <build> | <explore> | <run> | <research> | <delegate> | <life>" --roast-by "${who}"
 Then tell the user, in one line, to tap through; the last slide saves images and has a QR for their phone.
 LEADERBOARD: if the user asked for it (e.g. "…and add me on the leaderboard"), run  npx -y wrapped-agents --from "${json}" --join  right after, without asking again
-(--daily instead of --join when they asked to keep it updated, e.g. "…and keep it updated daily": it also installs the once-a-day sync; tell them what it installed);
+(if they asked to keep it updated, e.g. "…and keep it updated daily", also set up the daily job as the skill describes: you schedule  npx -y wrapped-agents@<version> --sync  yourself);
 otherwise offer it in one line. --join files the entry with gh, or opens a pre-filled page they confirm with one click.`;
 
 main().catch(e => { log('agent-wrapped failed:', e.stack || e.message); process.exit(1); });

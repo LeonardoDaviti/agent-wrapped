@@ -7,7 +7,7 @@ import path from 'node:path';
 import { apply } from '../scripts/leaderboard.mjs';
 import { leaderboardHTML, season } from '../src/leaderboard-page.mjs';
 import { boardFacts, boardWrappedHTML } from '../src/board-wrapped.mjs';
-import { jobFiles, saveLines, applyLines } from '../src/daily.mjs';
+import { saveLines, applyLines } from '../src/daily.mjs';
 
 const pay = (tokM, extra = {}) => Buffer.from(JSON.stringify({ v: 1, y: 2026, t: [10, 2, 200, 3, tokM, 90, 0], H: [['codex', 100]], ...extra })).toString('base64url');
 const body = w => `### Your wrap\n\n${w}\n\n### Leave\n\n- [ ] Remove me from the leaderboard`;
@@ -74,13 +74,11 @@ test('Leaderboard Wrapped: totals, champion, closest race, seasons, climber', ()
   assert.match(boardWrappedHTML({ year: 2026, players: [] }), /0 players/);
 });
 
-test('daily job files: systemd timer, cron line, launchd plist, schtasks args', () => {
-  const f = jobFiles({ cmd: ['/usr/bin/npx', '-y', 'wrapped-agents@1.6.0', '--sync'], at: [7, 5], envPath: '/usr/bin:/bin', log: '/home/u/.config/agent-wrapped/sync.log' });
-  assert.match(f.timer, /OnCalendar=\*-\*-\* 07:05:00/); assert.match(f.timer, /Persistent=true/);
-  assert.match(f.service, /ExecStart=\/usr\/bin\/npx -y wrapped-agents@1\.6\.0 --sync/);
-  assert.equal(f.cron, '5 7 * * * PATH=/usr/bin:/bin /usr/bin/npx -y wrapped-agents@1.6.0 --sync >> /home/u/.config/agent-wrapped/sync.log 2>&1 # agent-wrapped-sync');
-  assert.match(f.plist, /<key>Hour<\/key><integer>7<\/integer><key>Minute<\/key><integer>5<\/integer>/);
-  assert.deepEqual(f.schtasks.slice(0, 8), ['/Create', '/F', '/SC', 'DAILY', '/TN', 'AgentWrappedSync', '/ST', '07:05']);
+test('the CLI never schedules anything: no --daily, no scheduler code (the agent sets up the daily --sync)', async () => {
+  const cli = fs.readFileSync(new URL('../src/cli.mjs', import.meta.url), 'utf8'), daily = fs.readFileSync(new URL('../src/daily.mjs', import.meta.url), 'utf8');
+  assert.doesNotMatch(cli, /'--daily'|'--no-daily'/);
+  assert.doesNotMatch(daily, /systemctl|crontab|launchctl|schtasks/);
+  assert.match(cli, /'--sync'/);
 });
 
 test('the sync reuses the agent lines saved at --join (same year only)', () => {
