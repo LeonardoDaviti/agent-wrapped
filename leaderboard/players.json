@@ -40,7 +40,7 @@
   },
   {
    "github": "tornikegomareli",
-   "tokens": 91964000000,
+   "tokens": 91966000000,
    "harness": "claude-code",
    "harnesses": [
     "claude-code",
@@ -63,15 +63,20 @@
     11558000000,
     19320000000,
     26000000000,
-    18506000000
+    18508000000
    ],
    "year": 2026,
-   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoidG9ybmlrZWdvbWFyZWxpIiwicyI6ImNsYXVkZS1jb2RlIiwidCI6WzE1NDU0LDM1MTUsMzE2LDIwMSw5MTk2NCw5NywxMjMwXSwibSI6WzAsNjAsNDYwLDIyMCw4NTMsMTIxNCw2MjczLDc1MDIsMTE1NTgsMTkzMjAsMjYwMDAsMTg1MDZdLCJIIjpbWyJjbGF1ZGUtY29kZSIsODVdLFsiY29kZXgiLDEwXSxbInBpIiwzXV0sIk0iOltbIk9wdXMgNS41Iiw1Nl0sWyJGYWJsZSA1LjIiLDE0XSxbIk9wdXMgNSIsOV1dLCJUIjpbIlRvcCAxJSJdLCJBIjo0NSwiWCI6WyJUaGUgTWFyYXRob25lciIsOTldLCJxIjpbIk9wdXMgNSIsIkZhYmxlIDUuMiIsIk9wdXMgNS41IiwyXSwiYiI6WyIyMDI2LTA5LTIxIiwyNjgsMV0sInIiOiI3MDcgcGxlYXNlcywgNTI5IEVzY3MuIERpYWdub3NpczogY2hyb25pYyBwYXNzaXZlLWFnZ3Jlc3NpdmUgbWlkZGxlIG1hbmFnZW1lbnQuIn0",
+   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoidG9ybmlrZWdvbWFyZWxpIiwicyI6ImNsYXVkZS1jb2RlIiwidCI6WzE1NDU0LDM1MTUsMzE2LDIwMSw5MTk2Niw5NywxMjMwXSwibSI6WzAsNjAsNDYwLDIyMCw4NTMsMTIxNCw2MjczLDc1MDIsMTE1NTgsMTkzMjAsMjYwMDAsMTg1MDhdLCJIIjpbWyJjbGF1ZGUtY29kZSIsODVdLFsiY29kZXgiLDEwXSxbInBpIiwzXV0sIk0iOltbIk9wdXMgNS41Iiw1Nl0sWyJGYWJsZSA1LjIiLDE0XSxbIk9wdXMgNSIsOV1dLCJUIjpbIlRvcCAxJSJdLCJBIjo0NSwiWCI6WyJUaGUgTWFyYXRob25lciIsOTldLCJxIjpbIk9wdXMgNSIsIkZhYmxlIDUuMiIsIk9wdXMgNS41IiwyXSwiYiI6WyIyMDI2LTA5LTIxIiwyNjgsMV0sInIiOiI3MDcgcGxlYXNlcywgNTI5IEVzY3MuIERpYWdub3NpczogY2hyb25pYyBwYXNzaXZlLWFnZ3Jlc3NpdmUgbWlkZGxlIG1hbmFnZW1lbnQuIn0",
    "updated": "2026-12-17",
+   "move": {
+    "tokens": 2000000,
+    "rank": 0,
+    "since": "2026-12-17"
+   },
    "hist": [
     [
      "2026-12-17",
-     91964000000
+     91966000000
     ]
    ]
   },
