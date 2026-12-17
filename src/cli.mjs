@@ -184,10 +184,10 @@ async function main() {
     try { d.saveLines(wrapped); } catch {}   // the daily sync reuses your agent's lines
     // --daily and already on the board: update your own join issue instead of opening another one
     let r = null;
-    if (a.daily) try { const s = await d.sync(wrapped); if (s.via === 'edited' || s.via === 'unchanged') { console.log(`Updated your entry (issue #${s.number}): https://leonardodaviti.github.io/agent-wrapped/leaderboard.html`); r = { via: 'gh' }; } else if (s.via === 'gh') r = s; } catch {}
+    if (a.daily) try { const s = await d.sync(wrapped); if (s.via === 'edited' || s.via === 'unchanged') { console.log(`Updated your entry (issue #${s.number}): https://leonardodaviti.github.io/agent-wrapped/leaderboard.html`); r = { via: 'gh', updated: true }; } else if (s.via === 'gh') r = s; } catch {}
     if (!r) r = await join(wrapped, { open: a.open ? openFile : null });
     if (r.url && r.via === 'gh') console.log(`Joined: ${r.url}\nThe leaderboard bot adds you within a minute: https://leonardodaviti.github.io/agent-wrapped/leaderboard.html`);
-    else console.log(`Opened the pre-filled join page${a.open ? '' : ' (open it yourself)'}: press "Create" and the bot adds you within a minute.\n${r.url}`);
+    else if (!r.updated) console.log(`Opened the pre-filled join page${a.open ? '' : ' (open it yourself)'}: press "Create" and the bot adds you within a minute.\n${r.url}`);
     if (a.daily) {
       if (r.via !== 'gh') console.log('Daily sync needs gh signed in (gh auth login); run --daily again after that.');
       else try { console.log(`Daily sync on: ${await d.install()}. Undo with: npx wrapped-agents --no-daily\nRun it on one machine: the board keeps your highest total, so a smaller machine's sync is ignored.`); } catch (e) { console.error('Could not set up the daily sync: ' + e.message); }
