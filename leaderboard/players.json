@@ -239,7 +239,22 @@
    "cls": "Prompt Enjoyer",
    "year": 2026,
    "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiIiwicyI6Im9wZW5jb2RlIiwidCI6WzY3Miw1OSwxNiwxMSwzOTcyLDk5LDMxXSwiSCI6W1sib3BlbmNvZGUiLDEwMF1dLCJNIjpbWyJEZWVwU2VlayBWNC4xIEZsYXNoIiw5MV0sWyJHTE01LjMiLDhdLFsiR0xNNS4zIEZsYXNoIiwxXV0sIlQiOlsiVG9wIDUwJSIsIlByb21wdCBFbmpveWVyIl0sIkEiOjI1LCJYIjpbIlRoZSBOaWdodCBBcmNoaXRlY3QiLDY3XSwicSI6WyJHTE01LjMgRmxhc2giLCJHTE01LjMiLCJEZWVwU2VlayBWNC4xIEZsYXNoIiwyXSwiYiI6WyIyMDI2LTExLTI2Iiw5MSw0LCJOb3YgMjY6IDkxIHByb21wdHMgYmVmb3JlIGRhd24sIGJlY2F1c2UgdGhlIGJ1ZyB3YXMgYWxzbyBhd2FrZSBhdCA0IGEubS4iXSwiciI6IjEyNSBFc2MgcHJlc3NlczogeW91IGRvbid0IGRlYnVnIGNvZGUsIHlvdSBuZWdvdGlhdGUgd2l0aCBpdCBhbmQgaGFuZyB1cC4ifQ",
-   "updated": "2026-12-10"
+   "updated": "2026-12-20",
+   "move": {
+    "tokens": 0,
+    "rank": 0,
+    "since": "2026-12-10"
+   },
+   "hist": [
+    [
+     "2026-12-10",
+     3972000000
+    ],
+    [
+     "2026-12-20",
+     3972000000
+    ]
+   ]
   },
   {
    "github": "raula09",
