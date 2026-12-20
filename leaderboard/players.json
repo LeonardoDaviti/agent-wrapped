@@ -40,15 +40,15 @@
   },
   {
    "github": "LeonardoDaviti",
-   "tokens": 88070000000,
+   "tokens": 88651000000,
    "harness": "claude-code",
    "harnesses": [
     "claude-code",
     "pi",
     "mistral-vibe"
    ],
-   "prompts": 9818,
-   "days": 232,
+   "prompts": 9893,
+   "days": 233,
    "streak": 35,
    "cls": "Tokenmaxxer",
    "months": [
@@ -63,15 +63,15 @@
     13064000000,
     14526000000,
     27501000000,
-    24379000000
+    24960000000
    ],
    "year": 2026,
-   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiTGVvbmFyZG9EYXZpdGkiLCJzIjoiY2xhdWRlLWNvZGUiLCJ0IjpbOTgxOCw2NDIsMjMyLDM1LDg4MDcwLDk3LDExODYxXSwibSI6WzAsMCwwLDE3OSw0NjYsMTMzMywxNDQ4LDUxNzMsMTMwNjQsMTQ1MjYsMjc1MDEsMjQzNzldLCJIIjpbWyJjbGF1ZGUtY29kZSIsNzNdLFsicGkiLDIyXSxbIm1pc3RyYWwtdmliZSIsM11dLCJNIjpbWyJPcHVzIDUuNSIsNjldLFsiT3B1cyA1IiwxM10sWyJIYWlrdSA1LjUiLDZdXSwiVCI6WyJUb3AgMSUiLCJUb2tlbm1heHhlciJdLCJBIjozNywiWCI6WyJUaGUgTWFyYXRob25lciIsOTFdLCJxIjpbIk9wdXMgNSIsIk9wdXMgNS41IiwiSGFpa3UgNS41IiwxXSwiYiI6WyIyMDI2LTEwLTI5IiwxNzksMThdLCJyIjoiODIgYmlsbGlvbiB0b2tlbnMsIDIzMSw3ODEgQmFzaCBjYWxscywgYW5kIHN0aWxsIHNlY29uZCBwbGFjZS4ifQ",
-   "updated": "2026-12-18",
+   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiTGVvbmFyZG9EYXZpdGkiLCJzIjoiY2xhdWRlLWNvZGUiLCJ0IjpbOTg5Myw2NDIsMjMzLDM1LDg4NjUxLDk3LDEyMTA2XSwibSI6WzAsMCwwLDE3OSw0NjYsMTMzMywxNDQ4LDUxNzMsMTMwNjQsMTQ1MjYsMjc1MDEsMjQ5NjBdLCJIIjpbWyJjbGF1ZGUtY29kZSIsNzNdLFsicGkiLDIyXSxbIm1pc3RyYWwtdmliZSIsM11dLCJNIjpbWyJPcHVzIDUuNSIsNjldLFsiT3B1cyA1IiwxM10sWyJIYWlrdSA1LjUiLDZdXSwiVCI6WyJUb3AgMSUiLCJUb2tlbm1heHhlciJdLCJBIjozNywiWCI6WyJUaGUgTWFyYXRob25lciIsOTFdLCJxIjpbIkhhaWt1IDUuNSIsIk9wdXMgNS41IiwiT3B1cyA1IiwxXSwiYiI6WyIyMDI2LTEwLTI5IiwxNzksMThdLCJyIjoiODIgYmlsbGlvbiB0b2tlbnMsIDIzMSw3ODEgQmFzaCBjYWxscywgYW5kIHN0aWxsIHNlY29uZCBwbGFjZS4ifQ",
+   "updated": "2026-12-20",
    "move": {
-    "tokens": 3455000000,
+    "tokens": 581000000,
     "rank": 0,
-    "since": "2026-12-17"
+    "since": "2026-12-18"
    },
    "hist": [
     [
@@ -85,6 +85,10 @@
     [
      "2026-12-18",
      88070000000
+    ],
+    [
+     "2026-12-20",
+     88651000000
     ]
    ]
   },
