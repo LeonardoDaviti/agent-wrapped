@@ -40,16 +40,16 @@
   },
   {
    "github": "LeonardoDaviti",
-   "tokens": 93620000000,
+   "tokens": 94524000000,
    "harness": "claude-code",
    "harnesses": [
     "claude-code",
     "pi",
     "mistral-vibe"
    ],
-   "prompts": 10368,
-   "days": 238,
-   "streak": 39,
+   "prompts": 10475,
+   "days": 239,
+   "streak": 40,
    "cls": "Tokenmaxxer",
    "months": [
     0,
@@ -63,15 +63,15 @@
     13064000000,
     14526000000,
     27501000000,
-    29928000000
+    30833000000
    ],
    "year": 2026,
-   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiTGVvbmFyZG9EYXZpdGkiLCJzIjoiY2xhdWRlLWNvZGUiLCJ0IjpbMTAzNjgsNjU3LDIzOCwzOSw5MzYyMCw5NywxMjM3NV0sIm0iOlswLDAsMCwxNzksNDY2LDEzMzMsMTQ0OCw1MTczLDEzMDY0LDE0NTI2LDI3NTAxLDI5OTI4XSwiSCI6W1siY2xhdWRlLWNvZGUiLDc0XSxbInBpIiwyMV0sWyJtaXN0cmFsLXZpYmUiLDNdXSwiTSI6W1siT3B1cyA1LjUiLDY2XSxbIk9wdXMgNSIsMTJdLFsiSGFpa3UgNS41Iiw2XV0sIlQiOlsiVG9wIDElIiwiVG9rZW5tYXh4ZXIiXSwiQSI6MzgsIlgiOlsiVGhlIE1hcmF0aG9uZXIiLDkxXSwicSI6WyJPcHVzIDUiLCJIYWlrdSA1LjUiLCJPcHVzIDUuNSIsMl0sImIiOlsiMjAyNi0xMi0yMiIsMjI1LDE4XSwiciI6IjgyIGJpbGxpb24gdG9rZW5zLCAyMzEsNzgxIEJhc2ggY2FsbHMsIGFuZCBzdGlsbCBzZWNvbmQgcGxhY2UuIn0",
-   "updated": "2026-12-24",
+   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiTGVvbmFyZG9EYXZpdGkiLCJzIjoiY2xhdWRlLWNvZGUiLCJ0IjpbMTA0NzUsNjU5LDIzOSw0MCw5NDUyNCw5NywxMjQ1Ml0sIm0iOlswLDAsMCwxNzksNDY2LDEzMzMsMTQ0OCw1MTczLDEzMDY0LDE0NTI2LDI3NTAxLDMwODMzXSwiSCI6W1siY2xhdWRlLWNvZGUiLDc0XSxbInBpIiwyMV0sWyJtaXN0cmFsLXZpYmUiLDNdXSwiTSI6W1siT3B1cyA1LjUiLDY2XSxbIk9wdXMgNSIsMTJdLFsiSGFpa3UgNS41Iiw2XV0sIlQiOlsiVG9wIDElIiwiVG9rZW5tYXh4ZXIiXSwiQSI6MzgsIlgiOlsiVGhlIE1hcmF0aG9uZXIiLDkxXSwicSI6WyJIYWlrdSA1LjUiLCJPcHVzIDUuNSIsIk9wdXMgNSIsMV0sImIiOlsiMjAyNi0xMi0yMiIsMjI1LDE4XSwiciI6IjgyIGJpbGxpb24gdG9rZW5zLCAyMzEsNzgxIEJhc2ggY2FsbHMsIGFuZCBzdGlsbCBzZWNvbmQgcGxhY2UuIn0",
+   "updated": "2026-12-25",
    "move": {
-    "tokens": 1089000000,
+    "tokens": 904000000,
     "rank": 0,
-    "since": "2026-12-23"
+    "since": "2026-12-24"
    },
    "hist": [
     [
@@ -105,6 +105,10 @@
     [
      "2026-12-24",
      93620000000
+    ],
+    [
+     "2026-12-25",
+     94524000000
     ]
    ]
   },
