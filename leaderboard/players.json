@@ -40,15 +40,15 @@
   },
   {
    "github": "LeonardoDaviti",
-   "tokens": 94556000000,
+   "tokens": 94558000000,
    "harness": "claude-code",
    "harnesses": [
     "claude-code",
     "pi",
     "mistral-vibe"
    ],
-   "prompts": 10488,
-   "days": 241,
+   "prompts": 10491,
+   "days": 242,
    "streak": 42,
    "cls": "Tokenmaxxer",
    "months": [
@@ -63,15 +63,15 @@
     13064000000,
     14526000000,
     27501000000,
-    30864000000
+    30866000000
    ],
    "year": 2026,
-   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiTGVvbmFyZG9EYXZpdGkiLCJzIjoiY2xhdWRlLWNvZGUiLCJ0IjpbMTA0ODgsNjYwLDI0MSw0Miw5NDU1Niw5NywxMjQ1M10sIm0iOlswLDAsMCwxNzksNDY2LDEzMzMsMTQ0OCw1MTczLDEzMDY0LDE0NTI2LDI3NTAxLDMwODY0XSwiSCI6W1siY2xhdWRlLWNvZGUiLDc0XSxbInBpIiwyMV0sWyJtaXN0cmFsLXZpYmUiLDNdXSwiTSI6W1siT3B1cyA1LjUiLDY2XSxbIk9wdXMgNSIsMTJdLFsiSGFpa3UgNS41Iiw2XV0sIlQiOlsiVG9wIDElIiwiVG9rZW5tYXh4ZXIiXSwiQSI6MzgsIlgiOlsiVGhlIE1hcmF0aG9uZXIiLDkxXSwicSI6WyJPcHVzIDUiLCJIYWlrdSA1LjUiLCJPcHVzIDUuNSIsMl0sImIiOlsiMjAyNi0xMi0yMiIsMjI1LDE4XSwiciI6IjgyIGJpbGxpb24gdG9rZW5zLCAyMzEsNzgxIEJhc2ggY2FsbHMsIGFuZCBzdGlsbCBzZWNvbmQgcGxhY2UuIn0",
-   "updated": "2026-12-29",
+   "wrap": "eyJ2IjoxLCJ5IjoyMDI2LCJoIjoiTGVvbmFyZG9EYXZpdGkiLCJzIjoiY2xhdWRlLWNvZGUiLCJ0IjpbMTA0OTEsNjYwLDI0Miw0Miw5NDU1OCw5NywxMjQ1M10sIm0iOlswLDAsMCwxNzksNDY2LDEzMzMsMTQ0OCw1MTczLDEzMDY0LDE0NTI2LDI3NTAxLDMwODY2XSwiSCI6W1siY2xhdWRlLWNvZGUiLDc0XSxbInBpIiwyMV0sWyJtaXN0cmFsLXZpYmUiLDNdXSwiTSI6W1siT3B1cyA1LjUiLDY2XSxbIk9wdXMgNSIsMTJdLFsiSGFpa3UgNS41Iiw2XV0sIlQiOlsiVG9wIDElIiwiVG9rZW5tYXh4ZXIiXSwiQSI6MzgsIlgiOlsiVGhlIE1hcmF0aG9uZXIiLDkxXSwicSI6WyJIYWlrdSA1LjUiLCJPcHVzIDUuNSIsIk9wdXMgNSIsMV0sImIiOlsiMjAyNi0xMi0yMiIsMjI1LDE4XSwiciI6IjgyIGJpbGxpb24gdG9rZW5zLCAyMzEsNzgxIEJhc2ggY2FsbHMsIGFuZCBzdGlsbCBzZWNvbmQgcGxhY2UuIn0",
+   "updated": "2026-12-30",
    "move": {
-    "tokens": 0,
+    "tokens": 2000000,
     "rank": 0,
-    "since": "2026-12-28"
+    "since": "2026-12-29"
    },
    "hist": [
     [
@@ -121,6 +121,10 @@
     [
      "2026-12-29",
      94556000000
+    ],
+    [
+     "2026-12-30",
+     94558000000
     ]
    ]
   },
